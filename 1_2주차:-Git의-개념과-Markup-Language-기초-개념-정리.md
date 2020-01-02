@@ -61,10 +61,40 @@
 (((설명))))
 
 ## 웹의 레이아웃
-![slide_4](https://user-images.githubusercontent.com/48682172/71673799-0e49ae00-2dbd-11ea-80f2-fa42c4921868.jpg)
-우리가 사용하는 웹은 다양한 레이아웃으로 구성됩니다. HTML5는 Header, Nav, Section, Article 등 여러가지 요소가 있으며, 이를 어떻게 부모 자식 관계로 구성하냐에 따라 웹의 레이아웃이 달라집니다. 효율적인 프론트 개발을 위해서는 자기가 만들 웹의 레이아웃을 먼저 그리고 div를 어떻게 구성할지 생각해보는 것이 중요합니다.
+<img width="700" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673799-0e49ae00-2dbd-11ea-80f2-fa42c4921868.jpg">
+
+우리가 사용하는 웹은 다양한 레이아웃으로 구성됩니다. HTML5는 Header, Nav, Section, Article 등 여러가지 요소가 있으며, 이를 어떻게 부모 자식 관계로 구성하냐에 따라 웹의 레이아웃이 달라집니다. 
+
+효율적인 프론트 개발을 위해서는 자기가 만들 웹의 레이아웃을 먼저 그리고 div를 어떻게 구성할지 생각해보는 것이 중요합니다.
 
 우리가 실습해 볼 인스타그램 레이아웃을 div로 나누면 아래와 같습니다.
 
 
+***
+
 <img width="800" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673236-975fe580-2dbb-11ea-8867-ef5c03700c97.png">
+
+그럼 이제 html을 작성해볼까요?
+가장 먼저 head의 title을 달아줍니다.
+
+```html
+# index.html
+
+<head> 
+    <title>Liongram</title>
+</head>
+```
+head 태그 밑에 body태그를 만들어 주고 가장 큰 부모 div인 header와 feed div를 만들어줍니다.
+
+```html
+# index.html
+
+<head> 
+    <title>Liongram</title>
+</head>
+
+<body>
+    <div class = "header"></div>
+    <div class = "feed"></div>
+</body>
+```
