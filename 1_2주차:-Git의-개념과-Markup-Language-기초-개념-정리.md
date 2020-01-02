@@ -56,4 +56,11 @@
 <img width="auto" height="600" alt="스크린샷 2020-01-02 오후 11 36 09" src="https://user-images.githubusercontent.com/48682172/71672351-012ac000-2db9-11ea-80f3-35f51b15d580.png">
 
 ***
+## div의 부모, 자식 개념
 
+(((설명))))
+
+우리가 만들어볼 인스타그램 레이아웃을 div로 나누면 다음과 같습니다.
+
+
+<img width="800" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673236-975fe580-2dbb-11ea-8867-ef5c03700c97.png">
