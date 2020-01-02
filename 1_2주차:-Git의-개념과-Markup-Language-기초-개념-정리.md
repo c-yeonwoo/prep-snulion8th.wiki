@@ -53,4 +53,7 @@
 
 오늘 우리가 최종적으로 만들어볼 페이지는 바로 간단한 버전의 instagram 입니다!(아래 그림 참고)
 
-<img width="1103" alt="스크린샷 2020-01-02 오후 11 36 09" src="https://user-images.githubusercontent.com/48682172/71672351-012ac000-2db9-11ea-80f3-35f51b15d580.png">
+<img width="auto" height="600" alt="스크린샷 2020-01-02 오후 11 36 09" src="https://user-images.githubusercontent.com/48682172/71672351-012ac000-2db9-11ea-80f3-35f51b15d580.png">
+
+***
+
