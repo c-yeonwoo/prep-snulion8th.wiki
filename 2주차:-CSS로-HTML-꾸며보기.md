@@ -31,7 +31,7 @@ css는 HTML 문서의 스타일을 꾸밀 때 사용하는 스타일 시트 언�
 ```html
 #index.css
 
-.div {
+div {
   background-color : blue;
   width: 100px;
   height: 100px;
