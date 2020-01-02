@@ -6,6 +6,18 @@
 ## Git, GitHub의 기본 개념
 [참고 영상](https://www.youtube.com/watch?v=YFNQwo7iTNc)
 
+<img src ="https://user-images.githubusercontent.com/48682172/71671060-451bc600-2db5-11ea-8962-2ebca7ad3590.png" width="600">
+
+***
+협업한 뒤 각자의 코드를 합치려면 어느 부분을 수정했고 어느 부분을 업뎃해야할지 알고 있어야겠죠?
+
+이를 효율적으로 도와주는 것이 git 입니다. git은 모든 파일의 변화를 추적해 같은 파일의 각기 다른 버전을 보관하여 개발의 타임라인을 저장합니다. 따라서 같은 파일을 가지고 여러명이 개발을 해도 충돌없이 각자 무엇을 변경했는지 쉽게 파악할 수 있습니다. 
+
+그렇다면 github는 무엇일까요? 깃허브는 클라우드에 있는 깃 제공자입니다. 내 컴퓨터에 있는 깃 히스토리를 가져와서 (클라우드에 있는) 깃허브 웹사이트에 푸쉬하는 것입니다. 그 다음 개발자는 이를 다운받을 수 있기때문에 다른 개발자의 변경사항을 모두 참조할 수 있습니다.
+
+
+***
+
 
 # GitHub 들어가기
 [Git repository 들어가기](https://github.com/suuuum36/snulion-html-css-seminar)
