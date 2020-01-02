@@ -147,3 +147,43 @@ head 태그 밑에 body태그를 만들어 주고 가장 큰 부모 div인 heade
     <div class = "feed"></div>
 </body>
 ```
+
+먼저 header div 내의 자식 div들을 구성해보겠습니다. header div내에 로고, 검색바, 버튼 부분을 감싸는 header_inner라는 div를 만들고 그 안에 각 logo, search, button div를 넣습니다.
+
+```html
+# index.html
+
+<body>
+    <div class = "header">
+        <div class = "header_inner">
+            <div class = "logo"></div>
+            <div class = "search"></div>
+            <div class = "button"></div>
+        </div>
+    </div>
+    <div class = "feed"></div>
+</body>
+```
+
+button div에는 (알람, 좋아요, 프로필) 3가지의 버튼으로 구성되어 있으니 3개의 div를 만들어주면 되겠죠?
+
+3개의 버튼은 속성이 같기 때문에 똑같은 class이름을 지정해주면 css를 적용할때 효율적입니다.
+
+```html
+# index.html
+
+<body>
+    <div class = "header">
+        <div class = "header_inner">
+            <div class = "logo"></div>
+            <div class = "search"></div>
+            <div class = "button">
+                <div class = "icon"></div>
+                <div class = "icon"></div>
+                <div class = "icon"></div>
+            </div>
+        </div>
+    </div>
+    <div class = "feed"></div>
+</body>
+```
