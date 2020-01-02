@@ -260,7 +260,8 @@ cf: html에서 사용하는 태그들은 예외적인 태그(ex: input)들을 �
 먼저 header div 내의 로고, 검색바, 버튼에 사용하는 태그 종류는 아래와 같습니다.
 
 
-<img width="900" alt="스크린샷 2020-01-03 오전 1 10 37" src="https://user-images.githubusercontent.com/48682172/71678809-69819d80-2dc9-11ea-9be6-2eb0343cb280.png">
+<img width="900" alt="스크린샷 2020-01-03 오전 1 45 44" src="https://user-images.githubusercontent.com/48682172/71679484-085ac980-2dcb-11ea-9480-1ddcb2feb051.png">
+
 
 ### 홈 로고 넣기
 
@@ -337,3 +338,30 @@ img 태그 대신에 위의 i 태그를 복사해서 붙여넣기 해도 됩니�
 
 <img width="400" alt="스크린샷 2020-01-03 오전 1 42 00" src="https://user-images.githubusercontent.com/48682172/71679294-9a160700-2dca-11ea-8dd0-abbe07a90060.png">
 
+### 피드 div 완성하기
+
+같은 방법으로 피드 div를 완성한 코드는 다음과 같습니다.
+
+```html
+    <div class = "feed">
+        <div class = "article">
+            <div class = "article_header">
+                <div class = "username">stillyoung_sumin</div>
+            </div>
+            <div class = "article_photo">
+                <img class = "photo" src = "/Users/sumin/Desktop/seminar1/snulion-html-css-seminar/images/article_img.jpg">
+            </div>
+            <div class = "article_button">
+                <button class = "like">
+                    <img src="/Users/sumin/Desktop/seminar1/snulion-html-css-seminar/images/heart-regular.svg"/>
+                </button>
+            </div>
+            <div class = "article_comment">
+                <textarea class="commentbox" placeholder="댓글 달기..." style="height: 18px;"></textarea>
+                <input class="submit" type ="submit" value ="게시">
+            </div>
+        </div>
+    </div>
+```
+
+이렇게 instagram 페이지의 html 작업이 완성되었습니다!
