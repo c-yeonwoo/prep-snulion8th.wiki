@@ -255,4 +255,85 @@ cf: html에서 사용하는 태그들은 예외적인 태그(ex: input)들을 �
 
 ***
 
+## 태그 실습해보기
+
+먼저 header div 내의 로고, 검색바, 버튼에 사용하는 태그 종류는 아래와 같습니다.
+
+
+<img width="900" alt="스크린샷 2020-01-03 오전 1 10 37" src="https://user-images.githubusercontent.com/48682172/71678809-69819d80-2dc9-11ea-9be6-2eb0343cb280.png">
+
+### 홈 로고 넣기
+
+로고부분을 클릭하면 홈 화면으로 이동하게 하기 위해 a tag에 홈 링크를 걸고 img를 안에 넣어줍니다.
+
+
+```html
+<a href = "링크">
+```
+
+```html
+<img class="이름" src="이미지 경로">
+```
+
+```html
+<body>
+    <div class = "header">
+        <div class = "header_inner">
+            <div class = "logo">
+                <a href = "https://www.instagram.com/">
+                    <img class="logo_img" src="/Users/sumin/Desktop/seminar1/snulion-html-css-seminar/images/logo_img.png">
+                </a>
+            </div>
+```
+
+* 이미지 경로 찾는 방법
+
+<img width="372" alt="스크린샷 2020-01-03 오전 1 24 39" src="https://user-images.githubusercontent.com/48682172/71678154-d7c56080-2dc7-11ea-80a3-7ba1f4cffcb0.png">
+
+### 검색바 만들기
+
+input type "text"를 이용해 검색어를 입력할 수 있는 검색창을 만들어봅시다.
+
+input text의 placeholder은 검색창에 기본으로 띄우는 단어입니다. (클릭시 사라집니다.)
+
+```html
+...
+<div class = "search">
+   <input class="search_box" type="text" placeholder="검색">
+</div>
+```
+
+### 버튼 만들기
+
+알람, 좋아요, 프로필 버튼은 위의 홈로고 버튼과 똑같이 a tag와 img를 통해 만들 수 있습니다.
+
+```html
+            <div class = "button">
+                <div class = "icon">
+                    <a href = "https://www.instagram.com/">
+                        <img src="/Users/sumin/Desktop/seminar1/snulion-html-css-seminar/images/bell-regular.svg"/>
+                    </a>
+                </div>
+                <div class = "icon">
+                    <a href = "https://www.instagram.com/">
+                        <img src="/Users/sumin/Desktop/seminar1/snulion-html-css-seminar/images/heart-regular.svg"/>
+                    </a>
+                </div>
+                <div class = "icon">
+                    <a href = "https://www.instagram.com/">
+                        <img src="/Users/sumin/Desktop/seminar1/snulion-html-css-seminar/images/user-solid.svg"/>
+                    </a>
+                </div>
+            </div>
+```
+
+* 아이콘 쉽게 찾는 방법
+
+매번 필요한 아이콘을 만들기 어렵다면 위 링크의 무료 아이콘을 사용해보세요!
+
+`https://fontawesome.com/icons`
+
+img 태그 대신에 위의 i 태그를 복사해서 붙여넣기 해도 됩니다!
+
+<img width="400" alt="스크린샷 2020-01-03 오전 1 42 00" src="https://user-images.githubusercontent.com/48682172/71679294-9a160700-2dca-11ea-8dd0-abbe07a90060.png">
 
