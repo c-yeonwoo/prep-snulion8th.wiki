@@ -1,4 +1,4 @@
-###CSS 들어가기
+# CSS 들어가기
 지난 주에는 웹의 레이아웃을 짜고, 내부 Html을 넣는 작업을 했습니다.
 
 그런데 그 날 우리가 보았던 결과물은, 목표로 두었던 instagram의 화면과는 꽤나 거리가 있었죠?
@@ -60,7 +60,35 @@ div {
 ## 실습
 CSS 작업의 경우에는 원리를 이해하고 나면 반복적인 작업들이 많기 때문에, 대표적으로 몇 가지 태그들에 대해서만 함께 꾸며보겠습니다.
 
-헤더의 속성에 맞게 css 코드를 작성해준 예시는 다음과 같습니다.
+우선 기본적으로 태그들에 들어가 있는 글씨체들을 지정해주겠습니다.
+
+웹 상에서 보여지는 글씨체를 설정해주는 가장 쉽고 보편적인 방법은 구글 폰트 api를 사용하는 것 입니다.
+(구글 폰트) `https://fonts.google.com/` 들어가기
+
+<img width="1432" alt="스크린샷 2020-01-03 오전 2 24 04" src="https://user-images.githubusercontent.com/48688233/71681642-8f5e7080-2dd0-11ea-867c-088d7f7c66dc.png">
+
+그림에 나와 있는 순서대로 원하는 글씨체를 선택한 뒤, 코드를 복사해 html의 head태그에 복사해줍니다.
+
+```html
+#index.html
+
+<head>
+  ...
+  <link href="https://fonts.googleapis.com/css?family=Nanum+Gothic&display=swap&subset=korean" rel="stylesheet">
+  ...
+</head>
+```
+
+```css
+#index.css
+
+* {
+    font-family: 'Nanum Gothic', sans-serif;
+}
+```
+이렇게 하면 브라우저 상에 보이는 글꼴이 바뀐 것을 확인할 수 있습니다!
+
+다음으로 헤더의 속성에 맞게 css 코드를 작성해준 예시는 다음과 같습니다.
 
 ```css
 #index.css
