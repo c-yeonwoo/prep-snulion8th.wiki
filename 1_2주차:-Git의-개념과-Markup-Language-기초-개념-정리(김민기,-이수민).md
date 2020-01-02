@@ -370,6 +370,6 @@ img 태그 대신에 위의 i 태그를 복사해서 붙여넣기 해도 됩니�
 
 ```bash
 git add .
-git commit -m "2-CRUD-homework"
+git commit -m "저장하고 싶은 제목"
 git push
 ```
