@@ -33,5 +33,21 @@
 이제 fork한 리포지토리를 clone받습니다.
 ```cmd
 (django) > git clone https://github.com/[각자의 깃헙 아이디]/snulion-html-css-seminar.git
+```
 
+***
+# Html 작성해보기
 
+숙제로 들어온 Codecademy 강의 내용을 떠올리며 적고 싶은 말을 파일에 적어봅시다!
+
+```html
+# index.html
+
+<h1>Welcome Lions!</h1>
+
+```
+
+이제 각자의 파일을 브라우저에서 확인해봅시다!
+
+본격적으로 html, css를 이용한 페이지를 작성해봅시다.
+오늘 우리가 최종적으로 만들어볼 페이지는 바로 간단한 버전의 instagram 입니다!(아래 그림 참고)
