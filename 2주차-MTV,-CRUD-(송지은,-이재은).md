@@ -177,7 +177,7 @@ $ python manage.py shell
 ## CRUD 구현하기
 > **CRUD란?** <br><br>
 > 대부분의 컴퓨터 소프트웨어가 가지는 기본적인 데이터 처리 기능인 Create(생성), Read(읽기), Update(갱신), Delete(삭제)를 묶어서 일컫는 말이다. 사용자 인터페이스가 갖추어야 할 기능(정보의 참조/검색/갱신)을 가리키는 용어로서도 사용된다. (출처: 위키피디아) <br><br>
-> 오늘 세미나에서는 그 중 Create, Read, Delete를 구현해 봅니다. 
+
 #### new
 `index.html` 파일에 새 feed를 만들 수 있는 페이지로 가는 경로를 추가합니다.
 ```html
@@ -290,6 +290,42 @@ def show(request, id):
   </body>
 </html>
 ```
+
+#### update
+```python
+# feedpage/templated/feedpage/index.html
+...
+<a href="/feeds/{{ feed.id }}/edit">edit</a> # 추가
+```
+
+```python
+# feedpage/templates/feedpage/edit.html
+...
+  <h1>edit feed</h1>
+    <form action="/feeds/{{ feed.id }}/" method="POST">
+      {% csrf_token %}
+      <p>title</p>
+      <input name="title" value={{ feed.title }} /> <br />
+      <p>content</p>
+      <input name="content" value={{ feed.content }} /> <br />
+      <input type="submit" value="수정하기" />
+    </form>
+```
+
+```python
+# feedpage/urls.py
+...
+path('<int:id>/edit', views.edit, name='edit'), # 추가
+```
+
+```python
+# feedpage/views.py
+...
+def edit(request, id):
+    feed = Feed.objects.get(id=id)
+    return render(request, 'feedpage/edit.html', {'feed': feed})
+```
+
 #### delete
 > 현재 html form은 GET, POST만 지원합니다. 
 ```python
@@ -364,13 +400,3 @@ def delete(request, id):
 ...
 ```
 > **질문:** 헤더 주변에 왜 공백이 생기는 걸까요?
-
-## 과제
-자세한 내용은 다시 공지해 드리겠습니다. 
-
-**필수 과제**
-* feedpage에서 feed 수정 구현해 오기
-* classlion 5주차 1 & 2 (로그인, 회원가입) 들어 오기
-
-**심화 과제**
-* 장소 예약 페이지 구현해 오기
