@@ -56,9 +56,58 @@
 <img width="auto" height="600" alt="스크린샷 2020-01-02 오후 11 36 09" src="https://user-images.githubusercontent.com/48682172/71672351-012ac000-2db9-11ea-80f3-35f51b15d580.png">
 
 ***
-## div의 부모, 자식 개념
+## Html의 구조
 
-(((설명))))
+```html
+# index.html
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page Title</title>
+  </head>
+  <body>
+    <div>Welcome Lions!</div>
+  </body>
+</html>
+```
+
+* <!DOCTYPE html>은 이 문서가 HTML 5 버전으로 작성되어져 있음을 선언해주는 부분입니다
+* <html>은 HTML 페이지에 기본적으로 필요한 태그입니다
+* <head>는 문서에 직접적으로 보여지진 않지만, 필요한 정보들인 meta information 을 적어두는 태그입니다
+* <title>은 문서의 제목을 적어두는 태그입니다.
+* <body>는 눈에 보이는 요소들을 적는 태그입니다.
+* <div>는 영역을 구분해주는 태그로 가장 자주 사용하게 될 태그입니다.
+
+## div의 부모, 자식 개념
+```html
+<div>1반</div>
+<div>김민기</div>
+<div>이수민</div>
+```
+이와 같은 방법으로 3개의 독립적인 영역을 만들어 줄 수 도 있지만, 
+```html
+<div>
+  1반
+  <div>김민기</div>
+  <div>이수민</div>
+</div>
+```
+이와 같이 하나의 영역 안에 또 다른 영역을 형성해서, 영역 간에 부모 자식 관계를 형성해줄 수도 있습니다.
+
+## 태그의 속성
+또한 태그들은 속성을 가질 수도 있는데, 태그의 종류에 따라서 달라지지만 가장 기본적인 속성으로는 class 라는 속성이 있습니다.
+class라는 속성을 이용해서 각 태그의 이름을 정해줄 수 있고, 이는 추후에 css나 javascript를 적용시킬 때, 원하는 태그들을 지칭하기 용이하게 해줍니다.
+위의 예시에 class를 지정해준 예시는 다음과 같습니다.
+```html
+<div class="class-number">
+  1반
+  <div class="student">김민기</div>
+  <div class="student">이수민</div>
+</div>
+```
+
+태그와 클래스를 이용해서 우리가 작성할 웹의 레이아웃을 작성하게 됩니다.
 
 ## 웹의 레이아웃
 <img width="700" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673799-0e49ae00-2dbd-11ea-80f2-fa42c4921868.jpg">
