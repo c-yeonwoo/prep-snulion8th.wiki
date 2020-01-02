@@ -187,3 +187,51 @@ button div에는 (알람, 좋아요, 프로필) 3가지의 버튼으로 구성�
     <div class = "feed"></div>
 </body>
 ```
+
+이제 밑의 feed div 부분을 만들어 보겠습니다. 먼저 피드 내의 전체 게시물을 담는 article div를 만들어 줍니다. 그 안에 글쓴이가 적히는 div, 사진이 들어가는 div, 좋아요 버튼 div, 댓글을 달 수 있는 div 를 생성합니다.
+
+```html
+# index.html
+
+...
+    <div class = "feed">
+        <div class = "article">
+            <div class = "article_header"></div>
+            <div class = "article_photo"></div>
+            <div class = "article_button"></div>
+            <div class = "article_comment"></div>
+        </div>
+    </div>
+</body>
+```
+
+이제 기본 div를 모두 구성했네요!
+
+```html
+<head> 
+    <title>Liongram</title>
+</head>
+
+<body>
+    <div class = "header">
+        <div class = "header_inner">
+            <div class = "logo"></div>
+            <div class = "search"></div>
+            <div class = "button">
+                <div class = "icon"></div>
+                <div class = "icon"></div>
+                <div class = "icon"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class = "feed">
+        <div class = "article">
+            <div class = "article_header"></div>
+            <div class = "article_photo"></div>
+            <div class = "article_button"></div>
+            <div class = "article_comment"></div>
+        </div>
+    </div>
+</body>
+```
