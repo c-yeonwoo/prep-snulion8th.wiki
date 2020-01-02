@@ -6,7 +6,7 @@
 ## Git, GitHub의 기본 개념
 [참고 영상](https://www.youtube.com/watch?v=YFNQwo7iTNc)
 
-<img src ="https://user-images.githubusercontent.com/48682172/71671060-451bc600-2db5-11ea-8962-2ebca7ad3590.png" width="600">
+<img src ="https://user-images.githubusercontent.com/48682172/71671060-451bc600-2db5-11ea-8962-2ebca7ad3590.png" width="400">
 
 ***
 협업한 뒤 각자의 코드를 합치려면 어느 부분을 수정했고 어느 부분을 업뎃해야할지 알고 있어야겠죠?
@@ -365,3 +365,11 @@ img 태그 대신에 위의 i 태그를 복사해서 붙여넣기 해도 됩니�
 ```
 
 이렇게 instagram 페이지의 html 작업이 완성되었습니다!
+
+마지막으로 지금까지 한 내용을 git에 commit, push하고 끝내겠습니다.
+
+```bash
+git add .
+git commit -m "2-CRUD-homework"
+git push
+```
