@@ -11,4 +11,4 @@
 [Git repository 들어가기](https://github.com/suuuum36/snulion-html-css-seminar)
 위의 링크로 들어가주세요!
 GitHub
-![week2](img/week-2.png) 
+![첫 화면](/week1-1)
