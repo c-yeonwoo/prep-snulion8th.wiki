@@ -50,8 +50,8 @@ class Feed(models.Model): # 모델 클래스명은 단수형을 사용 (Feeds(x)
     def __str__(self):
         return self.title
 ```
-MTV 패턴에서 보았던 "속성"과 "행동" 
-Feed의 "속성": title, content, created_at, updated_at
+MTV 패턴에서 보았던 "속성"과 "행동" 중 <br> 
+Feed의 "속성": title, content, created_at, updated_at <br>
 Feed의 "행동": update_date(self), __str__(self)
 
 #### View
@@ -265,8 +265,9 @@ new_feed.save()
 ```
 이렇게 바꾸셔도 똑같이 작동합니다.
 
-> render? redirect?
-render는 템플릿을 불러오고, redirect는 url로 이동
+> **render? redirect?** <br><br>
+> render는 템플릿을 불러오고, redirect는 url로 이동
+
 
 #### Read(show)
 ```python
@@ -306,7 +307,7 @@ def show(request, id):
 ```
 
 #### Update(edit)
-index.html에 edit 페이지로 가는 a 태그 추가
+index.html에 edit 페이지로 가는 a 태그를 추가합니다. <br> 
 이때, 선택한 특정 feed의 edit 페이지로 가기 위해 feed.id 사용 {{ django python 문법 준수 }}
 ```python
 # feedpage/templates/feedpage/index.html
