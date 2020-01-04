@@ -5,7 +5,7 @@
 #### 시작 전에
 `feeds/`로 시작하는 url로 들어오는 요청은 모두 feedpage 앱에서 처리하도록 합시다. 장고에서는 반드시 경로의 끝에 `/`를 써 주어야 합니다.  
 ```python
-# ./snulion7th/urls.py
+# ./snulion7th/urls.py 
 ...
 from django.contrib import admin
 from django.urls import path
@@ -18,7 +18,7 @@ urlpatterns = [
     path('feeds/', include('feedpage.urls')), # 항상 끝에도 쉼표를 붙여 줍시다
 ]
 ```
-include() 함수는 다른 URLconf 들을 참조할 수 있도록 도와줍니다. Django 가 함수 include() 를 만나게 되면, URL 의 그 시점까지 일치하는 부분을 잘라내고, 남은 문자열 부분을 후속 처리를 위해 include 된 URLconf 로 전달합니다.<br><br>
+include() 함수는 다른 URLconf 들을 참조할 수 있도록 도와줍니다. Django 가 함수 include() 를 만나게 되면, URL 의 그 시점까지 일치하는 부분을 잘라내고, 남은 문자열 부분을 후속 처리를 위해 include 된 URLconf 로 전달합니다. 즉 http://127.0.0.1:8000/feeds/로 들어오는 모든 요청은 feepage.urls에서 관리 <br><br>
 이제 에디터에서 혹은 터미널에서 `feedpage/urls.py` 를 생성합니다.
 ```python
 # ./feedpage/urls.py
@@ -36,20 +36,24 @@ from django.db import models
 from django.utils import timezone # 장고는 created_at과 updated_at을 알아서 만들어 주지 않음. id는 만들어 줌
 
 # Create your models here.
-class Feed(models.Model):
+class Feed(models.Model): # 모델 클래스명은 단수형을 사용 (Feeds(x) Feed(O))
     # id는 자동 추가
     title = models.CharField(max_length=256)
     content = models.TextField()
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(blank=True, null=True)
 
-    def update_date(self): # 나중에 수정할 때 씀
+    def update_date(self): # 나중에 수정할 때 사용
         self.updated_at = timezone.now()
         self.save()
 
     def __str__(self):
         return self.title
 ```
+MTV 패턴에서 보았던 "속성"과 "행동" 
+Feed의 "속성": title, content, created_at, updated_at
+Feed의 "행동": update_date(self), __str__(self)
+
 #### View
 ```python
 # ./feedpage/views.py
@@ -61,13 +65,16 @@ def index(request): # 원래 있던 index 함수 수정.
     return render(request, 'feedpage/index.html', {'feeds': feeds})
 ```
 
+render의 세 번째 인자 {'feeds': feeds} -> context(optional)로서, dict type 객체를 사용
+view에서 사용하던 python 변수를 html 템플릿으로 넘김(key: 템플릿 변수, value: python 변수)
+
 #### Template
 ```html
 <!-- ./feedpage/templates/feedpage/index.html -->
 ...
 <body>
     <h1>feed page</h1>
-    {% for feed in feeds %}
+    {% for feed in feeds %} # view의 render에서 받아온 feeds
       <div style="border: 1px solid grey;">
         <a href="/feeds/{{ feed.id }}">더보기</a>
         <p>{{ feed.title }}</p>
@@ -78,8 +85,10 @@ def index(request): # 원래 있던 index 함수 수정.
 ...
 ```
 
+이제 콘솔에서 migrate를 해 줍시다. (-> models.py 다음에 있는 게 낫지 않을까 생각 - 지은) 
+> **migrate를 하는 이유?** <br><br>
+> 재은이가 알려줄 거임 <br><br>
 
-이제 콘솔에서 migrate를 해 줍시다. 
 ```bash
 $ python manage.py makemigrations  # 내가 짠 파이썬 코드를 DB가 알아들을수 있게 번역하는 명령어
 $ python manage.py migrate  # migrate는 DB에 그 내용을 적용하라는 명령어
@@ -178,14 +187,14 @@ $ python manage.py shell
 > **CRUD란?** <br><br>
 > 대부분의 컴퓨터 소프트웨어가 가지는 기본적인 데이터 처리 기능인 Create(생성), Read(읽기), Update(갱신), Delete(삭제)를 묶어서 일컫는 말이다. 사용자 인터페이스가 갖추어야 할 기능(정보의 참조/검색/갱신)을 가리키는 용어로서도 사용된다. (출처: 위키피디아) <br><br>
 
-#### new
+#### Create(new)
 `index.html` 파일에 새 feed를 만들 수 있는 페이지로 가는 경로를 추가합니다.
 ```html
-<!-- feedpage/templates/feedpage/index.html -->
+# feedpage/templates/feedpage/index.html
 ...
 <body>
     <h1>feed page</h1>
-    <a href="/feeds/new">new feed</a> <!-- 추가 -->
+    <a href="/feeds/new">new feed</a> # 추가
 ...
 ```
 하지만 아직 `/new` 경로가 존재하지 않죠. `feedpage/urls.py`에서 새 경로를 추가해 봅시다. 
@@ -226,7 +235,7 @@ def new(request):
   </body>
 </html>
 ```
-#### create
+
 > **http 메소드란?** 클라이언트와 서버 사이에 이루어지는 요청(Request)과 응답(Response) 데이터를 전송하는 방식
 ```python
 # feedpage/views.py
@@ -239,11 +248,11 @@ def index(request):
     if request.method == 'GET': # index
         feeds = Feed.objects.all()
         return render(request, 'feedpage/index.html', {'feeds': feeds})
-    elif request.method == 'POST': # create
+    elif request.method == 'POST': # create(form을 이용하여 submit한 형태) 
         title = request.POST['title']
         content = request.POST['content']
         Feed.objects.create(title=title, content=content)
-        return redirect('/feeds')
+        return redirect('/feeds') 
 ```
 참고로 
 ```python
@@ -254,8 +263,12 @@ Feed.objects.create(title=title, content=content)
 new_feed = Feed(title=title, content=content)
 new_feed.save()
 ```
-이렇게 바꾸셔도 똑같이 작동합니다. 
-#### show
+이렇게 바꾸셔도 똑같이 작동합니다.
+
+> render? redirect?
+render는 템플릿을 불러오고, redirect는 url로 이동
+
+#### Read(show)
 ```python
 # feedpage/urls.py
 ...
@@ -263,6 +276,7 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('new/', views.new, name='new'),
     path('<int:id>/', views.show, name='show'), # 추가
+    # path를 불러온 후, <converter:name> 형태로 사용
 ]
 ```
 ```python
@@ -291,13 +305,15 @@ def show(request, id):
 </html>
 ```
 
-#### update
+#### Update(edit)
+index.html에 edit 페이지로 가는 a 태그 추가
+이때, 선택한 특정 feed의 edit 페이지로 가기 위해 feed.id 사용 {{ django python 문법 준수 }}
 ```python
-# feedpage/templated/feedpage/index.html
+# feedpage/templates/feedpage/index.html
 ...
 <a href="/feeds/{{ feed.id }}/edit">edit</a> # 추가
 ```
-
+feed 내용 수정 위해 input 추가
 ```python
 # feedpage/templates/feedpage/edit.html
 ...
@@ -326,7 +342,7 @@ def edit(request, id):
     return render(request, 'feedpage/edit.html', {'feed': feed})
 ```
 
-#### delete
+#### Delete(delete)
 > 현재 html form은 GET, POST만 지원합니다. 
 ```python
 # feedpage/urls.py
