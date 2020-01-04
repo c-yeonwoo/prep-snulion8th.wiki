@@ -18,7 +18,7 @@ urlpatterns = [
     path('feeds/', include('feedpage.urls')), # 항상 끝에도 쉼표를 붙여 줍시다
 ]
 ```
-include() 함수는 다른 URLconf 들을 참조할 수 있도록 도와줍니다. Django 가 함수 include() 를 만나게 되면, URL 의 그 시점까지 일치하는 부분을 잘라내고, 남은 문자열 부분을 후속 처리를 위해 include 된 URLconf 로 전달합니다. 즉 http://127.0.0.1:8000/feeds/로 들어오는 모든 요청은 feepage.urls에서 관리 <br><br>
+include() 함수는 다른 URLconf 들을 참조할 수 있도록 도와줍니다. Django 가 함수 include() 를 만나게 되면, URL 의 그 시점까지 일치하는 부분을 잘라내고, 남은 문자열 부분을 후속 처리를 위해 include 된 URLconf 로 전달합니다. <br><br>
 이제 에디터에서 혹은 터미널에서 `feedpage/urls.py` 를 생성합니다.
 ```python
 # ./feedpage/urls.py
