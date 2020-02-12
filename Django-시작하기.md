@@ -28,7 +28,7 @@ ls 명령어를 사용하면, 현재 디렉토리에 포함되는 디렉토리�
 (django) > pwd
 ```
 
-_레포지토리 fork하는 부분, 일단은 snulion8th 폴더를 mkdir로 생성 후 진행함_
+> _레포지토리 fork하는 부분, 일단은 snulion8th 폴더를 mkdir로 생성 후 진행함_
 
 
 ```cmd
@@ -74,11 +74,11 @@ TIME_ZONE =  'Asia/Seoul'
 ### 새 앱 만들기
 > **Django 앱이란?** 프로젝트를 기능 단위로 쪼갠 덩어리
 
-`feedpage`라는 이름의 앱을 만들어 봅시다. 만들기 전에 서버를 잠시 꺼 주세요!
+`feedpage`라는 이름의 앱을 만들어 봅시다. 만들기 전에 control-C를 눌러 서버를 잠시 꺼 주세요!
 ```cmd
 (django) > django-admin startapp feedpage
 ```
-`snulion7th/settings.py`에 이 프로젝트에서 `feedpage`라는 앱을 사용할 것이라고 알려 줍시다.
+`snulion8th/settings.py`에 이 프로젝트에서 `feedpage`라는 앱을 사용할 것이라고 알려 줍시다.
 ```python
 # settings.py
 ...
@@ -94,12 +94,12 @@ INSTALLED_APPS = [
 ...
 ```
 #### template
-![image](https://user-images.githubusercontent.com/22510942/54840627-c1ef1f00-4d10-11e9-9ebc-df1aaca20965.png)<br>`feedpage` 폴더 안에 `templates` 폴더를 만들고, 다시 그 안에 `feedpage` 폴더를 만든 다음 `index.html` 파일을 만들어 줍니다. 
+![image](https://user-images.githubusercontent.com/43427306/74299303-92655d00-4d8f-11ea-955c-483b85eacb4d.png)<br>`feedpage` 폴더 안에 `templates` 폴더를 만들고, 다시 그 안에 `feedpage` 폴더를 만든 다음 `index.html` 파일을 만들어 줍니다. 
 > **왜 굳이 `feedpage`라는 폴더를 또 만드나요?**
 > 
-> `polls/templates/polls` 라고 만들 필요 없이, 그냥 `polls/templates` 에 넣어도 되지 않을까? 라고 생각할지도 모릅니다. 그러나 이것은 별로 좋은 생각이 아닙니다. Django 는 이름이 일치하는 첫번째 template 을 선택하는데, 만약 동일한 template 이름이 다른 어플리케이션에 있을 경우 Django 는 이 둘간의 차이를 구분하지 못합니다. Django 에게 정확한 template 을 지정하기 위해서 가장 편리한 방법은 _이름공간_ 으로 구분짓는 것인데, 어플리케이션의 이름으로 된 디렉토리에 이러한 template 들을 넣으면 됩니다. [출처](https://docs.djangoproject.com/ko/2.1/intro/tutorial03/)
+> `feedpage/templates/feedpage` 라고 만들 필요 없이, 그냥 `feedpage/templates` 에 넣어도 되지 않을까? 라고 생각할지도 모릅니다. 그러나 이것은 별로 좋은 생각이 아닙니다. Django 는 이름이 일치하는 첫번째 template 을 선택하는데, 만약 동일한 template 이름이 다른 어플리케이션에 있을 경우 Django 는 이 둘간의 차이를 구분하지 못합니다. Django 에게 정확한 template 을 지정하기 위해서 가장 편리한 방법은 _이름공간_ 으로 구분짓는 것인데, 어플리케이션의 이름으로 된 디렉토리에 이러한 template 들을 넣으면 됩니다. [출처](https://docs.djangoproject.com/ko/2.1/intro/tutorial03/)
 
-`index.html` 안에는 쓰고 싶은 말을 써 줍시다. 코드카데미에서 공부한 html 지식을 활용해 보아요! 
+`index.html` 안에는 쓰고 싶은 말을 써 줍시다. 지금까지 공부한 html 지식을 활용해 보아요! 
 ```html
 <h1>Hello World!</h1>
 ```
@@ -145,9 +145,12 @@ media
 
 `README.md` 파일에 쓰고 싶은 내용을 적어 줍시다. 
 ```md
-# snulion7th
+# snulion8th
 My first Django project!
 ```
+
+***
+
 이제 지금까지 만든 프로젝트를 깃허브에 올려 봅시다. 
 ```cmd
 (django) > git add .
@@ -155,6 +158,9 @@ My first Django project!
 (django) > git push
 ```
 다시 여러분의 `snulion7th` 리포지토리 페이지로 가 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
+
+***
+
 ## html 팁
 ### `<head>` 태그
 코드카데미 html 과제를 하면서 `<head>`와 `<body>` 태그에 대해 배우셨을 거예요. 그런데 우리의 `index.html` 파일에는 Hellow World 한 줄만 있습니다. 그래도 페이지가 잘 뜨는 이유는, html5를 지원하는 브라우저에서는 `<head>`태그를 써 주지 않으면 브라우저가 알아서 생성해서 삽입해 주기 때문입니다. 하지만 필수 태그들은 항상 빼놓지 말고 써 주는 것이 좋습니다.
@@ -182,6 +188,9 @@ My first Django project!
 (django) > git commit -m "1-html_tip-seminar"
 (django) > git push
 ```
+
+***
+
 ### semantic html
 앞으로 개발을 하다 보면 모든 html 요소들을 만들 때 `<div>`를 쓰고 싶어지게 되실 텐데..! html 태그의 종류는 생각보다 다양합니다. 그리고 그 다양한 태그들을 적절한 때 적절하게 사용하는 것이 매우 중요합니다.
 
@@ -197,6 +206,9 @@ My first Django project!
 2. 검색 엔진 최적화
 3. 모바일 대응
 4. 웹 접근성 향상
+
+***
+
 
 ## 정적 웹 페이지와 동적 웹 페이지
 페이스북이나 인스타그램 같은 서비스에는 피드가 여러 개 있습니다. 그런 피드들은 어떻게 만들어지는 걸까요?
@@ -223,7 +235,7 @@ html 코드를 수정해서 피드를 만들어 봅시다.
 아까 헬로월드를 띄울 때 **T**emplate(`templates` 폴더)과 **V**iew(`views.py`)는 이미 사용했었죠. MTV가 무엇인지, Model, Template, View가 무엇인지는 다음 시간에 배울 예정입니다!
 ## 과제
 **필수 과제**
-* [classlion](https://class.likelion.org) - wordcount
+* 
 
 **선택 과제**
-* [점프 투 파이썬](https://wikidocs.net/book/1)
+* 
