@@ -41,10 +41,11 @@ _레포지토리 fork하는 부분, 일단은 snulion8th 폴더를 mkdir로 생�
 ```
 웹브라우저에서 주소창에 localhost:8000을 입력합니다. 다음과 같은 화면이 생겼나요 ?
 
+![image](https://user-images.githubusercontent.com/43427306/74297717-0f420800-4d8b-11ea-83ab-b488a8aaeeca.png)<br>
 
 만들어진 프로젝트의 구조는 다음과 같이 생겼습니다. 
 
-![image](https://user-images.githubusercontent.com/22510942/54838524-28257300-4d0c-11e9-9ee7-e55cc40ea277.png)<br>`snulion7th` 폴더 안에 이름이 같은 `snulion7th` 폴더와 `manage.py` 파일이 생겼습니다. 
+![image](https://user-images.githubusercontent.com/43427306/74297817-503a1c80-4d8b-11ea-86e7-664560270605.png)<br>`snulion8th` 폴더 안에 이름이 같은 `snulion8th` 폴더와 `manage.py` 파일이 생겼습니다. 
 
 `settings.py` 에서는 할 수 있는 일들이 많습니다. 우리 프로젝트의 언어와 시간대를 한국에 맞추어 봅시다. 
 
@@ -66,8 +67,10 @@ LANGUAGE_CODE =  'ko-kr'
 TIME_ZONE =  'Asia/Seoul'
 ...
 ```
-그리고 페이지를 새로고침해 보면
-![image](https://user-images.githubusercontent.com/22510942/54839935-34f79600-4d0f-11e9-81f0-611a42af1a03.png)프로젝트의 언어가 한국어로 바뀐 것을 확인할 수 있습니다. 
+저장한 후 페이지를 새로고침해 보면
+![image](https://user-images.githubusercontent.com/43427306/74297891-8aa3b980-4d8b-11ea-81af-3e8eca0e0510.png)
+프로젝트의 언어가 한국어로 바뀐 것을 확인할 수 있습니다. 
+
 ### 새 앱 만들기
 > **Django 앱이란?** 프로젝트를 기능 단위로 쪼갠 덩어리
 
