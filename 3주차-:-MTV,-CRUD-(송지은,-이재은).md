@@ -323,7 +323,9 @@ index.html에 edit 페이지로 가는 a 태그를 추가합니다. <br>
 ```python
 # feedpage/templates/feedpage/index.html
 ...
-<a href="/feeds/{{ feed.id }}/edit">edit</a> # 추가
+      <div style="border: 1px solid grey;">
+        <a href="/feeds/{{ feed.id }}">더보기</a>
+        <a href="/feeds/{{feed.id}}/edit">edit</a> #추가
 ```
 feed 내용 수정 위해 input 추가
 ```python
