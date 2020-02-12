@@ -185,6 +185,7 @@ class Feed(models.Model):
 $ python manage.py shell
 >>> from feedpage.models import Feed
 >>> Feed.seed(20)
+>>> exit()
 ```
 다시 서버를 켜서 새로 생긴 피드 20개를 확인해 봅시다!
 
