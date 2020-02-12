@@ -351,6 +351,17 @@ path('<int:id>/edit', views.edit, name='edit'), # 추가
 ```python
 # feedpage/views.py
 ...
+def show(request,id): 
+    if request.method == 'GET':
+        feed=Feed.objects.get(id=id)
+        return render(request,'feedpage/show.html',{'feed':feed})
+    elif request.method == 'POST': #추가
+        feed=Feed.objects.get(id=id)
+        feed.title=request.POST['title']
+        feed.content=request.POST['content']
+        feed.save()
+        return redirect('/feeds/'+str(id)) 
+...
 def edit(request, id):
     feed = Feed.objects.get(id=id)
     return render(request, 'feedpage/edit.html', {'feed': feed})
