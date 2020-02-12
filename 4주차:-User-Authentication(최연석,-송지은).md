@@ -124,11 +124,14 @@ Django auth에는 `User` 모델도 만들어져 있습니다. 먼저 shell을 �
 
 (터미널에서 가상환경을 켜고 시작하는 것 잊지 마세요!)
 
+
 ```bash
-from django.contrib.auth.models import User
-user1 = User.objects.create_user('user1', 'a@a.com', 'user1111')
-user2 = User.objects.create_user('user2', 'b@b.com', 'user2222')
-user3 = User.objects.create_user('user3', 'c@c.com', 'user3333')
+$ python manage.py shell
+>>> from django.contrib.auth.models import User
+>>> user1 = User.objects.create_user('user1', 'a@a.com', 'user1111')
+>>> user2 = User.objects.create_user('user2', 'b@b.com', 'user2222')
+>>> user3 = User.objects.create_user('user3', 'c@c.com', 'user3333')
+>>> exit()
 ```
 
 `create_user`는 `User`를 생성할 때 사용하는 특별한 함수(helper function)입니다.
@@ -181,7 +184,7 @@ User model이 갖고 있는 주요 field와 method들은 다음과 같습니다.
 - `password`로는 기억하기 쉬운 `abababab`를 추천합니다. 
 
 ```bash
-python manage.py createsuperuser
+$ python manage.py createsuperuser
 사용자 이름: superuser1
 이메일 주소: super@super.com
 Password: 
@@ -195,12 +198,14 @@ Superuser created successfully.
 
 `superuser`가 진짜 `User` 객체인지 shell을 켜서 확인해봅시다.
 
-```python
-from django.contrib.auth.models import User
-superuser1 = User.objects.get(id=4)
-user1 = User.objects.get(id=1)
-user1.is_superuser
-superuser1.is_superuser
+```bash
+$ python manage.py shell
+>>> from django.contrib.auth.models import User
+>>> superuser1 = User.objects.get(id=4)
+>>> user1 = User.objects.get(id=1)
+>>> user1.is_superuser
+>>> superuser1.is_superuser
+>>> exit()
 ```
 
 <br>
