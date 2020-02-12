@@ -5,7 +5,7 @@
 #### 시작 전에
 `feeds/`로 시작하는 url로 들어오는 요청은 모두 feedpage 앱에서 처리하도록 합시다. 장고에서는 반드시 경로의 끝에 `/`를 써 주어야 합니다.  
 ```python
-# ./snulion7th/urls.py 
+# ./snulion8th/urls.py 
 ...
 from django.contrib import admin
 from django.urls import path
@@ -50,23 +50,29 @@ class Feed(models.Model): # 모델 클래스명은 단수형을 사용 (Feeds(x)
     def __str__(self):
         return self.title
 ```
-MTV 패턴에서 보았던 "속성"과 "행동" 중 <br> 
+<details>
+<summary>MTV 패턴에서 "속성"과 "행동"을 보았습니다. Feed의 "속성"과 "행동"은 무엇일까요?</summary>
+<br>
+<div markdown="1">
 Feed의 "속성": title, content, created_at, updated_at <br>
-Feed의 "행동": update_date(self), __str__(self)
+Feed의 "행동": update_date(self), \_\_str\_\_(self)
+</div>
+</details>
+
 
 #### View
 ```python
 # ./feedpage/views.py
 from django.shortcuts import render
-from .models import Feed # 추가. (참고: .models == feeds.models)
+from .models import Feed # 추가. (참고: .models == feedpage.models)
 
 def index(request): # 원래 있던 index 함수 수정.
     feeds = Feed.objects.all()
     return render(request, 'feedpage/index.html', {'feeds': feeds})
 ```
 
-render의 세 번째 인자 {'feeds': feeds} -> context(optional)로서, dict type 객체를 사용
-view에서 사용하던 python 변수를 html 템플릿으로 넘김(key: 템플릿 변수, value: python 변수)
+render의 세 번째 인자인 {'feeds': feeds} 는 context(optional)로서, dict type 객체를 사용하고 있습니다.<br>
+view에서 사용하던 python 변수를 html 템플릿으로 넘겨주는 역할을 합니다.(key: 템플릿 변수, value: view의 python 변수)
 
 #### Template
 ```html
