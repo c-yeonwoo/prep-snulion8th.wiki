@@ -156,6 +156,10 @@ $ python manage.py shell
 >>> Feed.objects.create(title=myfake_kr.bs(), content=myfake_kr.text())
 <Feed: 장려하는 24/7 매트릭스>
 ```
+이제 쉘을 끄겠습니다.
+```python
+>>> exit()
+```
 다시 서버를 켜서 faker로 만든 피드를 확인합니다. 
 ```bash
 $ python manage.py runserver
