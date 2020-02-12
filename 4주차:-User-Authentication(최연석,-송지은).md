@@ -556,17 +556,17 @@ git commit -m "3-User_model-seminar"
 (슬슬 익숙하시나요 :—ㅇ)
 
 ```python
-# settings.py
+# snulion8th/settings.py
 INSTALLED_APPS = [
     ...
     'accounts.apps.AccountsConfig', #추가
 ]
 ```
 
-회원가입을 만들어보겠습니다. 사용자에게 회원가입을 하는 방법을 알려줘야겠죠.
+회원가입을 만들어보겠습니다. 사용자에게 회원가입을 하는 방법을 알려줘야겠죠. feedpage/templates/base.html에 회원가입을 넣어봅시다.
 
 ```html
-<!-- base.html -->
+<!-- feedpage/templates/base.html -->
 ...
 <header>
     <a href="{% url 'signup' %}">회원가입</a>
@@ -578,12 +578,14 @@ INSTALLED_APPS = [
 회원가입을 눌렀을 때 어떤 함수를 찾아가야하는지 알려줍시다!
 
 ```python
-# snulion7th/urls.py
+# snulion8th/urls.py
 urlpatterns = [
     ...
     path('accounts/', include('accounts.urls')), #추가
 ]
 ```
+
+accounts 폴더에 urls.py 파일을 만들어줍니다.
 
 ```python
 # accounts/urls.py
@@ -609,6 +611,8 @@ def signup(request):
 ```
 
 signup 함수가 `signup.html`을 render하는군요!
+
+feedpage앱에서 했던것과 마찬가지로, accounts폴더에 templates폴더를 만들고, 그 안에 accounts 폴더를 만든 후 그 안에 signup.html파일을 생성합니다.
 
 ```html
 <!-- accounts/templates/accounts/signup.html -->
@@ -667,7 +671,7 @@ User를 만들었으니 로그인을 해봅시다!
 로그인은 보통 로그인 버튼을 누르게 되면 시작되죠.
 
 ```html
-<!-- base.html -->
+<!-- feedpage/templates/base.html -->
 <header>
     <div style="text-align: right;">
         {% if user.is_authenticated %}
@@ -692,7 +696,7 @@ from django.urls import path
 from accounts import views
 
 urlpatterns = [
-    ...
+    path('signup/', views.signup, name='signup'),
     path('login/', views.login, name='login'),
     path('logout/', views.logout, name='logout'),
 ]
@@ -703,8 +707,7 @@ urlpatterns = [
 ```python
 # accounts/views.py
 from django.shortcuts import render
-
-# Create your views here.
+...
 def login(request):
     return render(request, 'accounts/login.html')
 
@@ -713,6 +716,7 @@ def logout(request):
 ```
 
 login 함수가 `login.html`을 render하는군요!
+그럼 accounts/templates/accounts/에 login.html 파일을 만들어봅시다.
 
 ```html
 <!-- accounts/templates/accounts/login.html -->
@@ -732,9 +736,11 @@ login 함수가 `login.html`을 render하는군요!
 ```
 
 `login.html`에 간단한 form을 만들어 보았습니다. 이름과 비밀번호를 입력하는 창이 있고 제출 버튼이 있습니다.
+폼을 제출하는 버튼을 누르면 다시 login 함수로 돌아오는 것을 알 수 있습니다. 이번에는 login 화면으로 돌아가면 안되겠죠! method가 POST일 때의 logic을 짜줍니다. 
 
 ```python
 # accounts/views.py
+from django.shortcuts import render
 from django.contrib.auth.models import User
 from django.contrib import auth
 from django.shortcuts import redirect
@@ -754,14 +760,14 @@ def login(request):
 ...
 ```
 
-폼을 제출하는 버튼을 누르면 다시 login 함수로 돌아오는 것을 알 수 있습니다. 이번에는 login 화면으로 돌아가면 안되겠죠! method가 POST일 때의 logic을 짜줍니다. 로그인이 되면 다시 feeds 페이지로, 정보가 틀리다면 로그인 페이지에 머물게 됩니다.
+로그인이 되면 다시 feeds 페이지로, 정보가 틀리다면 로그인 페이지에 머물게 됩니다.
 
 이렇게 로그인을 구현해봤습니다. 정석적인 방법이지만 사실 장고는 편리한 기능들을 이미 가지고 있습니다. 이제부터는 장고의 기능들을 활용하여 로그인/로그아웃을 구현해봅시다~
 
 장고는 로그인/로그아웃을 위해 기본적인 url들을 제공합니다.
 
 ```python
-# snulion7th/urls.py
+# snulion8th/urls.py
 # Add Django site authentication urls (for login, logout, password management)
 ...
 import feedpage.views
@@ -773,7 +779,7 @@ urlpatterns += [
 ]
 ```
 
-회원가입은 기존의 방법대로 놔두기 위해 따로 써주었습니다. 이제 우리가 작성했던 `url.py`는 삭제해도 괜찮습니다. 
+회원가입은 기존의 방법대로 놔두기 위해 따로 써주었습니다. 이제 우리가 작성했던 `urls.py`는 삭제해도 괜찮습니다. 
 
 이렇게 바꾼 뒤 `http://localhost:8000/accounts/login/`에 접속해보면 놀랍게도 page not found(404 error) 가 아닌
 
@@ -788,7 +794,6 @@ registration/login.html
 
 ```
 admin/
-events/
 feeds/
 [name='index']
 accounts/ login/ [name='login']
@@ -804,7 +809,7 @@ accounts/ reset/done/ [name='password_reset_complete']
 이렇게 추가된 url들의 목록을 확인할 수 있습니다.
 
 그럼 `http://localhost:8000/accounts/login/`가 요구하는 template을 만들어봅시다!
-templates 안에 registration 폴더를 만들고 accounts 폴더의 `login.html`을 registration 으로 옯기면 아까 만들어두었던 template으로 연결되는 것을 확인할 수 있습니다. 기존의 `login.html`은 이렇게 되어있죠.
+accounts폴더 안의 templates 안에 registration 폴더를 만들고 accounts 폴더의 `login.html`을 registration 으로 옯기면 아까 만들어두었던 template으로 연결되는 것을 확인할 수 있습니다. 기존의 `login.html`은 이렇게 되어있죠.
 
 ```html
 <!-- login.html -->
@@ -841,12 +846,12 @@ templates 안에 registration 폴더를 만들고 accounts 폴더의 `login.html
 로그인이 완료되면 index 페이지로 가도록 설정해줍시다.
 
 ```python
-# settings.py
+# snulion8th/settings.py
 # Redirect to home URL after login (Default redirects to /accounts/profile/)
 LOGIN_REDIRECT_URL = "/feeds/"
 ```
 
-아까 작성해두었던 `views.py`는 적용이 안되고 있으니 삭제해도 상관 없습니다. 그런데도 만들어둔 유저로 로그인해보면 알아서 authenticate한 후 login 이 됩니다.
+아까 작성해두었던 `accounts/views.py`의 login과 logout 함수는 적용이 안되고 있으니 지워버려도 상관 없습니다. 그런데도 만들어둔 유저로 로그인해보면 알아서 authenticate한 후 login 이 됩니다.
 
 [무슨 일이 일어났지](https://blog.hannal.com/2015/06/start_with_django_webframework_08/)  
 
@@ -856,7 +861,7 @@ LOGIN_REDIRECT_URL = "/feeds/"
 
 ## 로그아웃
 
-같은 방법으로 계속 진행해봅시다. 로그아웃된 페이지 `/accounts/logout/`에 들어가면 admin이 로그아웃한 페이지가 나온다.  이걸 overriding하려면 templates/registration에 `logout.html`을 생성하면 된다.  
+같은 방법으로 계속 진행해봅시다. 로그아웃된 페이지 `/accounts/logout/`에 들어가면 admin이 로그아웃한 페이지가 나옵니다.  이걸 overriding하려면 templates/registration에 `logout.html`을 생성하면 됩니다.
 
 ```html
 <!-- logout.html -->
@@ -953,7 +958,9 @@ JWT를 사용하는 방식에서는 서버에 정보를 저장하지 않습니�
 <br>
 
 
-# 과제
+***
+
+# 과제 (TODO : 과제 다시 정하기 ?? )
 
 ## 기본과제
 
@@ -981,4 +988,8 @@ Feed Page와 유사하지만 `Feed` 대신 `Event`를 다루는 `eventpage`라�
 
 1. 내 정보 수정 페이지를 구현해보세요.
 2. 2주차에 배운 `Faker`를 이용하여 `User` 객체와, 이에 대응하는 `Profile` 객체를 seed로 자동생성할 수 있는 코드를 짜보세요. (`Profile`의 `college`와 `major`에도 `Faker`가 생성한 데이터가 저장되게 해보세요!)
+
+
+***
+
 
