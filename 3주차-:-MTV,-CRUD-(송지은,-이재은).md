@@ -394,6 +394,7 @@ def delete(request, id):
 {% for feed in feeds %}
   <div style="border: 1px solid grey;">
     <a href="/feeds/{{ feed.id }}">더보기</a>
+    <a href="/feeds/{{feed.id}}/edit">edit</a>
     <a href="/feeds/{{ feed.id }}/delete">삭제</a> <!-- 추가 -->
 ...
 ```
