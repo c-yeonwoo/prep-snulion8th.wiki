@@ -131,6 +131,7 @@ $ python manage.py shell
 >>> user1 = User.objects.create_user('user1', 'a@a.com', 'user1111')
 >>> user2 = User.objects.create_user('user2', 'b@b.com', 'user2222')
 >>> user3 = User.objects.create_user('user3', 'c@c.com', 'user3333')
+>>> user4 = User.objects.create_user('user4', 'd@d.com', 'user4444')
 >>> exit()
 ```
 
@@ -201,7 +202,7 @@ Superuser created successfully.
 ```bash
 $ python manage.py shell
 >>> from django.contrib.auth.models import User
->>> superuser1 = User.objects.get(id=4)
+>>> superuser1 = User.objects.get(id=5)
 >>> user1 = User.objects.get(id=1)
 >>> user1.is_superuser
 >>> superuser1.is_superuser
@@ -398,7 +399,7 @@ from django.contrib.auth.models import User
 user1 = User.objects.get(id=1)
 user2 = User.objects.get(id=2)
 user3 = User.objects.get(id=3)
-superuser1 = User.objects.get(id=4)
+user4 = User.objects.get(id=4)
 profile1 = Profile.objects.create(user=user1, college="서울대학교", major="자유전공학부")
 profile2 = Profile.objects.create(user=user2, college="낙성대학교", major="자유전공학부")
 profile3 = Profile.objects.create(user=user3, college="서울대학교", major="건설환경공학부")
