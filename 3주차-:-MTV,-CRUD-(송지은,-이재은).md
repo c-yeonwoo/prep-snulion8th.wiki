@@ -55,7 +55,7 @@ class Feed(models.Model): # 모델 클래스명은 단수형을 사용 (Feeds(x)
 <br>
 <div markdown="1">
 Feed의 "속성": title, content, created_at, updated_at <br>
-Feed의 "행동": update_date(self), \_\_str\_\_(self)
+Feed의 "행동": update_date(self), __str__(self)
 </div>
 </details>
 
