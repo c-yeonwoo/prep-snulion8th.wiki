@@ -80,7 +80,7 @@ view에서 사용하던 python 변수를 html 템플릿으로 넘겨주는 역�
 ...
 <body>
     <h1>feed page</h1>
-    {% for feed in feeds %} # view의 render에서 받아온 feeds
+    {% for feed in feeds %} 
       <div style="border: 1px solid grey;">
         <a href="/feeds/{{ feed.id }}">더보기</a>
         <p>{{ feed.title }}</p>
@@ -205,7 +205,7 @@ $ python manage.py shell
 ...
 <body>
     <h1>feed page</h1>
-    <a href="/feeds/new">new feed</a> # 추가
+    <a href="/feeds/new">new feed</a> 
 ...
 ```
 하지만 아직 `/new` 경로가 존재하지 않죠. `feedpage/urls.py`에서 새 경로를 추가해 봅시다. 
