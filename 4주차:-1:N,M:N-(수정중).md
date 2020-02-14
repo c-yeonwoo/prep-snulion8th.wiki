@@ -453,6 +453,7 @@ def create_comment(request, id):
 ```py
 # ./feedpage/templates/feedpage/index.html
 ...
+<h1>feed page</h1>
 {% if user.is_authenticated %}        ##<--추가
         <a href = "/feeds/new"> new feed </a>
 {% endif %}                           ##<--추가
@@ -462,7 +463,25 @@ def create_comment(request, id):
 
 이제 `user` 가 로그인 했는지 확인하고, 로그인 된 경우만 글을 쓸 수 있습니다.
 
-**댓글에 대한 권한은 스스로 해보세요!**
+
+<details><summary>댓글 작성에 대한 권한은 직접해보세요 !! </summary>
+<p>
+
+```python
+#/feedpage/templates/feedpage/index.html
+...
+      {% if user.is_authenticated %}    ##<--추가
+        <form action="/feeds/{{ feed.id }}/comments/" method="POST">
+          {% csrf_token %}
+          <input type="text" name="content" />
+          <button type="submit">댓글 달기</button>
+        </form>
+      {% endif %}                       ##<--추가
+...
+```
+
+</p>
+</details>
 
 ### 글, 댓글 삭제 권한
 
@@ -478,7 +497,26 @@ def create_comment(request, id):
 
 글을 삭제하도록 요청하는 유저가 글쓴이와 같은 유저인 경우만 삭제버튼이 보이도록 했습니다.
 
-**댓글 삭제에 대한 권한은 스스로 해보세요!**
+<details><summary>댓글 삭제에 대한 권한은 직접해보세요 !! </summary>
+<p>
+
+```python
+#/feedpage/templates/feedpage/index.html
+...
+      {% for c in feed.feedcomment_set.all %}
+        <p>{{ c.content }}</p>
+        {% if request.user == c.author %}     ##<--추가
+          <form action="/feeds/{{ feed.id }}/comments/{{ c.id }}/" method="POST">
+              {% csrf_token %}
+              <button>댓글 삭제</button>
+          </form>
+        {% endif %}                           ##<--추가
+      {% endfor %}
+...
+```
+
+</p>
+</details>
 
 
 
