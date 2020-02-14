@@ -577,8 +577,9 @@ class Like(models.Model):
   > <br>
   > 📌 Q. 그렇다면 `user.feed_set`은 뭘까요? hint! feed.author을 유심히 관찰해보세요!<br>
   > <br>
-  > 바로, 해당 user가 작성한 feed를 모두 가지는 set입니다.
-  > 궁금한 분들은 서버를 켜서 첫번째로 생성한 유저로 로그인하여 두 개의 피드를 작성한 뒤, 쉘을 켜고 다음 코드를 실행해보세요 <br>
+  > 바로, 해당 user가 작성한 feed를 모두 가지는 set입니다.<br>
+  > 궁금한 분들은 서버를 켜서 첫번째로 생성한 유저로 로그인하여 두 개의 피드를 작성한 뒤, <br>
+  > 쉘을 켜고 다음 코드를 실행해보세요 <br>
 ```bash
 >>> from feedpage.models import Feed, FeedComment
 >>> from django.contrib.auth.models import User 
@@ -610,7 +611,8 @@ urlpatterns = [
 
 '좋아요' 버튼을 누르면 연결될 링크는 `/feeds/{{ feed.id }}/like`가 될 것입니다.
 
--왜 여기서 `<int:>` 안에 평소처럼 `id`가 아니라 `pk`라고 써져 있을까요? 이 안에 들어가는 이름은 변수이므로 정해진 이름이 있는게 아니고,
+- 왜 여기서 `<int:>` 안에 평소처럼 `id`가 아니라 `pk`라고 써져 있을까요?
+이 안에 들어가는 이름은 변수이므로 정해진 이름이 있는게 아니고,
 전달해주는 내용이 `Like` 모델이 `ForeignKey`로 받아올 `Feed` 모델의 `Primarykey` 라는 뜻 입니다. 즉 간단히 말하면 특정 피드의 아이디를 가져와서 `Like` 모델의 `Feed` 필드의 값으로 저장하겠다는 것을 쉽게 알수 있게 해줍니다.
 
 ### View: `feed_like` 메소드 추가
@@ -622,8 +624,6 @@ urlpatterns = [
 from .models import Feed, FeedComment, Like              # Like 추가
 ...
 from django.contrib.auth.models import User
-from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
 
 ...
 def feed_like(request, pk):
@@ -656,9 +656,11 @@ def feed_like(request, pk):
 이제 우리가 해준 routing 과 작성한 메소드를 요청할 templates 를 만져줍시다.
 
 ```python
-# index.html
+# feedpage/templates/feedpage/index.html
 ...
-	<a href="/feeds/{{ feed.id }}/like">{{ feed.liked_users.count }} Likes</a>
+      <a href="/feeds/{{ feed.id }}/like">{{ feed.liked_users.count }} Likes</a> ##<---추가
+      <a href="/feeds/{{ feed.id }}">더보기</a>
+      <a href="/feeds/{{feed.id}}/edit">edit</a>
 ...
 
 ```
@@ -814,12 +816,9 @@ urlpatterns = [
 
 ```python
 # views.py
-from .models import Feed, FeedComment, Like, Follow    # Follow 추가해주세요!
+from .models import Feed, FeedComment, Like, Follow, Profile    # Follow와 Profile 추가해주세요!
 ...
 from django.contrib.auth.models import User
-from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
-
 ...
 
 def follow_manager(request, pk):
@@ -861,22 +860,23 @@ def follow_manager(request, pk):
 
 ...
 	
+      <p>{{ feed.title }}</p>
+      <p>{{ feed.content }}</p>
       <!--수정!-->
-    <p>작성자:<strong>{{feed.author.username}}</strong>
-      (following: {{ feed.author.profile.follow_to.all.count }} / follower: {{ feed.author.profile.follow_from.all.count }})
-       {% if user.is_authenticated %}
-        {% if request.user != feed.author %}
-           <a href="/feeds/{{ feed.author.id }}/follow">
-             {% if request.user.profile not in feed.author.profile.follows.all %}
-                팔로우
-             {% else %}
-                팔로우 취소
-             {% endif %}
-           </a>
+      <p>작성자:<strong>{{feed.author.username}}</strong>
+        (following: {{ feed.author.profile.follow_to.all.count }} / follower: {{ feed.author.profile.follow_from.all.count }})
+        {% if user.is_authenticated %}
+          {% if request.user != feed.author %}
+            <a href="/feeds/{{ feed.author.id }}/follow">
+              {% if request.user.profile not in feed.author.profile.follows.all %}
+                  팔로우
+              {% else %}
+                  팔로우 취소
+              {% endif %}
+            </a>
+          {% endif %}
         {% endif %}
-        {% endif %}
-    </p>
-
+      </p>
 ...
 
 
@@ -884,13 +884,12 @@ def follow_manager(request, pk):
 
 - 피드 작성자 유저네임 옆에  feed.author.profile.follow_from.all.count로 해당 사람을 follow하고 있는 사람(follower:)과, feed.author.profile.follow_to.all.count로 해당 사람이 follow하고 있는 사람(following:)의 명수를 조회할 수 있게 했습니다!
 
--feed의 author(즉, 유저!) profile을 찾은뒤, 그 프로파일이 갖고있는 follow_to와 follow_from의 갯수를 카운트해준 것 입니다!
+- feed의 author(즉, 유저!) profile을 찾은뒤, 그 프로파일이 갖고있는 follow_to와 follow_from의 갯수를 카운트해준 것 입니다!
 
 
 - 먼저 if문을 통해, 사용자가 로그인이 되어있는지 확인한 후 자기자신이 아닌 사람들의 계정 옆에만 팔로우/언팔로우 버튼이 뜨게 했습니다!
 - 또, 그 하단에 if / else 문을 사용해 현재 로그인되어 있는 유저의 프로파일이 글 작성자의 follows목록에 없을시 '팔로우'가, follows목록에 있을 시 '팔로우 취소'가 나타나도록 설정해줬습니다!!
 
--원한다면 댓글에도 같은 방식으로 팔로우/팔로우취소를 적어주세요!
 
 ###  db 삭제 후 다시 생성하기
 
