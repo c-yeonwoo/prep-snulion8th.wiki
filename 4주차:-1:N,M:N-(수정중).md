@@ -66,14 +66,14 @@ ORM이란, 복잡한 데이터베이스 구문을 직접 입력할 필요없이 
 
 ### OneToOne
 
-첫 출현: [3주차 세미나 참고](https://github.com/leegakyeong/snulion2019/wiki/3%EC%A3%BC%EC%B0%A8:-User-Authentication#user-model-%ED%99%95%EC%9E%A5%ED%95%98%EA%B8%B0)
+첫 출현: [3주차 세미나 참고](https://github.com/yeonnseok/prep-snulion8th/wiki/3%EC%A3%BC%EC%B0%A8:-User-Authentication(%EC%B5%9C%EC%97%B0%EC%84%9D,-%EC%86%A1%EC%A7%80%EC%9D%80))
 
 테이블을 확장하기 위한 관계입니다. 테이블의 한 행에 다른 테이블의 한 행이 1:1로 대응됩니다. 아래와 같은 경우에 사용될 수 있습니다.
 
 - 한 테이블에 데이터를 몰아넣는 게 효율적이지 않을 때
 - 보안을 위해 일부 데이터를 따로 관리하고자 할 때
 
-데이터베이스에서는 어떤 식으로 표현될까요?
+저번 세미나 때 구현해봤던, User와 Profile의 관계가 OneToOne 관계입니다. 한 명의 유저가 하나의 프로필을 갖고, 하나의 프로필은 오직 한 명의 유저에게만 귀속됩니다.
 
 ### OneToMany
 
@@ -98,8 +98,8 @@ ORM이란, 복잡한 데이터베이스 구문을 직접 입력할 필요없이 
 
 | id   | name   |
 | ---- | ------ |
-| 1    | 이설빈 |
-| 2    | 서재성 |
+| 1    | 사자 |
+| 2    | 호랑이 |
 
 ###### books
 
@@ -111,8 +111,8 @@ ORM이란, 복잡한 데이터베이스 구문을 직접 입력할 필요없이 
 | 4    | 1         | 유지보수하기 어렵게 코딩하는 법 |
 | 5    | 1         | 보노보노처럼 살다니 다행이야    |
 
-- 이설빈 작가가 쓴 책은 뭘까요?
-- 서재성 작가가 쓴 책은 뭘까요?
+- 사자 작가가 쓴 책은 뭘까요?
+- 호랑이 작가가 쓴 책은 뭘까요?
 - '쉽게 배우는 알고리즘'의 저자는 누구일까요?
 
 ### ManyToMany
@@ -215,7 +215,7 @@ $ find . -path "*/migrations/*.pyc"  -delete
 `Feed` 클래스 코드 밑에 `FeedComment` 클래스를 작성해 줍니다. _(파이썬 컨벤션: 클래스명은 `PascalCase`)_
 
 ```py
-# ./feeds/models.py
+# ./feedpage/models.py
 ...
 class FeedComment(models.Model):
     content = models.TextField()
@@ -237,8 +237,8 @@ class FeedComment(models.Model):
 
 
 
-모델 간의 `1:n` 관계를 설정해 주는 `ForeignKey()` 메소드가 등장했습니다. 장고에서는 이 한 줄로 간단하게 `1:N`의 관계 설정이 끝납니다.
-앞서 세미나에서 설명한 것처럼 `Foreignkey`라는 것은 `1:n`관계를 구성하기 위해서 필요한 요소로, 즉 1이 되는 모델의 `primary key` 값입니다.
+모델 간의 `1:N` 관계를 설정해 주는 `ForeignKey()` 메소드가 등장했습니다. 장고에서는 이 한 줄로 간단하게 `1:N`의 관계 설정이 끝납니다.
+앞서 세미나에서 설명한 것처럼 `Foreignkey`라는 것은 `1:N`관계를 구성하기 위해서 필요한 요소로, 즉 1이 되는 모델의 `primary key` 값입니다.
 특정 `Feed`의 아이디를 가지고 있는 여러가지 `FeedComment`들, 즉 하나의 글에 여러가지 댓글이 달리게 되는 것 입니다. 
 
 - `ForeignKey` 메소드 쓰는 법 <br>
@@ -247,7 +247,9 @@ class FeedComment(models.Model):
 
 <details>
   <summary>CASCADE란 뭘까요?</summary><br>
-  SQL에서 쓰는  `ON DELETE CASCADE`를 장고에서 쓰는 방식입니다. 반대로 `FeedComment` 를 삭제한다고 해서 이 `FeedComment`가 참조하고 있는 `Feed`가 삭제되는 것은 아닙니다. 참조하고 있는 `tuple`(여기서는 생성된 각각의 모델 인스턴스를 의미합니다!!)이 삭제되는 경우만 해당 `tuple`을 참조하는 다른 `tuple`들이 모두 삭제됩니다. 간단히 말해 글이 삭제되면 댓글도 모두 삭제된다는 뜻! 궁금하면 <a href="https://docs.djangoproject.com/en/2.2/ref/models/fields/">링크</a>에 가서 `CASCADE`를 찾아보도록 해요! <a href = "https://www.opentutorials.org/course/2614/15110">SQL문법</a>에 대해서 꼭 이해할 필요는 없지만 알아두면 유익하답니다!
+  <ol>
+    SQL에서 쓰는  `ON DELETE CASCADE`를 장고에서 쓰는 방식입니다. 반대로 `FeedComment` 를 삭제한다고 해서 이 `FeedComment`가 참조하고 있는 `Feed`가 삭제되는 것은 아닙니다. 참조하고 있는 `tuple`(여기서는 생성된 각각의 모델 인스턴스를 의미합니다!!)이 삭제되는 경우만 해당 `tuple`을 참조하는 다른 `tuple`들이 모두 삭제됩니다. 간단히 말해 글이 삭제되면 댓글도 모두 삭제된다는 뜻! 궁금하면 <a href="https://docs.djangoproject.com/en/2.2/ref/models/fields/">링크</a>에 가서 `CASCADE`를 찾아보도록 해요! <a href = "https://www.opentutorials.org/course/2614/15110">SQL문법</a>에 대해서 꼭 이해할 필요는 없지만 알아두면 유익하답니다!
+  </ol>
 </details>
 
 이제 `migrate`를 해 줍니다. 
@@ -286,9 +288,10 @@ feed라는 ForeignKey를 받을때 그 feed의 id라는 뜻으로 해당 피드�
 ...
 ```
 
-서버를 켜서 글에 댓글들이 잘 달렸나 확인해 봅니다.
+쉘을 끄고 서버를 켜서 글에 댓글들이 잘 달렸나 확인해 봅니다.
 
 ```bash
+>>> exit()
 $ python manage.py runserver
 ```
 
@@ -321,15 +324,13 @@ $ python manage.py runserver
 
 ```
 
-여기서 feed라는 이름으로 가져온 특정 Feed의 FeedComment들을 c라고 해서 포문을 돌리는 것을 볼 수 있는데요!
-`feed.feedcomment`라고 하지않고 `feed.feedcomment_set`이라고 하는 것을 알 수 있습니다. 왜그럴까요?
-1:N관계를 맺어주는 경우 한 개의 Feed에는 여러개의 FeedComment가 생성될 수 있지만 한 개의 FeedComment는 한 개의 Feed만을 가집니다.
-그것이 1:N이죠! 따라서 1의 입장에서는 `자신.모델이름소문자_set`이라는 용어로 자신의 n관계 셋을 불러오고, n의 입장에서는 `자신.모델이름소문자`의 형태로 관계맺어진 1을 불러옵니다. 
+여기서 feed라는 이름으로 가져온 특정 Feed의 FeedComment들을 c라고 해서 포문을 돌리는 것을 볼 수 있는데요!<br>
+`feed.feedcomment`라고 하지않고 `feed.feedcomment_set`이라고 하는 것을 알 수 있습니다. 왜그럴까요?<br>
+1:N관계를 맺어주는 경우, 한 개의 Feed에는 여러개의 FeedComment가 생성될 수 있지만 한 개의 FeedComment는 한 개의 Feed만을 가집니다. 그것이 1:N이죠! <br>
+따라서 1의 입장에서는 `자신.모델이름소문자_set`이라는 용어로 자신의 n관계 셋을 불러오고, n의 입장에서는 `자신.모델이름소문자`의 형태로 관계맺어진 1을 불러옵니다.<br>
 
 * Feed "어떤피드"가 1:n 관계맺은 FeedComment를 모두 불러올 때 =  어떤피드.feedcomment_set
 * FeedComment "어떤피드코멘트"가 1:n 관계맺은 Feed를 불러올 때 = 어떤피드코멘트.feed
-
-shell에서 연습해 보세요!
 
 이제 새로 만든 `댓글 달기`와 `댓글 삭제` 버튼이 실제로 작동하게 해 봅시다!
 
@@ -410,6 +411,11 @@ class FeedComment(models.Model):
 `Feed`,`FeedComment`에도 `author` 필드를 만들고 `ForeignKey` 로 `User`를 참조하게 해줍니다.
 
 모델의 필드가 변했으니 db.sqlite3 파일을 지워주고 다시 migration을 해주세요!
+```bash
+ $ python manage.py makemigrations
+ $ python manage.py migrate
+```
+
 
 
 
