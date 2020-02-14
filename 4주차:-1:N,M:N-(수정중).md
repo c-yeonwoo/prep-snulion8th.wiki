@@ -518,7 +518,8 @@ def create_comment(request, id):
 </p>
 </details>
 
-
+서버를 켜서, 두 개의 아이디를 새로 만들고 (오늘 데이터 파일을 지워줬기 때문에 이전에 만들어주었던 아이디는 없어졌습니다) <br>
+본인이 쓴 댓글만 지울 수 있는지 확인해보세요 !!
 
 여기 까지가 `1:N`에 대한 핸즈온이였습니다. 
 개념을 재고해보면서 휴식시간!
@@ -572,16 +573,25 @@ class Like(models.Model):
   > [(번역) Django Tips #8 Blank or Null?](https://wayhome25.github.io/django/2017/09/23/django-blank-null/)
 
 - `related_name`: User에서 접근할 때 related_name으로 feed에 접근할 수 있습니다.
-
   > 즉 feed에 liked_users라는 테이블을 만들어준 것처럼, user에도 (related_name으로 지정한) feeds_liked라는 테이블이 생기게 됩니다. feed.liked_users는 해당 feed에 좋아요를 누른 users일테고, user.feeds_liked는 해당 user가 좋아하는 feeds겠지요.
-  >
-  > 📌 Q. 그렇다면 `user.feed_set`은 뭘까요?
-  >
-  > hint! feed.author을 유심히 관찰해보세요!
+  > <br>
+  > 📌 Q. 그렇다면 `user.feed_set`은 뭘까요? hint! feed.author을 유심히 관찰해보세요!<br>
+  > <br>
+  > 바로, 해당 user가 작성한 feed를 모두 가지는 set입니다.
+  > 궁금한 분들은 서버를 켜서 첫번째로 생성한 유저로 로그인하여 두 개의 피드를 작성한 뒤, 쉘을 켜고 다음 코드를 실행해보세요 <br>
+```bash
+>>> from feedpage.models import Feed, FeedComment
+>>> from django.contrib.auth.models import User 
+>>> user1=User.objects.get(id=1)
+>>> user1.feed_set
+>>> user1.feed_set.get(id=1)
+>>> user1.feed_set.get(id=2)
+```
+
 
 - `through` 옵션은 중간 테이블을 나타내는 모델을 지정하는데 사용합니다. 이 경우 `Like` 모델을 중간 테이블로 사용하겠다는 것입니다.
 
-중간 모델인 `Like`를 만들었습니다.
+중간 모델인 `Like`를 만들었습니다. 
 
 - 이 모델이 `User`와 `Feed`를 참조하고 있음을 명시해줍니다.
 - 우리가 '추가 정보'로 저장하고자 했던 것(`created_at`)도 테이블을 만들어 줍니다.
