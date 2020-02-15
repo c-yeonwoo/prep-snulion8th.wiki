@@ -294,10 +294,10 @@ urlpatterns = [
 ```python
 # feedpage/views.py
 ...
-def show(request, id):
-    if request.method == 'GET': # show
-        feed = Feed.objects.get(id=id)
-        return render(request, 'feedpage/show.html', {'feed': feed})
+def show(request,id):
+    feed=Feed.objects.get(id=id)
+    return render(request,'feedpage/show.html',{'feed':feed})
+
 ```
 에디터 혹은 터미널에서 `feedpage/templates/feedpage/show.html` 생성
 ```html
@@ -318,21 +318,24 @@ def show(request, id):
 ```
 
 #### Update(edit)
-index.html에 edit 페이지로 가는 a 태그를 추가합니다. <br> 
+show.html에 edit 페이지로 가는 a 태그를 추가합니다. <br> 
 이때, 선택한 특정 feed의 edit 페이지로 가기 위해 feed.id 사용 {{ django python 문법 준수 }}
 ```python
-# feedpage/templates/feedpage/index.html
+# feedpage/templates/feedpage/show.html
 ...
-      <div style="border: 1px solid grey;">
-        <a href="/feeds/{{ feed.id }}">더보기</a>
-        <a href="/feeds/{{feed.id}}/edit">edit</a> #추가
+    <div>
+      <a href="/feeds">home</a>
+      <a href="/feeds/{{feed.id}}/edit">edit</a> ##추가
+      <p>{{ feed.title }}</p>
+      <p>{{ feed.content }}</p>
+    </div>
 ```
 feed 내용 수정 위해 input 추가
 ```python
 # feedpage/templates/feedpage/edit.html
 ...
   <h1>edit feed</h1>
-    <form action="/feeds/{{ feed.id }}/" method="POST">
+    <form action="/feeds/{{ feed.id }}/edit" method="POST">
       {% csrf_token %}
       <p>title</p>
       <input name="title" value={{ feed.title }} /> <br />
@@ -351,20 +354,17 @@ path('<int:id>/edit', views.edit, name='edit'), # 추가
 ```python
 # feedpage/views.py
 ...
-def show(request,id): 
+def edit(request, id):
     if request.method == 'GET':
-        feed=Feed.objects.get(id=id)
-        return render(request,'feedpage/show.html',{'feed':feed})
-    elif request.method == 'POST': #추가
+        feed = Feed.objects.get(id=id)
+        return render(request, 'feedpage/edit.html', {'feed': feed})
+    elif request.method == 'POST':
         feed=Feed.objects.get(id=id)
         feed.title=request.POST['title']
         feed.content=request.POST['content']
         feed.save()
+        feed.update_date()
         return redirect('/feeds/'+str(id)) 
-...
-def edit(request, id):
-    feed = Feed.objects.get(id=id)
-    return render(request, 'feedpage/edit.html', {'feed': feed})
 ```
 
 #### Delete(delete)
