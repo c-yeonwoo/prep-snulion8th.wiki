@@ -3,41 +3,41 @@
 
 윈도우
 ```cmd
-> workon django
+> workon seminar
 ```
 맥
 ```bash
-$ pyenv activate Django
+$ pyenv activate seminar
 ```
 이후 터미널에서 실행하는 명령은 cmd 기준으로 표기했으며, 운영체제별 명령어에 차이는 없습니다. 
 
 프로젝트를 만들기 전에, 가장 상위 디렉토리로 이동합니다.
 ```cmd
-(django) > cd
+(seminar) > cd
 ```
 ls 명령어를 사용하면, 현재 디렉토리에 포함되는 디렉토리와 파일들을 터미널에서 확인할 수 있습니다.
 ```cmd
-(django) > ls
+(seminar) > ls
 ```
 원하는 디렉토리로 이동합니다. Desktop에 프로젝트를 만든다고 가정하고 진행하겠습니다.
 ```cmd
-(django) > cd Desktop
+(seminar) > cd Desktop
 ```
 현재 경로를 확인하기 위해서는 pwd 명령어를 사용합니다.
 ```cmd
-(django) > pwd
+(seminar) > pwd
 ```
 
 > _레포지토리 fork하는 부분, 일단은 snulion8th 폴더를 mkdir로 생성 후 진행함_
 
 
 ```cmd
-(django) > cd snulion8th
-(django) > django-admin startproject snulion8th .
+(seminar) > cd snulion8th
+(seminar) > django-admin startproject snulion8th .
 ```
 일단 개발 서버를 켜서 로켓이 잘 뜨는지 확인해 주세요. 
 ```cmd
-(django) > python manage.py runserver
+(seminar) > python manage.py runserver
 ```
 웹브라우저에서 주소창에 localhost:8000을 입력합니다. 다음과 같은 화면이 생겼나요 ?
 
@@ -76,7 +76,7 @@ TIME_ZONE =  'Asia/Seoul'
 
 `feedpage`라는 이름의 앱을 만들어 봅시다. 만들기 전에 control-C를 눌러 서버를 잠시 꺼 주세요!
 ```cmd
-(django) > django-admin startapp feedpage
+(seminar) > django-admin startapp feedpage
 ```
 `snulion8th/settings.py`에 이 프로젝트에서 `feedpage`라는 앱을 사용할 것이라고 알려 줍시다.
 ```python
@@ -153,9 +153,9 @@ My first Django project!
 
 이제 지금까지 만든 프로젝트를 깃허브에 올려 봅시다. 
 ```cmd
-(django) > git add .
-(django) > git commit -m "1-django_project-seminar"
-(django) > git push
+(seminar) > git add .
+(seminar) > git commit -m "1-django_project-seminar"
+(seminar) > git push
 ```
 다시 여러분의 `snulion7th` 리포지토리 페이지로 가 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
 
@@ -184,9 +184,9 @@ My first Django project!
 
 수정한 프로젝트를 다시 github에 올려 봅시다.
 ```shell
-(django) > git add .
-(django) > git commit -m "1-html_tip-seminar"
-(django) > git push
+(seminar) > git add .
+(seminar) > git commit -m "1-html_tip-seminar"
+(seminar) > git push
 ```
 
 ***
