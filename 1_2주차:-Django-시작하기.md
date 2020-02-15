@@ -173,7 +173,7 @@ My first Django project!
 <html>
   <head>
     <meta charset='utf-8'>
-    <title>snulion<title>
+    <title>snulion</title>
   </head>
   <body>
     <h1>Hello World!</h1>
