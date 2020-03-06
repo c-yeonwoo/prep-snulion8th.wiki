@@ -100,7 +100,7 @@ CSS 작업의 경우에는 원리를 이해하고 나면 반복적인 작업들�
     top: 0; /*화면 가장 위에 위치시키는 속성 */
     z-index: 1; /* 배치 순서를 나타내는 속성, 숫자가 클 수록 앞에 보이게 됨 */
     background-color: white;
-    border-bottom: 1px solid rgba(var(--b6a,219,219,219),1);
+    border-bottom: 1px solid rgba(var(--b6a,219,219,219),1); /*1px은 테두리의 크기,solid는 테두리의 패턴,rgba~는 색상정보*/
 }
 ```
 이렇게 하면 전체 header를 감싸는 div의 스타일 속성들을 결정해줄 수 있습니다.
@@ -115,7 +115,52 @@ CSS 작업의 경우에는 원리를 이해하고 나면 반복적인 작업들�
 
 (둘의 차이를 더 알고 싶다면?) `https://coding-factory.tistory.com/187`
 
-이러한 속성을 이용해서 작성해둔 html 코드를 꾸며줄 css 코드를 완성한 예시는 아래와 같습니다.
+이러한 속성을 이용해서 작성해둔 html 코드를 계속해서 꾸며주면 되는데요, codecademy에서 제대로 배우지 못했을테지만 매우 중요한 개념이 있습니다!
+
+## FLEX
+우리에게는 많이 익숙한 단어일텐데요, css 상에서 쓰여지는 flex는 그 의미가 조금 다릅니다.
+flex란 flexible box를 의미하며 앞에서 언급된 display의 속성값 중 하나입니다.
+
+대부분 사이트는 전체 레이아웃이 수직 구성이며 ‘위-아래’로 스크롤 하여 사용합니다.
+레이아웃을 구성할 때 가장 많이 사용하는 요소(Elements)들이 기본적으로 블록(Block) 개념으로 표시되며 이는 뷰에 수직(위에서 아래로)으로 쌓이기 때문에 수직 구성은 상대적으로 쉽게 만들 수 있습니다.
+하지만 수평(왼쪽에서 오른쪽으로) 구성의 경우는 상황이 조금 다릅니다.
+
+문제는 수평 구조를 만드는 속성이 명확하지 않았기 때문인데, 그래서 많은 경우 <table>나 float 혹은 inline-block 등의 도움을 받았습니다.
+하지만 이러한 방법들은 다양한 문제(Clear, White space 등, 해결은 가능하지만..)를 가지고 있기 때문에 결국 수평 레이아웃 구성의 차선책일 뿐입니다.
+
+하지만, 만약 우리가 Flex라는 개념을 사용한다면 수평 구조 레이아웃을 쉽게 구성할 수 있습니다.(물론 flex를 이용해서 수직 구조 레이아웃도 손쉽게 만들 수 있습니다)
+
+Flex는 2개의 개념으로 나뉘는데, 첫 번째는 Container 두 번째는 Items 입니다.
+위에서 살펴본 바와 같이 Container는 Items를 감싸는 부모 요소이며, 각 Item을 정렬하기 위해선 Container가 필수입니다.
+
+<img width="885" alt="스크린샷 2020-03-06 오후 5 35 48" src="https://user-images.githubusercontent.com/48688233/76066597-42199d80-5fd1-11ea-93d2-c629e22a2ae5.png">
+
+Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유의해서 사용하면 됩니다.
+자주 사용되는 속성들에 대해 정리한 내용은 다음과 같습니다.
+
+- display : flex 개념 안의 다른 속성들을 사용하기 위해서는 Container의 display의 속성값을 flex 또는 inline-flex로 설정해두어야 합니다
+- flex-direction: Container 내부에 item 들이 어느 방향으로 쌓일지를 결정해주는 속성입니다. (기본값: row)
+- justify-content: 정렬 방법을 설정합니다(flex-start, flex-end, center 등등의 값이 있음)
+
+위 3가지 속성은 모두 Container에 해당하는 요소에 적용해주면 되고, 보다 세밀한 조절이 필요한 경우에는 이외의 다른 속성들까지 이용하면 됩니다.
+(flex에 대해서 보다 자세한 내용을 알고 싶다면?)`https://heropy.blog/2018/11/24/css-flexible-box/`
+
+이전에 만들어두었던 header는 정렬이 되지 않은채로 어설프게 있었죠? 이제 css 코드를 조금 더 추가해 봅시다. 
+```css
+#index.css
+
+.header_inner {
+    max-width: 1010px;
+    padding: 16px; 
+    margin: auto;
+    width: 100%;
+    display: flex;
+}
+
+```
+이렇게 하면 header 내부의 요소들이 알맞게 잘 정렬되는 것을 알 수 있습니다.
+
+이제까지 배운 속성들을 이용해서 작성해둔 html 코드를 꾸며줄 css 코드를 완성한 예시는 아래와 같습니다.
 ```css
 #index.css
 * {
