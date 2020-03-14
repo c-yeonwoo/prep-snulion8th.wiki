@@ -105,21 +105,22 @@ INSTALLED_APPS = [
 #### view
 다음으로는 Django에게 방금 만든 Hello World를 보여 달라고 요청하는 view를 만들어 봅시다.
 ```python
-# feeds/view.py
+# feedpage/view.py
 ...
 def index(request):
     return render(request, 'feedpage/index.html')
 ```
 #### url
 ```python
+# snulion8th/urls.py
 ...
 from django.contrib import admin
 from django.urls import path
-+ import feedpage.views
+import feedpage.views      #추가
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    + path('', feedpage.views.index, name='index'),
+    path('', feedpage.views.index, name='index'),   #추가
 ]
 ```
 다시 서버를 켜서 방금 index.html에 적은 코드가 뜨는 것을 확인해 주세요.
