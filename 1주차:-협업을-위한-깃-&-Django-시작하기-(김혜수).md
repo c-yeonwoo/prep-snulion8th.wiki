@@ -92,6 +92,8 @@ INSTALLED_APPS = [
 ]
 ...
 ```
+자 다음으로는 다음 시간에 배울 MTV를 아주 살짝 맛볼텐데요, 지금은 그냥 그러려니 하고 따라와주세요 :)
+
 #### template
 ![image](https://user-images.githubusercontent.com/43427306/74299303-92655d00-4d8f-11ea-955c-483b85eacb4d.png)<br>`feedpage` 폴더 안에 `templates` 폴더를 만들고, 다시 그 안에 `feedpage` 폴더를 만든 다음 `index.html` 파일을 만들어 줍니다. 
 > **왜 굳이 `feedpage`라는 폴더를 또 만드나요?**
@@ -123,10 +125,16 @@ urlpatterns = [
     path('', feedpage.views.index, name='index'),   #추가
 ]
 ```
-다시 서버를 켜서 방금 index.html에 적은 코드가 뜨는 것을 확인해 주세요.
+여기까지 작업한 내용을 저장해주세요(auto save를 켜두면 편리해요 ! )
+다음 명령으로 서버를 다시 켜봅시다.
+```bash
+$ python manage.py runserver
+```
+그리고 localhost:8000에 들어가서 방금 index.html에 적은 코드가 뜨는 것을 확인해 주세요.
 ![image](https://user-images.githubusercontent.com/22510942/54982555-6bbefc00-4fee-11e9-9aa9-59c59029e85b.png)
 
 ## Github에 내 프로젝트 올리기
+자 이제 작업한 내용을 github에 올려봅시다.
 먼저 현재 위치에서 `.gitignore`라는 이름의 파일을 만들어 줍니다. 파일 안에는 아래와 같은 내용들을 적어 주세요.<br>
 * [`.gitignore`가 왜 필요한가요?](https://help.github.com/en/articles/ignoring-files#create-a-local-gitignore)<br>
 * 참고) https://gitignore.io/api/django
