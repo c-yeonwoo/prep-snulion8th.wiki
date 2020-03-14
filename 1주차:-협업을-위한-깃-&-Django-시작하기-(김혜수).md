@@ -151,15 +151,6 @@ local_settings.py
 db.sqlite3
 media
 ```
-다음에는 같은 위치에서 `README.md`라는 파일을 만들어 줍니다. `.md` 확장자로 끝나는 파일을 마크다운*markdown*이라고 부릅니다. <br>
-* [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)<br>
-* [`README.md`가 왜 필요한가요?](https://help.github.com/en/articles/about-readmes)
-
-`README.md` 파일에 쓰고 싶은 내용을 적어 줍시다. 
-```md
-# snulion8th
-My first Django project!
-```
 
 ***
 
