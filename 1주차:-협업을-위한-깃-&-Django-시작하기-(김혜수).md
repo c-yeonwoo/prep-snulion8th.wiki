@@ -1,6 +1,6 @@
 VS CODE의 TERMINAL을 켜주세요 !
 
-##협업을 위한 깃
+## 협업을 위한 깃
 
 ## Django 시작하기
 일단 Django를 설치한 가상환경을 켜 주세요!
