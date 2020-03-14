@@ -40,6 +40,8 @@ ls 명령어를 사용하면, 현재 디렉토리에 포함되는 디렉토리�
 
 ![image](https://user-images.githubusercontent.com/43427306/74297717-0f420800-4d8b-11ea-83ab-b488a8aaeeca.png)<br>
 
+자 이제 VS CODE를 실행하고, file>open...에서 방금 만든 snulion8th 폴더를 선택해서 열어주세요.
+
 만들어진 프로젝트의 구조는 다음과 같이 생겼습니다. 
 
 ![image](https://user-images.githubusercontent.com/43427306/74297817-503a1c80-4d8b-11ea-86e7-664560270605.png)<br>`snulion8th` 폴더 안에 이름이 같은 `snulion8th` 폴더와 `manage.py` 파일이 생겼습니다. 
