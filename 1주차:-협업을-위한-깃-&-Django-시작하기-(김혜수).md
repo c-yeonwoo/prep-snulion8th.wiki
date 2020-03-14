@@ -30,7 +30,7 @@ ls 명령어를 사용하면, 현재 디렉토리에 포함되는 디렉토리�
 깃 실습에서 생성된 snulion8th 폴더로 이동하고, 해당 폴더에 장고 프로젝트를 만들어봅시다.
 ```cmd
 (seminar) > cd snulion8th
-(seminar) > django-admin startproject snulion8th .    <--startproject 뒤에 한 칸 띄고 점을 꼭 !! 찍어주세요
+(seminar) > django-admin startproject snulion8th .    <--snulion8th 뒤에 한 칸 띄고 점을 꼭 !! 찍어주세요
 ```
 일단 개발 서버를 켜서 로켓이 잘 뜨는지 확인해 주세요. 
 ```cmd
