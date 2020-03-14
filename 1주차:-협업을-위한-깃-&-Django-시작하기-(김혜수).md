@@ -1,3 +1,7 @@
+VS CODE의 TERMINAL을 켜주세요 !
+
+##협업을 위한 깃
+
 ## Django 시작하기
 일단 Django를 설치한 가상환경을 켜 주세요!
 
@@ -40,7 +44,7 @@ ls 명령어를 사용하면, 현재 디렉토리에 포함되는 디렉토리�
 
 ![image](https://user-images.githubusercontent.com/43427306/74297717-0f420800-4d8b-11ea-83ab-b488a8aaeeca.png)<br>
 
-자 이제 VS CODE를 실행하고, file>open...에서 방금 만든 snulion8th 폴더를 선택해서 열어주세요.
+자 이제 VS CODE의file>open...에서 방금 만든 snulion8th 폴더를 선택해서 열어주세요.
 
 만들어진 프로젝트의 구조는 다음과 같이 생겼습니다. 
 
