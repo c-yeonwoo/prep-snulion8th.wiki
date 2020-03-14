@@ -92,7 +92,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    + 'feedpage.apps.FeedpageConfig',
+    'feedpage.apps.FeedpageConfig',  #추가
 ]
 ...
 ```
