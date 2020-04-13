@@ -15,23 +15,11 @@ $ pyenv activate seminar
 ```
 이후 터미널에서 실행하는 명령은 cmd 기준으로 표기했으며, 운영체제별 명령어에 차이는 없습니다. 
 
-프로젝트를 만들기 전에, 가장 상위 디렉토리로 이동합니다.
-```cmd
-(seminar) > cd
-```
-ls 명령어를 사용하면, 현재 디렉토리에 포함되는 디렉토리와 파일들을 터미널에서 확인할 수 있습니다.
-```cmd
-(seminar) > ls
-```
-원하는 디렉토리로 이동합니다. Desktop에 프로젝트를 만든다고 가정하고 진행하겠습니다.
+프로젝트를 만들기 전에,원하는 디렉토리로 이동합니다. Desktop에 프로젝트를 만든다고 가정하고 진행하겠습니다.
 ```cmd
 (seminar) > cd Desktop
 ```
-현재 경로를 확인하기 위해서는 pwd 명령어를 사용합니다.
-```cmd
-(seminar) > pwd
-```
-깃 실습에서 생성된 snulion8th 폴더로 이동하고, 해당 폴더에 장고 프로젝트를 만들어봅시다.
+snulion8th 폴더를 만들고, 해당 폴더에 장고 프로젝트를 만들어봅시다.
 ```cmd
 (seminar) > cd snulion8th
 (seminar) > django-admin startproject snulion8th .    <--snulion8th 뒤에 한 칸 띄고 점을 꼭 !! 찍어주세요
