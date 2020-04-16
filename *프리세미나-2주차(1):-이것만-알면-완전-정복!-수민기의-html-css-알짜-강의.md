@@ -7,13 +7,13 @@
 
 우선 지난 번에 설치했던 vscode를 켠 다음, 지난 시간 복습차 터미널을 이용해서 바탕화면에 practice-instagram 이라는 폴더를 만들어 봅시다!
 
-<img width="494" alt="스크린샷 2020-04-14 오후 7 02 40" src="https://user-images.githubusercontent.com/48688233/79212410-8fb3e080-7e82-11ea-9976-fd5786e5ba97.png">
+<img width="494" alt="스크린샷 2020-04-14 오후 7 02 40" src="https://user-images.githubusercontent.com/48688233/79212410-8fb3e080-7e82-11ea-9976-fd5786e5ba97.png">
 
 여기서 지난 시간에 사용했던 vim 편집기를 이용해서 html, css 파일을 작성할 수도 있지만, vscode를 이용해서 코딩을 하는 것이 훨씬 가독성이 좋으니, open folder 버튼을 클릭해서 방금 만든 practice-instagram 이라는 폴더를 열어줍니다!
 
 그 다음 아래 사진에 표시된 버튼을 이용해서 index.html이라는 파일을 만들어보겠습니다
 
-<img width="1009" alt="스크린샷 2020-04-14 오후 6 55 16" src="https://user-images.githubusercontent.com/48688233/79213443-27fe9500-7e84-11ea-8c0d-5420bdfafced.png">
+<img width="1009" alt="스크린샷 2020-04-14 오후 6 55 16" src="https://user-images.githubusercontent.com/48688233/79213443-27fe9500-7e84-11ea-8c0d-5420bdfafced.png">
 
 # Html 작성해보기
 
@@ -30,14 +30,14 @@
 
 바탕화면에 만들어 둔, practice-instagram 폴더를 들어가서 index.html 파일을 우클릭해서 자주 사용하는 브라우저로 열어주면 지금까지 코딩한 내용을 확인해볼 수 있습니다!
 
-<img width="567" alt="스크린샷 2020-04-14 오후 7 40 39" src="https://user-images.githubusercontent.com/48688233/79216317-eff95100-7e87-11ea-9442-2cb69cd3b4a7.png">
+<img width="567" alt="스크린샷 2020-04-14 오후 7 40 39" src="https://user-images.githubusercontent.com/48688233/79216317-eff95100-7e87-11ea-9442-2cb69cd3b4a7.png">
 
 
 이제 본격적으로 html, css를 이용한 페이지를 작성해봅시다.
 
 오늘 우리가 최종적으로 만들어볼 페이지는 바로 간단한 버전의 instagram 입니다!(아래 그림 참고)
 
-<img width="auto" height="600" alt="스크린샷 2020-01-02 오후 11 36 09" src="https://user-images.githubusercontent.com/48682172/71672351-012ac000-2db9-11ea-80f3-35f51b15d580.png">
+<img width="auto" height="600" alt="스크린샷 2020-01-02 오후 11 36 09" src="https://user-images.githubusercontent.com/48682172/71672351-012ac000-2db9-11ea-80f3-35f51b15d580.png">
 
 ***
 ## Html의 구조
@@ -94,7 +94,7 @@ class라는 속성을 이용해서 각 태그의 이름을 정해줄 수 있고,
 태그와 클래스를 이용해서 우리가 작성할 웹의 레이아웃을 작성하게 됩니다.
 
 ## 웹의 레이아웃
-<img width="700" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673799-0e49ae00-2dbd-11ea-80f2-fa42c4921868.jpg">
+<img width="700" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673799-0e49ae00-2dbd-11ea-80f2-fa42c4921868.jpg">
 
 우리가 사용하는 웹은 다양한 레이아웃으로 구성됩니다. HTML5는 Header, Nav, Section, Article 등 여러가지 요소가 있으며, 이를 어떻게 부모 자식 관계로 구성하냐에 따라 웹의 레이아웃이 달라집니다. 
 
@@ -105,7 +105,7 @@ class라는 속성을 이용해서 각 태그의 이름을 정해줄 수 있고,
 
 ***
 
-<img width="800" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673236-975fe580-2dbb-11ea-8867-ef5c03700c97.png">
+<img width="800" alt="div설명" src="https://user-images.githubusercontent.com/48682172/71673236-975fe580-2dbb-11ea-8867-ef5c03700c97.png">
 
 그럼 이제 html을 작성해볼까요?
 가장 먼저 head의 title을 달아줍니다.
@@ -198,7 +198,7 @@ cf: html에서 사용하는 태그들은 예외적인 태그(ex: input)들을 �
 
 먼저 header div 내의 로고, 검색바, 버튼에 사용하는 태그 종류는 아래와 같습니다.
 
-<img width="900" alt="스크린샷 2020-01-03 오전 1 45 44" src="https://user-images.githubusercontent.com/48682172/71679484-085ac980-2dcb-11ea-9480-1ddcb2feb051.png">
+<img width="900" alt="스크린샷 2020-01-03 오전 1 45 44" src="https://user-images.githubusercontent.com/48682172/71679484-085ac980-2dcb-11ea-9480-1ddcb2feb051.png">
 
 
 ### 홈 로고 넣기
@@ -227,7 +227,7 @@ cf: html에서 사용하는 태그들은 예외적인 태그(ex: input)들을 �
 
 * 이미지 경로 찾는 방법
 
-<img width="372" alt="스크린샷 2020-01-03 오전 1 24 39" src="https://user-images.githubusercontent.com/48682172/71678154-d7c56080-2dc7-11ea-80a3-7ba1f4cffcb0.png">
+<img width="372" alt="스크린샷 2020-01-03 오전 1 24 39" src="https://user-images.githubusercontent.com/48682172/71678154-d7c56080-2dc7-11ea-80a3-7ba1f4cffcb0.png">
 
 ### 검색바 만들기
 
@@ -274,7 +274,7 @@ input text의 placeholder은 검색창에 기본으로 띄우는 단어입니다
 
 img 태그 대신에 위의 i 태그를 복사해서 붙여넣기 해도 됩니다!
 
-<img width="400" alt="스크린샷 2020-01-03 오전 1 42 00" src="https://user-images.githubusercontent.com/48682172/71679294-9a160700-2dca-11ea-8dd0-abbe07a90060.png">
+<img width="400" alt="스크린샷 2020-01-03 오전 1 42 00" src="https://user-images.githubusercontent.com/48682172/71679294-9a160700-2dca-11ea-8dd0-abbe07a90060.png">
 
 그럼 이제, 지금까지 작성해본 html 파일을 직접 확인해보도록 합시다!
 
@@ -533,7 +533,7 @@ Display 를 flex(flexible box)로 설정해두는 경우에는 다양한 변형�
 Flex는 2개의 개념으로 나뉘는데, 첫 번째는 Container 두 번째는 Items 입니다.
 위에서 살펴본 바와 같이 Container는 Items를 감싸는 부모 요소이며, 각 Item을 정렬하기 위해선 Container가 필수입니다.
 
-<img width="885" alt="스크린샷 2020-03-06 오후 5 35 48" src="https://user-images.githubusercontent.com/48688233/76066597-42199d80-5fd1-11ea-93d2-c629e22a2ae5.png">
+<img width="885" alt="스크린샷 2020-03-06 오후 5 35 48" src="https://user-images.githubusercontent.com/48688233/76066597-42199d80-5fd1-11ea-93d2-c629e22a2ae5.png">
 
 Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유의해서 사용하면 됩니다.
 자주 사용되는 속성들에 대해 정리한 내용은 다음과 같습니다.
@@ -582,7 +582,7 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 웹 상에서 보여지는 글씨체를 설정해주는 가장 쉽고 보편적인 방법은 구글 폰트 api를 사용하는 것 입니다.
 (구글 폰트) `https://fonts.google.com/` 들어가기
 
-<img width="1432" alt="스크린샷 2020-01-03 오전 2 24 04" src="https://user-images.githubusercontent.com/48688233/71681642-8f5e7080-2dd0-11ea-867c-088d7f7c66dc.png">
+<img width="1432" alt="스크린샷 2020-01-03 오전 2 24 04" src="https://user-images.githubusercontent.com/48688233/71681642-8f5e7080-2dd0-11ea-867c-088d7f7c66dc.png">
 
 그림에 나와 있는 순서대로 원하는 글씨체를 선택한 뒤, 코드를 복사해 html의 head태그에 복사해줍니다.
 
