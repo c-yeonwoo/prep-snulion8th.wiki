@@ -48,8 +48,8 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Page Title</title>
     <meta charset="utf-8">
+    <title>Page Title</title>
   </head>
   <body>
     <div>Welcome Lions!</div>
@@ -401,9 +401,6 @@ codecademy 강의를 들었다면 한번쯤 봤을테지만, css 작업을 할 �
 #index.css
 
 .button {
-    flex-direction: row;
-    flex: 1 0 0%;
-    justify-content: flex-end;
     height: 24px;
     margin-top: auto;
     margin-bottom: auto;
@@ -548,10 +545,20 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 (flex에 대해서 보다 자세한 내용을 알고 싶다면?)`https://heropy.blog/2018/11/24/css-flexible-box/`
 
 ***
-방금 배운 flex라는 속성을 이용해서 header와 header_inner div의 속성을 지정해주는 코드는 다음과 같습니다.
+방금 배운 flex라는 속성을 이용해서 button, header와 header_inner div의 속성을 지정해주는 코드는 다음과 같습니다.
 
 ```css
 #index.css
+
+.button {
+    flex-direction: row;
+    flex: 1 0 0%;
+    justify-content: flex-end;
+    height: 24px;
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+}
 
 .header {
     height: 77px; 
