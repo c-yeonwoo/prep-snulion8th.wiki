@@ -740,12 +740,28 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 2주 휴식기간 동안 html, css 마스터가 되어 볼까요?😊
 
 인스타그램 클론 코딩을 한 경험을 바탕으로 인프런 사이트의 메인 페이지를 팀원들과 같이 만들어보아요.
+에어비앤비 사이트 바로가기 > https://www.airbnb.co.kr/
 
-인프런 사이트 바로가기 > https://www.inflearn.com/
+에어비앤비의 메인페이지와 숙소를 검색했을 때 나오는 숙소리스트 화면을 팀원들과 협업해서 만들어보아요! 아래 이미지를 참고해서 팀원들과 파트를 나누고 레포지토리를 만들어서 협업해봅시다.
 
-인프런의 메인페이지를 4명이 나눠서 개발할 수 있도록 분량을 나눠놓았습니다. 아래 이미지를 참고해서 팀원들과 파트를 나누고 레포지토리를 만들어서 협업해봅시다.
+**메인뷰_1**
 
 <img alt="클로닝과제1.png" src="https://github.com/yeonnseok/prep-snulion8th/blob/sumin/%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%A5%E1%84%87%E1%85%B5%E1%84%8B%E1%85%A2%E1%86%AB%E1%84%87%E1%85%B51.png">
+
+***
+
+**메인뷰_2**
+
 <img alt="클로닝과제2.png" src="https://github.com/yeonnseok/prep-snulion8th/blob/sumin/%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%A5%E1%84%87%E1%85%B5%E1%84%8B%E1%85%A2%E1%86%AB%E1%84%87%E1%85%B52.png">
+
+***
+
+**메인뷰_3**
+
 <img alt="클로닝과제3.png" src="https://github.com/yeonnseok/prep-snulion8th/blob/sumin/%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%A5%E1%84%87%E1%85%B5%E1%84%8B%E1%85%A2%E1%86%AB%E1%84%87%E1%85%B53.png">
+
+***
+
+**숙소리스트뷰_1**
+
 <img alt="클로닝과제4.png" src="https://github.com/yeonnseok/prep-snulion8th/blob/sumin/%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%A5%E1%84%87%E1%85%B5%E1%84%8B%E1%85%A2%E1%86%AB%E1%84%87%E1%85%B54.png">
