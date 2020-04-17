@@ -419,7 +419,7 @@ codecademy 강의를 들었다면 한번쯤 봤을테지만, css 작업을 할 �
 
 하지만 여전히 header는 정렬이 되지 않아 어설픈 상태로 존재하고 있음을 확인할 수 있습니다. 
 
-이 정렬을 예쁘게 해주기 위해서는 header의 item들을 감싸고 있는 header_inner div 에 flex라는 속성을 지정해주어야 합니다.
+이 정렬을 예쁘게 해주기 위해서는 header의 item들을 감싸고 있는 header_inner div 과 button들에 flex라는 속성을 지정해주어야 합니다.
 
 flex라는 속성은 css에서 매우 중요하지만, codecademy에서는 제대로 설명되어있지 않기 때문에, 이를 비롯해 꼭 짚고 넘어가면 좋을 중요한 개념들을 함께 배워봅시다!
 
