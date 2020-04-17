@@ -551,9 +551,9 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 #index.css
 
 .button {
-    flex-direction: row; /* **추가** 정렬 방향이 row 형태로 되게 하는 속성 */
-    flex: 1 0 0%; /* **추가**  */
-    justify-content: flex-end; /* **추가** cotents들을 div 끝에 맞춰 정렬해주는 속성 */
+    flex-direction: row; /* 추가 : 정렬 방향이 row 형태로 되게 하는 속성 */
+    flex: 1; /* 추가 : 컨텐츠들의 크기를 전체 div에 맞게 크기를 조절해주는 속성  */
+    justify-content: flex-end; /* 추가 :  cotents들을 div 끝에 맞춰 정렬해주는 속성 */
     height: 24px;
     margin-top: auto;
     margin-bottom: auto;
@@ -582,9 +582,14 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 
 (직접 실험해보기 > https://www.w3schools.com/cssref/playit.asp?filename=playcss_flex-direction&preval=row )
 
+* flex (값) : Item의 너비(증가, 감소, 기본)를 설정하는 단축 속성입니다.
+
+(직접 실험해보기 > https://developer.mozilla.org/ko/docs/Web/CSS/flex )
+
 * justify-content : div 내에 남는 공간이 있을때 content들을 어디 기준으로 정렬할까에 대한 속성입니다.
 
 (직접 실험해보기 > https://css-tricks.com/almanac/properties/j/justify-content/ )
+
 
 이렇게 하면 header 내부의 요소들이 알맞게 잘 정렬되는 것을 알 수 있습니다.
 
