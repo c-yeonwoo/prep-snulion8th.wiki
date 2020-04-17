@@ -423,7 +423,6 @@ codecademy 강의를 들었다면 한번쯤 봤을테지만, css 작업을 할 �
     height: 24px;
     margin-top: auto;
     margin-bottom: auto;
-    display: flex;
 }
 
 .icon {
