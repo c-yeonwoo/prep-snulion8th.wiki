@@ -274,9 +274,26 @@ input text의 placeholder은 검색창에 기본으로 띄우는 단어입니다
 
 `https://fontawesome.com/icons`
 
-img 태그 대신에 위의 i 태그를 복사해서 붙여넣기 해도 됩니다!
+`fontawesome 아이콘 사용법`
+1. 회원가입 후 마이페이지에서 자신의 kit을 확인한다.
+<img src="https://ifh.cc/v-fGxu4e">
 
+2. script 코드를 복사 한 뒤 자신의 html 파일 head 태그에 넣어준다.
+````html
+<head>
+    <meta charset="utf-8">
+    <title>Page Title</title>
+    <script src="https://kit.fontawesome.com/55af2b838e.js" crossorigin="anonymous"></script>
+</head>
+````
+3. 넣고 싶은 곳에 아이콘의 i 태그를 복붙해서 넣는다.
 <img width="400" alt="스크린샷 2020-01-03 오전 1 42 00" src="https://user-images.githubusercontent.com/48682172/71679294-9a160700-2dca-11ea-8dd0-abbe07a90060.png">
+
+````html
+<a href = "https://www.instagram.com/">
+    <i class="fas fa-bell"></i>
+</a>
+````
 
 그럼 이제, 지금까지 작성해본 html 파일을 직접 확인해보도록 합시다!
 
@@ -292,6 +309,7 @@ css는 HTML 문서의 스타일을 꾸밀 때 사용하는 스타일 시트 언�
 ## 스타일 적용 방법
 이 때, 스타일을 꾸미는 방법은 크게 세 가지가 있는데요,
 1. 태그에 style 속성을 부여해서 적용하는 방법
+
 ```html
   <div style=“background-color:blue; width: 100px; height: 100px”></div>
 ```
