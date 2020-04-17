@@ -574,13 +574,13 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 #index.css
 
 .button {
+    display: flex; /* 추가 */
     flex-direction: row; /* 추가 : 정렬 방향이 row 형태로 되게 하는 속성 */
     flex: 1; /* 추가 : 컨텐츠들의 크기를 전체 div에 맞게 크기를 조절해주는 속성  */
     justify-content: flex-end; /* 추가 :  cotents들을 div 끝에 맞춰 정렬해주는 속성 */
     height: 24px;
     margin-top: auto;
     margin-bottom: auto;
-    display: flex;
 }
 
 .header {
@@ -703,13 +703,13 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 }
 
 .button {
+    display: flex; 
     flex-direction: row;
-    flex: 1 0 0%;
-    justify-content: flex-end;
+    flex: 1;
+    justify-content: flex-end; 
     height: 24px;
     margin-top: auto;
     margin-bottom: auto;
-    display: flex;
 }
 
 .icon {
