@@ -49,6 +49,7 @@
 <html>
   <head>
     <title>Page Title</title>
+    <meta charset="utf-8">
   </head>
   <body>
     <div>Welcome Lions!</div>
@@ -56,9 +57,10 @@
 </html>
 ```
 
-* !DOCTYPE html은 이 문서가 HTML 5 버전으로 작성되어져 있음을 선언해주는 부분입니다
+* !DOCTYPE html은 이 문서가 HTML 5 버전으로 작성되어져 있음을 선언해주는 부분입니다.
+* meta charset 은 웹브라우저 인코딩이 부정확 할 때, 한글이 깨져 보이지 않기 위해 써 주는 코드입니다.
 * html은 HTML 페이지에 기본적으로 필요한 태그입니다
-* head는 문서에 직접적으로 보여지진 않지만, 필요한 정보들인 meta information 을 적어두는 태그입니다
+* head는 문서에 직접적으로 보여지진 않지만, 필요한 정보들인 meta information 을 적어두는 태그입니다.
 * title은 문서의 제목을 적어두는 태그입니다.
 * body는 눈에 보이는 요소들을 적는 태그입니다.
 * div는 영역을 구분해주는 태그로 가장 자주 사용하게 될 태그입니다.
