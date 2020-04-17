@@ -542,7 +542,11 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 - justify-content: 정렬 방법을 설정합니다(flex-start, flex-end, center 등등의 값이 있음)
 
 위 3가지 속성은 모두 Container에 해당하는 요소에 적용해주면 되고, 보다 세밀한 조절이 필요한 경우에는 이외의 다른 속성들까지 이용하면 됩니다.
-(flex에 대해서 보다 자세한 내용을 알고 싶다면?)`https://heropy.blog/2018/11/24/css-flexible-box/`
+(flex에 대해서 보다 자세한 내용을 알고 싶다면?) > `https://heropy.blog/2018/11/24/css-flexible-box/` 
+
+> flex는 CSS 속성 중에서도 가장 중요하지만 까다로운 개념입니다. 지금 이해가 되지 않아도 걱정하지 말아요! flex를 좀 더 익히고 싶은 8기분들은 귀여운 개구리 옮기기 게임으로 연습해보아요😊
+
+[게임으로 flex 연습하기](https://flexboxfroggy.com/#ko)
 
 ***
 방금 배운 flex라는 속성을 이용해서 button, header와 header_inner div의 속성을 지정해주는 코드는 다음과 같습니다.
