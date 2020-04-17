@@ -578,17 +578,11 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
     display: flex;
 }
 ```
-* flex direction : 정렬의 방향을 지정해줍니다. row, column, initial 등이 있습니다.
+* **flex direction** : 정렬의 방향을 지정해줍니다. row, column, initial 등이 있습니다. > [직접 실험해보기](https://www.w3schools.com/cssref/playit.asp?filename=playcss_flex-direction&preval=row)
 
-[직접 실험해보기](https://www.w3schools.com/cssref/playit.asp?filename=playcss_flex-direction&preval=row)
+* **flex (값)** : Item의 너비(증가, 감소, 기본)를 설정하는 단축 속성입니다. > [직접 실험해보기](https://developer.mozilla.org/ko/docs/Web/CSS/flex)
 
-* flex (값) : Item의 너비(증가, 감소, 기본)를 설정하는 단축 속성입니다.
-
-[직접 실험해보기](https://developer.mozilla.org/ko/docs/Web/CSS/flex)
-
-* justify-content : div 내에 남는 공간이 있을때 content들을 어디 기준으로 정렬할까에 대한 속성입니다.
-
-[직접 실험해보기](https://css-tricks.com/almanac/properties/j/justify-content/)
+* **justify-content** : div 내에 남는 공간이 있을때 content들을 어디 기준으로 정렬할까에 대한 속성입니다. > [직접 실험해보기](https://css-tricks.com/almanac/properties/j/justify-content/)
 
 
 이렇게 하면 header 내부의 요소들이 알맞게 잘 정렬되는 것을 알 수 있습니다.
