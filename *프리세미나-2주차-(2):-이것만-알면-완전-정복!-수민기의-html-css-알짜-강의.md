@@ -551,9 +551,9 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 #index.css
 
 .button {
-    flex-direction: row;
-    flex: 1 0 0%;
-    justify-content: flex-end;
+    flex-direction: row; /* **추가** 정렬 방향이 row 형태로 되게 하는 속성 */
+    flex: 1 0 0%; /* **추가**  */
+    justify-content: flex-end; /* **추가** cotents들을 div 끝에 맞춰 정렬해주는 속성 */
     height: 24px;
     margin-top: auto;
     margin-bottom: auto;
@@ -578,6 +578,12 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
     display: flex;
 }
 ```
+* flex direction : 정렬의 방향을 지정해줍니다. row, column, initial 등이 있습니다.
+(직접 실험해보기 > https://www.w3schools.com/cssref/playit.asp?filename=playcss_flex-direction&preval=row )
+
+* justify-content : div 내에 남는 공간이 있을때 content들을 어디 기준으로 정렬할까에 대한 속성입니다.
+(직접 실험해보기 > https://css-tricks.com/almanac/properties/j/justify-content/ )
+
 이렇게 하면 header 내부의 요소들이 알맞게 잘 정렬되는 것을 알 수 있습니다.
 
 이제는 정말 인스타그램과 비교해도 비슷할 법한 정도로 헤더가 완성이 되었습니다.
