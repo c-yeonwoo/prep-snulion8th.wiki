@@ -546,6 +546,7 @@ Container와 Items에 적용하는 속성이 구분되어 있다는 점을 유�
 > flex는 CSS 속성 중에서도 가장 중요하지만 까다로운 개념입니다. 지금 이해가 되지 않아도 걱정하지 말아요! flex를 좀 더 익히고 싶은 8기분들은 귀여운 개구리 옮기기 게임으로 연습해보아요😊
 
 [게임으로 연습하기](https://flexboxfroggy.com/#ko)
+
 [flex에 대한 자세한 내용 참고하기](https://heropy.blog/2018/11/24/css-flexible-box/)
 
 ***
