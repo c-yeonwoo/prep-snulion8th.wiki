@@ -277,7 +277,7 @@ input text의 placeholder은 검색창에 기본으로 띄우는 단어입니다
 > **fontawesome 아이콘 사용법**
 
 1. 회원가입 후 마이페이지에서 자신의 kit을 확인한다.
-<img alt = "fontcode" src="/Users/sumin/Downloads/font.png">
+<img alt = "fontcode" src="https://github.com/yeonnseok/prep-snulion8th/blob/sumin/font.png">
 
 2. script 코드를 복사 한 뒤 자신의 html 파일 head 태그에 넣어준다.
 ````html
