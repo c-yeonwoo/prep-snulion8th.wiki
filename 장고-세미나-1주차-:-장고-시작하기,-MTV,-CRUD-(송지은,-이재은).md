@@ -11,15 +11,23 @@ $ pyenv activate seminar
 ```
 이후 터미널에서 실행하는 명령은 cmd 기준으로 표기했으며, 운영체제별 명령어에 차이는 없습니다. 
 
-프로젝트를 만들기 전에,원하는 디렉토리로 이동합니다. Desktop에 프로젝트를 만든다고 가정하고 진행하겠습니다.
-```cmd
-(seminar) > cd Desktop
-```
-snulion8th 폴더를 만들고, 해당 폴더에 장고 프로젝트를 만들어봅시다.
+지난 시간, 과제 제출을 위한 세팅에서 원격 저장소와 연결한 snulion8th폴더로 이동합니다.
 ```cmd
 (seminar) > cd snulion8th
+```
+
+그리고 여러분의 브랜치로 이동해주세요 !!
+
+```cmd
+(seminar) > git checkout 자기이름
+```
+
+이제 snulion8th 프로젝트를 시작합니다.
+
+```
 (seminar) > django-admin startproject snulion8th .    <--snulion8th 뒤에 한 칸 띄고 점을 꼭 !! 찍어주세요
 ```
+
 일단 개발 서버를 켜서 로켓이 잘 뜨는지 확인해 주세요. 
 ```cmd
 (seminar) > python manage.py runserver
@@ -89,9 +97,22 @@ INSTALLED_APPS = [
 > `feedpage/templates/feedpage` 라고 만들 필요 없이, 그냥 `feedpage/templates` 에 넣어도 되지 않을까? 라고 생각할지도 모릅니다. 그러나 이것은 별로 좋은 생각이 아닙니다. Django 는 이름이 일치하는 첫번째 template 을 선택하는데, 만약 동일한 template 이름이 다른 어플리케이션에 있을 경우 Django 는 이 둘간의 차이를 구분하지 못합니다. Django 에게 정확한 template 을 지정하기 위해서 가장 편리한 방법은 _이름공간_ 으로 구분짓는 것인데, 어플리케이션의 이름으로 된 디렉토리에 이러한 template 들을 넣으면 됩니다. [출처](https://docs.djangoproject.com/ko/2.1/intro/tutorial03/)
 
 `index.html` 안에는 쓰고 싶은 말을 써 줍시다. 지금까지 공부한 html 지식을 활용해 보아요! 
+
 ```html
-<h1>Hello World!</h1>
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset='utf-8'>
+    <title>snulion</title>
+  </head>
+  <body>
+    <h1>Hello World!</h1>
+  </body>
+</html>
 ```
+
 #### view
 다음으로는 Django에게 방금 만든 Hello World를 보여 달라고 요청하는 view를 만들어 봅시다.
 ```python
@@ -119,6 +140,7 @@ urlpatterns = [
 $ python manage.py runserver
 ```
 그리고 localhost:8000에 들어가서 방금 index.html에 적은 코드가 뜨는 것을 확인해 주세요.
+
 ![image](https://user-images.githubusercontent.com/22510942/54982555-6bbefc00-4fee-11e9-9aa9-59c59029e85b.png)
 
 ## Github에 내 프로젝트 올리기
@@ -144,7 +166,7 @@ media
 (seminar) > git commit -m "1-django_project-seminar"
 (seminar) > git push
 ```
-다시 여러분의 `snulion7th` 리포지토리 페이지로 가 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
+다시 여러분의 `snulion8th` 리포지토리 페이지로 가 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
 
 ***
 
