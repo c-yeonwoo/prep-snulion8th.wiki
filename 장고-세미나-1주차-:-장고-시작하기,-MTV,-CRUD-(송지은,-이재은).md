@@ -199,7 +199,7 @@ media
 #### 시작 전에
 `feeds/`로 시작하는 url로 들어오는 요청은 모두 feedpage 앱에서 처리하도록 합시다. 장고에서는 반드시 경로의 끝에 `/`를 써 주어야 합니다.  
 ```python
-# ./snulion8th/urls.py 
+# seminar/seminar/urls.py 
 ...
 from django.contrib import admin
 from django.urls import path
@@ -215,7 +215,7 @@ urlpatterns = [
 include() 함수는 다른 URLconf 들을 참조할 수 있도록 도와줍니다. Django 가 함수 include() 를 만나게 되면, URL 의 그 시점까지 일치하는 부분을 잘라내고, 남은 문자열 부분을 후속 처리를 위해 include 된 URLconf 로 전달합니다. <br><br>
 이제 에디터에서 혹은 터미널에서 `feedpage/urls.py` 를 생성합니다.
 ```python
-# ./feedpage/urls.py
+# seminar/feedpage/urls.py
 from django.urls import path
 from feedpage import views
 
@@ -225,7 +225,7 @@ urlpatterns = [
 ```
 #### Model
 ```python
-# ./feedpage/models.py
+# seminar/feedpage/models.py
 from django.db import models
 from django.utils import timezone # 장고는 created_at과 updated_at을 알아서 만들어 주지 않음. id는 만들어 줌
 
@@ -253,10 +253,19 @@ Feed의 "행동": update_date(self), __str__(self)
 </div>
 </details>
 
+모델을 수정했으니 터미널에서 migrate를 해 줍시다. 
+> **migrate를 하는 이유?** <br><br>
+> 재은이가 알려줄 거임 <br><br>
+
+```bash
+$ python manage.py makemigrations  # 내가 짠 파이썬 코드를 DB가 알아들을수 있게 번역하는 명령어
+$ python manage.py migrate  # migrate는 DB에 그 내용을 적용하라는 명령어
+```
+
 
 #### View
 ```python
-# ./feedpage/views.py
+# seminar/feedpage/views.py
 from django.shortcuts import render
 from .models import Feed # 추가. (참고: .models == feedpage.models)
 
@@ -270,7 +279,7 @@ view에서 사용하던 python 변수를 html 템플릿으로 넘겨주는 역�
 
 #### Template
 ```html
-<!-- ./feedpage/templates/feedpage/index.html -->
+<!-- seminar/feedpage/templates/feedpage/index.html -->
 ...
 <body>
     <h1>feed page</h1>
@@ -284,17 +293,14 @@ view에서 사용하던 python 변수를 html 템플릿으로 넘겨주는 역�
 </body>
 ...
 ```
-
-이제 콘솔에서 migrate를 해 줍시다. (-> models.py 다음에 있는 게 낫지 않을까 생각 - 지은) 
-> **migrate를 하는 이유?** <br><br>
-> 재은이가 알려줄 거임 <br><br>
-
-```bash
-$ python manage.py makemigrations  # 내가 짠 파이썬 코드를 DB가 알아들을수 있게 번역하는 명령어
-$ python manage.py migrate  # migrate는 DB에 그 내용을 적용하라는 명령어
-```
 #### seeding <br>
-하지만 서버를 켜서 확인해 봐도 제목밖에 안 보입니다. 아직 feed 데이터가 없기 때문이에요! Django 쉘에서 직접 데이터를 추가해 봅시다. 
+자 MTV를 만졌으니 이제 서버를 켜서 확인해볼까요 ??
+
+```cmd
+$ python manage.py runserver
+
+서버를 켜서 확인해 봐도 feedpage라는 제목밖에 안 보입니다. 아직 feed 데이터가 없기 때문이에요! Django 쉘에서 직접 데이터를 추가해 봅시다. 우선 터미널에서 control-C를 눌러 서버를 꺼주세요
+
 ```bash
 $ python manage.py shell
 >>> from feedpage.models import Feed
@@ -360,7 +366,7 @@ $ python manage.py runserver
 ```
 피드 100개, 1000개를 한꺼번에 만들고 싶다면 어떻게 할까요? 
 ```python
-# feedpage/models.py
+# seminar/feedpage/models.py
 ...
 from faker import Faker # 추가
 
