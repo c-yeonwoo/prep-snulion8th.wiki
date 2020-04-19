@@ -594,16 +594,14 @@ def delete(request, id):
 {% for feed in feeds %}
   <div style="border: 1px solid grey;">
     <a href="/feeds/{{ feed.id }}">더보기</a>
-    <a href="/feeds/{{feed.id}}/edit">edit</a>
     <a href="/feeds/{{ feed.id }}/delete">삭제</a> <!-- 추가 -->
 ...
 ```
-> 생각해 볼 것: 그럼 delete 메소드는 어떻게 쓸 수 있을까?
 
 #### 템플릿 상속
 `index.html`, `new.html`, `show.html` 세 파일에서 중복되는 코드가 많이 있습니다. html 파일을 만들 때마다 그것들을 일일이 써 줘야 하는 것은 매우 귀찮은 일이기 때문에, Django에서는 **템플릿 상속**이라는 기능을 제공합니다. 
 
-`templates` 폴더 바로 아래에 `base.html`이라는 파일을 만들어 주세요. 그리고  재사용할 코드를 적어 줍시다. 
+`templates` 폴더 **바로 아래** 에 `base.html`이라는 파일을 만들어 주세요. 그리고  재사용할 코드를 적어 줍시다. 
 ```html
 <!-- feedpage/templates/base.html -->
 <!DOCTYPE html>
@@ -635,10 +633,25 @@ def delete(request, id):
     <meta charset="utf-8">
     <title>snulion</title>
   </head>
-  <body>
   <!-- 추가 -->
   <header style="width: 100%; background-color: mediumslateblue; color: white; text-align: left;">Snulion Feed Page</header>
-
+  <body>
+  {% block content %}
+  {% endblock %}
+  </body>
+</html>
 ...
 ```
-> **질문:** 헤더 주변에 왜 공백이 생기는 걸까요?
+
+이제 서버를 켜서 제대로 작동되는지 한번 확인해보세요. 
+```bash
+$ python manage.py runserver
+```
+
+마지막으로 여러분이 지금까지 작업한 내용을 커밋&푸시하고 마치겠습니다.
+
+```bash
+$ git add .
+$ git commit -m "1-django-seminar CRUD"
+$ git push
+```
