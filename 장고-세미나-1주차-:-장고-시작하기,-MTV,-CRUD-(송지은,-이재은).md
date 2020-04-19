@@ -1,5 +1,8 @@
 ## Django 시작하기
-일단 Django를 설치한 가상환경을 켜 주세요!
+
+VS Code를 실행하고, 저번처럼 file>open... 에서 지난 시간에 만든 snulion8th 폴더를 열어주세요.
+
+그리고 터미널을 열어주신 후, Django를 설치한 가상환경을 켜 주세요!
 
 윈도우
 ```cmd
@@ -12,6 +15,8 @@ $ pyenv activate seminar
 
 지난 시간, 과제 제출을 위한 세팅에서 원격 저장소와 연결한 snulion8th폴더로 이동합니다.
 ```cmd
+(seminar) > pwd   <-- 현재 경로 확인
+...
 (seminar) > cd snulion8th
 ```
 
@@ -21,25 +26,34 @@ $ pyenv activate seminar
 (seminar) > git checkout 자기이름
 ```
 
-이제 snulion8th 프로젝트를 시작합니다.
+이제 seminar 라는 이름의 프로젝트를 시작합니다. 
 
-```
-(seminar) > django-admin startproject snulion8th .    <--snulion8th 뒤에 한 칸 띄고 점을 꼭 !! 찍어주세요
-```
-
-일단 개발 서버를 켜서 로켓이 잘 뜨는지 확인해 주세요. 
 ```cmd
+(seminar) > django-admin startproject seminar
+```
+
+그럼 snulion8th 폴더 아래에 seminar라는 폴더가 생기고, seminar 폴더 안에 seminar라는 폴더가 하나 더 생기고 manage.py라는 파일도 함께 생길거에요.
+
+<img width="300" alt="스크린샷 2020-04-19 오후 4 55 10" src="https://user-images.githubusercontent.com/43427306/79682611-a4b3b980-825e-11ea-8d21-d051fd07a04f.png">
+
+seminar 폴더로 들어가서, manage.py 파일을 이용하여 서버를 켜봅시다.
+
+```cmd
+(seminar) > cd seminar
 (seminar) > python manage.py runserver
 ```
+
 웹브라우저에서 주소창에 localhost:8000을 입력합니다. 다음과 같은 화면이 생겼나요 ?
 
 ![image](https://user-images.githubusercontent.com/43427306/74297717-0f420800-4d8b-11ea-83ab-b488a8aaeeca.png)<br>
 
-자 이제 VS CODE의file>open...에서 방금 만든 snulion8th 폴더를 선택해서 열어주세요.
-
 만들어진 프로젝트의 구조는 다음과 같이 생겼습니다. 
 
-![image](https://user-images.githubusercontent.com/43427306/74297817-503a1c80-4d8b-11ea-86e7-664560270605.png)<br>`snulion8th` 폴더 안에 이름이 같은 `snulion8th` 폴더와 `manage.py` 파일이 생겼습니다. 
+<img width="200" alt="스크린샷 2020-04-19 오후 5 11 20" src="https://user-images.githubusercontent.com/43427306/79682868-cc0b8600-8260-11ea-81c4-8771f73e252c.png">
+
+`seminar` 폴더 안에 이름이 같은 `seminar` 폴더와 `manage.py` 파일이 생겼습니다. 
+
+'seminar/seminar'폴더 안에는 settings.py, urls.py 등의 파일들이 생겼습니다.
 
 `settings.py` 에서는 할 수 있는 일들이 많습니다. 우리 프로젝트의 언어와 시간대를 한국에 맞추어 봅시다. 
 
@@ -66,12 +80,14 @@ TIME_ZONE =  'Asia/Seoul'
 프로젝트의 언어가 한국어로 바뀐 것을 확인할 수 있습니다. 
 
 ### 새 앱 만들기
-> **Django 앱이란?** 프로젝트를 기능 단위로 쪼갠 덩어리
+> **Django 앱이란?** 프로젝트를 기능 단위로 쪼갠 덩어리입니다. 하나의 프로젝트 안에는 하나의 웹사이트를 구성하는 여러 앱이 존재할 수 있습니다.
 
 `feedpage`라는 이름의 앱을 만들어 봅시다. 만들기 전에 control-C를 눌러 서버를 잠시 꺼 주세요!
+
 ```cmd
 (seminar) > django-admin startapp feedpage
 ```
+
 `snulion8th/settings.py`에 이 프로젝트에서 `feedpage`라는 앱을 사용할 것이라고 알려 줍시다.
 ```python
 # settings.py
@@ -90,7 +106,10 @@ INSTALLED_APPS = [
 자 다음으로는 MTV를 아주 살짝 맛볼텐데요, 지금은 그냥 그러려니 하고 따라와주세요 :)
 
 #### template
-![image](https://user-images.githubusercontent.com/43427306/74299303-92655d00-4d8f-11ea-955c-483b85eacb4d.png)<br>`feedpage` 폴더 안에 `templates` 폴더를 만들고, 다시 그 안에 `feedpage` 폴더를 만든 다음 `index.html` 파일을 만들어 줍니다. 
+![image](https://user-images.githubusercontent.com/43427306/74299303-92655d00-4d8f-11ea-955c-483b85eacb4d.png)<br>
+
+`feedpage` 폴더 안에 `templates` 폴더를 만들고, 다시 그 안에 `feedpage` 폴더를 만든 다음 `index.html` 파일을 만들어 줍니다. 
+
 > **왜 굳이 `feedpage`라는 폴더를 또 만드나요?**
 > 
 > `feedpage/templates/feedpage` 라고 만들 필요 없이, 그냥 `feedpage/templates` 에 넣어도 되지 않을까? 라고 생각할지도 모릅니다. 그러나 이것은 별로 좋은 생각이 아닙니다. Django 는 이름이 일치하는 첫번째 template 을 선택하는데, 만약 동일한 template 이름이 다른 어플리케이션에 있을 경우 Django 는 이 둘간의 차이를 구분하지 못합니다. Django 에게 정확한 template 을 지정하기 위해서 가장 편리한 방법은 _이름공간_ 으로 구분짓는 것인데, 어플리케이션의 이름으로 된 디렉토리에 이러한 template 들을 넣으면 됩니다. [출처](https://docs.djangoproject.com/ko/2.1/intro/tutorial03/)
@@ -122,7 +141,7 @@ def index(request):
 ```
 #### url
 ```python
-# snulion8th/urls.py
+# seminar/urls.py
 ...
 from django.contrib import admin
 from django.urls import path
@@ -134,6 +153,7 @@ urlpatterns = [
 ]
 ```
 여기까지 작업한 내용을 저장해주세요(auto save를 켜두면 편리해요 ! )
+
 다음 명령으로 서버를 다시 켜봅시다.
 ```bash
 $ python manage.py runserver
@@ -144,9 +164,15 @@ $ python manage.py runserver
 
 ## Github에 내 프로젝트 올리기
 자 이제 작업한 내용을 github에 올려봅시다.
-먼저 현재 위치에서 `.gitignore`라는 이름의 파일을 만들어 줍니다. 파일 안에는 아래와 같은 내용들을 적어 주세요.<br>
+먼저 현재 위치에서 `.gitignore`라는 이름의 파일을 만들어 줍니다. 파일 안에는 아래와 같은 내용들을 적어 주세요.
 * [`.gitignore`가 왜 필요한가요?](https://help.github.com/en/articles/ignoring-files#create-a-local-gitignore)<br>
 * 참고) https://gitignore.io/api/django
+
+
+```cmd
+$ vim .gitignore
+```
+
 ```.gitignore
 *.log
 *.pot
@@ -157,13 +183,11 @@ db.sqlite3
 media
 ```
 
-***
-
 이제 지금까지 만든 프로젝트를 깃허브에 올려 봅시다. 현재 본인 이름으로 된 브랜치에서 작업하고 있는지 다시한번 확인해주세요 !
 
 ```cmd
 (seminar) > git add .
-(seminar) > git commit -m "1-django_project-seminar"
+(seminar) > git commit -m "1-django-seminar project seminar created"
 (seminar) > git push
 ```
 다시 여러분의 `snulion8th` 레포지토리 페이지의 여러분 브랜치에 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
