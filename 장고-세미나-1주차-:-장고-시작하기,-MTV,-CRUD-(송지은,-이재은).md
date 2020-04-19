@@ -87,7 +87,7 @@ INSTALLED_APPS = [
 ]
 ...
 ```
-자 다음으로는 다음 시간에 배울 MTV를 아주 살짝 맛볼텐데요, 지금은 그냥 그러려니 하고 따라와주세요 :)
+자 다음으로는 MTV를 아주 살짝 맛볼텐데요, 지금은 그냥 그러려니 하고 따라와주세요 :)
 
 #### template
 ![image](https://user-images.githubusercontent.com/43427306/74299303-92655d00-4d8f-11ea-955c-483b85eacb4d.png)<br>`feedpage` 폴더 안에 `templates` 폴더를 만들고, 다시 그 안에 `feedpage` 폴더를 만든 다음 `index.html` 파일을 만들어 줍니다. 
@@ -159,89 +159,14 @@ media
 
 ***
 
-이제 지금까지 만든 프로젝트를 깃허브에 올려 봅시다. 
+이제 지금까지 만든 프로젝트를 깃허브에 올려 봅시다. 현재 본인 이름으로 된 브랜치에서 작업하고 있는지 다시한번 확인해주세요 !
+
 ```cmd
 (seminar) > git add .
 (seminar) > git commit -m "1-django_project-seminar"
 (seminar) > git push
 ```
-다시 여러분의 `snulion8th` 리포지토리 페이지로 가 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
-
-***
-
-## html 팁
-### `<head>` 태그
-코드카데미 html 과제를 하면서 `<head>`와 `<body>` 태그에 대해 배우셨을 거예요. 그런데 우리의 `index.html` 파일에는 Hello World 한 줄만 있습니다. 그래도 페이지가 잘 뜨는 이유는, html5를 지원하는 브라우저에서는 `<head>`태그를 써 주지 않으면 브라우저가 알아서 생성해서 삽입해 주기 때문입니다. 하지만 필수 태그들은 항상 빼놓지 말고 써 주는 것이 좋습니다.
-
-`index.html` 파일을 아래와 같이 바꿔 줍시다. 
-```html
-<!-- index.html -->
-
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset='utf-8'>
-    <title>snulion</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-  </body>
-</html>
-```
-세미나가 진행되고 나면 `<head>` 태그 안에 더 많은 코드를 넣을 수 있게 될 거예요. 
-
-수정한 프로젝트를 다시 github에 올려 봅시다.
-```shell
-(seminar) > git add .
-(seminar) > git commit -m "1-html_tip-seminar"
-(seminar) > git push
-```
-
-***
-
-### semantic html
-앞으로 개발을 하다 보면 모든 html 요소들을 만들 때 `<div>`를 쓰고 싶어지게 되실 텐데..! html 태그의 종류는 생각보다 다양합니다. 그리고 그 다양한 태그들을 적절한 때 적절하게 사용하는 것이 매우 중요합니다.
-
-물론 어떤 태그들은 css를 가지고도 같은 효과를 낼 수 있습니다.
-```html
-<p><span style="vertical-align: super;">hello</span>world</p>
-```
-```html
-<p><sup>hello</sup>world</p>
-```
-하지만 전자보다 후자를 써야 하는 이유가 몇 가지 있습니다. 
-1. 개발의 편리함
-2. 검색 엔진 최적화
-3. 모바일 대응
-4. 웹 접근성 향상
-
-***
-
-
-## 정적 웹 페이지와 동적 웹 페이지
-페이스북이나 인스타그램 같은 서비스에는 피드가 여러 개 있습니다. 그런 피드들은 어떻게 만들어지는 걸까요?
-
-html 코드를 수정해서 피드를 만들어 봅시다. 
-```html
-<h1>Feed Page</h1>
-<div style="border: 1px solid blue">
-  <h2>첫 번째 피드</h2>
-  <p>
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam fermentum sit amet massa quis vehicula.
-  </p>
-</div>
-<div style="border: 1px solid blue">
-  <h2>두 번째 피드</h2>
-  <p>
-    Vivamus suscipit ultricies elit, ullamcorper faucibus nibh suscipit id. Etiam efficitur mattis scelerisque. Nam quis nisl laoreet, porttitor lacus a, varius lorem.
-  </p>
-</div>
-```
-하지만 우리가 페이스북에 피드를 올릴 때 페이스북 코드를 일일이 수정하지는 않지요!
-
-우리가 페이스북에서처럼 피드를 보여주고, 만들고, 수정하고, 삭제하기 위해서는 **MTV**의 **M**, 즉 **Model**이 필요합니다. 
-아까 헬로월드를 띄울 때 **T**emplate(`templates` 폴더)과 **V**iew(`views.py`)는 이미 사용했었죠. MTV가 무엇인지, Model, Template, View가 무엇인지는 다음 시간에 배울 예정입니다!
-
+다시 여러분의 `snulion8th` 레포지토리 페이지의 여러분 브랜치에 보면, 여러분이 방금 만든 프로젝트의 코드가 올라와 있는 것을 보실 수 있을 거예요! 
 
 ## MTV 개념 설명
 [MTV, CRUD 뿌시기](https://drive.google.com/file/d/1_Sf0NHRT5KblLDGxWyILVw0KnW27wKlI/view?usp=sharing)
