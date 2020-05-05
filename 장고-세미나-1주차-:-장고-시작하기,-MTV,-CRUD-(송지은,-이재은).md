@@ -47,6 +47,17 @@ seminar 폴더로 들어가서, manage.py 파일을 이용하여 서버를 켜�
 
 ![image](https://user-images.githubusercontent.com/43427306/74297717-0f420800-4d8b-11ea-83ab-b488a8aaeeca.png)<br>
 
+혹시 다음과 같은 에러가 뜨는 분들은, <br>
+(사실 지금은 무시하셔도 됩니다! 하지만 빨간 글씨가 무서울 수도 있으니까...)
+
+![migration error](https://user-images.githubusercontent.com/44080404/81030388-9d79e600-8ec3-11ea-9baf-f0d74c4d5531.png)
+
+다음과 같이 입력한 후, 다시 서버를 켜시면 됩니다.
+
+```cmd
+(seminar) > python manage.py migrate
+```
+
 만들어진 프로젝트의 구조는 다음과 같이 생겼습니다. 
 
 <img width="200" alt="스크린샷 2020-04-19 오후 5 11 20" src="https://user-images.githubusercontent.com/43427306/79682868-cc0b8600-8260-11ea-81c4-8771f73e252c.png">
@@ -417,6 +428,25 @@ urlpatterns = [
     path('new/', views.new, name='new'), # 추가
 ]
 ```
+
+<details>
+<summary>url patterns에 name을 쓰는 이유?</summary>
+
+```python
+# feedpage/urls.py
+...
+path('new/', views.new, name='new') # 이렇게 했을 때 
+```
+
+```html
+# index.html
+...
+<a href="/feeds/new">new feed<a> # 이렇게 하는 대신
+<a href="{% url 'new' %}">new feed</a> # 이렇게 사용 가능
+```
+
+</details>
+
 `/new`로 들어오는 요청을 처리해 주는 함수를 만들어 주세요. 
 ```python
 # feedpage/views.py
@@ -448,6 +478,9 @@ def new(request):
 ```
 
 > **http 메소드란?** 클라이언트와 서버 사이에 이루어지는 요청(Request)과 응답(Response) 데이터를 전송하는 방식
+
+> **csrf_token이란?** CSRF 공격(Cross Site Request Forgery)은 웹 어플리케이션 취약점 중 하나로, 인터넷 사용자(희생자)가 자신의 의지와는 무관하게 공격자가 의도한 행위(수정, 삭제, 등록 등)를 특정 웹사이트에 요청하게 만드는 공격
+
 ```python
 # feedpage/views.py
 from django.shortcuts import render
