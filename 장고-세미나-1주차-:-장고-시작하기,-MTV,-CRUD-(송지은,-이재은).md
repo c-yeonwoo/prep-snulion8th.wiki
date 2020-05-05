@@ -70,7 +70,7 @@ TIME_ZONE =  'UTC'
 ```python
 # settings.py
 ...
-LANGUAGE_CODE =  'ko-kr'
+LANGUAGE_CODE =  'ko'
 
 TIME_ZONE =  'Asia/Seoul'
 ...
