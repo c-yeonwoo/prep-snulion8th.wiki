@@ -641,8 +641,10 @@ $ git push
 
 ## 장고 1주차 과제 안내
 Update(edit) 구현하기
-![edit1](https://user-images.githubusercontent.com/44080404/81252619-54f82f00-9061-11ea-8cec-8627256531ed.png)
+<br />
+![edit1](https://user-images.githubusercontent.com/44080404/81252619-54f82f00-9061-11ea-8cec-8627256531ed.png)<br />
 ![edit2](https://user-images.githubusercontent.com/44080404/81252621-56c1f280-9061-11ea-8716-135afe4fa267.png)
+<br />
 ![edit3](https://user-images.githubusercontent.com/44080404/81252624-57f31f80-9061-11ea-8424-e779248a781f.png)
 
 
