@@ -550,56 +550,6 @@ def show(request,id):
 </html>
 ```
 
-#### Update(edit)
-show.html에 edit 페이지로 가는 a 태그를 추가합니다. <br> 
-이때, 선택한 특정 feed의 edit 페이지로 가기 위해 feed.id 사용 {{ django python 문법 준수 }}
-```python
-# feedpage/templates/feedpage/show.html
-...
-    <div>
-      <a href="/feeds">home</a>
-      <a href="/feeds/{{feed.id}}/edit">edit</a> ##추가
-      <p>{{ feed.title }}</p>
-      <p>{{ feed.content }}</p>
-    </div>
-```
-feed 내용 수정 위해 input 추가
-```python
-# feedpage/templates/feedpage/edit.html
-...
-  <h1>edit feed</h1>
-    <form action="/feeds/{{ feed.id }}/edit" method="POST">
-      {% csrf_token %}
-      <p>title</p>
-      <input name="title" value={{ feed.title }} /> <br />
-      <p>content</p>
-      <input name="content" value={{ feed.content }} /> <br />
-      <input type="submit" value="수정하기" />
-    </form>
-```
-
-```python
-# feedpage/urls.py
-...
-path('<int:id>/edit', views.edit, name='edit'), # 추가
-```
-
-```python
-# feedpage/views.py
-...
-def edit(request, id):
-    if request.method == 'GET':
-        feed = Feed.objects.get(id=id)
-        return render(request, 'feedpage/edit.html', {'feed': feed})
-    elif request.method == 'POST':
-        feed=Feed.objects.get(id=id)
-        feed.title=request.POST['title']
-        feed.content=request.POST['content']
-        feed.save()
-        feed.update_date()
-        return redirect('/feeds/'+str(id)) 
-```
-
 #### Delete(delete)
 > 현재 html form은 GET, POST만 지원합니다. 
 ```python
@@ -687,4 +637,64 @@ $ python manage.py runserver
 $ git add .
 $ git commit -m "1-django-seminar CRUD"
 $ git push
+```
+
+## 장고 1주차 과제 안내
+Update(edit) 구현하기
+![edit1](https://user-images.githubusercontent.com/44080404/81252619-54f82f00-9061-11ea-8cec-8627256531ed.png)
+![edit2](https://user-images.githubusercontent.com/44080404/81252621-56c1f280-9061-11ea-8716-135afe4fa267.png)
+![edit3](https://user-images.githubusercontent.com/44080404/81252624-57f31f80-9061-11ea-8424-e779248a781f.png)
+
+
+************* 이 밑으로는 옮기지 마세요 (과제 답안임) *************
+
+***
+#### Update(edit)
+show.html에 edit 페이지로 가는 a 태그를 추가합니다. <br> 
+이때, 선택한 특정 feed의 edit 페이지로 가기 위해 feed.id 사용 {{ django python 문법 준수 }}
+```python
+# feedpage/templates/feedpage/show.html
+...
+    <div>
+      <a href="/feeds">home</a>
+      <a href="/feeds/{{feed.id}}/edit">edit</a> ##추가
+      <p>{{ feed.title }}</p>
+      <p>{{ feed.content }}</p>
+    </div>
+```
+feed 내용 수정 위해 input 추가
+```python
+# feedpage/templates/feedpage/edit.html
+...
+  <h1>edit feed</h1>
+    <form action="/feeds/{{ feed.id }}/edit" method="POST">
+      {% csrf_token %}
+      <p>title</p>
+      <input name="title" value={{ feed.title }} /> <br />
+      <p>content</p>
+      <input name="content" value={{ feed.content }} /> <br />
+      <input type="submit" value="수정하기" />
+    </form>
+```
+
+```python
+# feedpage/urls.py
+...
+path('<int:id>/edit', views.edit, name='edit'), # 추가
+```
+
+```python
+# feedpage/views.py
+...
+def edit(request, id):
+    if request.method == 'GET':
+        feed = Feed.objects.get(id=id)
+        return render(request, 'feedpage/edit.html', {'feed': feed})
+    elif request.method == 'POST':
+        feed=Feed.objects.get(id=id)
+        feed.title=request.POST['title']
+        feed.content=request.POST['content']
+        feed.save()
+        feed.update_date()
+        return redirect('/feeds/'+str(id)) 
 ```
