@@ -2,7 +2,7 @@
 
 앞으로 세미나에서 다룰 장고 프로젝트를 위치시킬 snulion8th라는 폴더를 편한 위치에 만들어줍시다! 
 
-VS Code를 실행하고, 저번처럼 file>open... 에서 방금 만든 snulion8th 폴더를 열어주세요.
+VS Code를 실행하고, file>open... 버튼을 통해 방금 만든 snulion8th 폴더를 열어주세요.
 
 그리고 터미널을 열어주신 후, Django를 설치한 가상환경을 켜 주세요!
 
