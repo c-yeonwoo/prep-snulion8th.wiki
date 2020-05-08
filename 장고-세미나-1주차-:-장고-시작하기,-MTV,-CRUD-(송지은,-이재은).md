@@ -64,12 +64,12 @@ $ pyenv activate seminar
 
 'seminar/seminar'폴더 안에는 manage.py 파일 외에도 settings.py, urls.py 등의 파일들이 생겼는데요, 프로젝트가 동작하기 위해서 필수적인 파일들을 Django에서 자동적으로 생성해준 것입니다. 앞으로 크게 건드리지 않아도 되는 파일들도 존재하긴 하지만, 각각의 역할이 궁금하다면 아래의 간단한 설명을 참고해주세요! 
 
-> __init__.py : Python으로 하여금 이 디렉토리를 패키지처럼 다루라고 알려주는 용도의 단순한 빈 파일
-> asgi.py / wsgi.py : 장고와 웹 서버가 통신을 하기 위한 규약들을 지원해주는 파일 (HTTP, HTTP/2 및 WebSocket 등의 프로토콜을 지원)
-> settings.py : 장고 프로젝트의 설정을 기록/변경 가능한 파일
-> urls.py : 장고로 접근하는 URL을 URL 규칙을 보고 그에 맞는 View를 연결시켜주는 기능을 하는 파일
-> manage.py : 장고의 다양한 명령어를 실행하기 위한 파일
-> db.sqlite3 : 장고에서 기본적으로 제공해주는 데이터베이스
+> __init__.py : Python으로 하여금 이 디렉토리를 패키지처럼 다루라고 알려주는 용도의 단순한 빈 파일<br>
+> asgi.py / wsgi.py : 장고와 웹 서버가 통신을 하기 위한 규약들을 지원해주는 파일 (HTTP, HTTP/2 및 WebSocket 등의 프로토콜을 지원)<br>
+> settings.py : 장고 프로젝트의 설정을 기록/변경 가능한 파일<br>
+> urls.py : 장고로 접근하는 URL을 URL 규칙을 보고 그에 맞는 View를 연결시켜주는 기능을 하는 파일<br>
+> manage.py : 장고의 다양한 명령어를 실행하기 위한 파일<br>
+> db.sqlite3 : 장고에서 기본적으로 제공해주는 데이터베이스<br>
 
 이 중 `settings.py` 에서는 프로젝트 설정과 관련해서 할 수 있는 일들이 많습니다. 우리 프로젝트의 언어와 시간대를 한국에 맞추어 봅시다. 
 
@@ -271,7 +271,7 @@ Feed의 "행동": update_date(self), __str__(self)
 
 모델을 수정했으니 터미널에서 migrate를 해 줍시다. 
 > **migrate를 하는 이유?** <br><br>
-> 재은이가 알려줄 거임 <br><br>
+> 모델에 맞게 데이터베이스를 변화시켜주기 위함입니다!
 
 ```bash
 $ python manage.py makemigrations  # 내가 짠 파이썬 코드를 DB가 알아들을수 있게 번역하는 명령어
