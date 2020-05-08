@@ -32,11 +32,12 @@ $ pyenv activate seminar
 (seminar) > django-admin startproject seminar
 ```
 
-그럼 snulion8th 폴더 아래에 seminar라는 폴더가 생기고, seminar 폴더 안에 seminar라는 폴더가 하나 더 생기고 manage.py라는 파일도 함께 생길거에요.
+그럼 snulion8th 폴더 아래에 seminar라는 폴더가 생기고, 그 안에는 manage.py를 비롯한 여러 파일들이 포함된 seminar라는 폴더가 하나 더 생기게 될거에요.
 
 <img width="300" alt="스크린샷 2020-04-19 오후 4 55 10" src="https://user-images.githubusercontent.com/43427306/79682611-a4b3b980-825e-11ea-8d21-d051fd07a04f.png">
 
-seminar 폴더로 들어가서, manage.py 파일을 이용하여 서버를 켜봅시다.
+우선은 seminar 폴더로 들어가서, manage.py 파일을 이용하여 서버를 켜봅시다.
+(이 때 터미널 상의 위치는 ls를 입력했을 때, manage.py 가 뜨는 위치여야 합니다! 그렇지 않으면 manage.py 라는 파일을 찾을 수 없다는 에러가 뜰거에요) 
 
 ```cmd
 (seminar) > cd seminar
@@ -48,25 +49,29 @@ seminar 폴더로 들어가서, manage.py 파일을 이용하여 서버를 켜�
 ![image](https://user-images.githubusercontent.com/43427306/74297717-0f420800-4d8b-11ea-83ab-b488a8aaeeca.png)<br>
 
 혹시 다음과 같은 에러가 뜨는 분들은, <br>
-(사실 지금은 무시하셔도 됩니다! 하지만 빨간 글씨가 무서울 수도 있으니까...)
 
 ![migration error](https://user-images.githubusercontent.com/44080404/81030388-9d79e600-8ec3-11ea-9baf-f0d74c4d5531.png)
 
-다음과 같이 입력한 후, 다시 서버를 켜시면 됩니다.
+다음과 같이 입력한 후, 다시 서버를 켜시면 됩니다. (아직은 위의 에러에 대해서 크게 신경쓰지 않으셔도 괜찮습니다. 이 에러가 발생하는 이유에 대해서는 조금 있다가 더 자세히 알아볼게요!)
 
 ```cmd
 (seminar) > python manage.py migrate
 ```
 
-만들어진 프로젝트의 구조는 다음과 같이 생겼습니다. 
+만들어진 프로젝트의 구조를 자세히 보면 다음과 같이 생겼습니다. 
 
 <img width="200" alt="스크린샷 2020-04-19 오후 5 11 20" src="https://user-images.githubusercontent.com/43427306/79682868-cc0b8600-8260-11ea-81c4-8771f73e252c.png">
 
-`seminar` 폴더 안에 이름이 같은 `seminar` 폴더와 `manage.py` 파일이 생겼습니다. 
+'seminar/seminar'폴더 안에는 manage.py 파일 외에도 settings.py, urls.py 등의 파일들이 생겼는데요, 프로젝트가 동작하기 위해서 필수적인 파일들을 Django에서 자동적으로 생성해준 것입니다. 앞으로 크게 건드리지 않아도 되는 파일들도 존재하긴 하지만, 각각의 역할이 궁금하다면 아래의 간단한 설명을 참고해주세요! 
 
-'seminar/seminar'폴더 안에는 settings.py, urls.py 등의 파일들이 생겼습니다.
+> __init__.py : Python으로 하여금 이 디렉토리를 패키지처럼 다루라고 알려주는 용도의 단순한 빈 파일
+> asgi.py / wsgi.py : 장고와 웹 서버가 통신을 하기 위한 규약들을 지원해주는 파일 (HTTP, HTTP/2 및 WebSocket 등의 프로토콜을 지원)
+> settings.py : 장고 프로젝트의 설정을 기록/변경 가능한 파일
+> urls.py : 장고로 접근하는 URL을 URL 규칙을 보고 그에 맞는 View를 연결시켜주는 기능을 하는 파일
+> manage.py : 장고의 다양한 명령어를 실행하기 위한 파일
+> db.sqlite3 : 장고에서 기본적으로 제공해주는 데이터베이스
 
-`settings.py` 에서는 할 수 있는 일들이 많습니다. 우리 프로젝트의 언어와 시간대를 한국에 맞추어 봅시다. 
+이 중 `settings.py` 에서는 프로젝트 설정과 관련해서 할 수 있는 일들이 많습니다. 우리 프로젝트의 언어와 시간대를 한국에 맞추어 봅시다. 
 
 이렇게 쓰여 있는 코드 두 줄을
 ```python
@@ -114,7 +119,7 @@ INSTALLED_APPS = [
 ]
 ...
 ```
-자 다음으로는 MTV를 아주 살짝 맛볼텐데요, 지금은 그냥 그러려니 하고 따라와주세요 :)
+자 다음으로는 MTV라는 개념에 대해서 맛보기를 해볼텐데요, 당장은 이해가 안되는 개념이 있더라도 그러려니 하고 따라와주세요 :) 금방 자세한 설명을 해드리겠습니다! 
 
 #### template
 ![image](https://user-images.githubusercontent.com/43427306/74299303-92655d00-4d8f-11ea-955c-483b85eacb4d.png)<br>
