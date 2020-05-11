@@ -303,9 +303,9 @@ class Profile(models.Model):
     ...
     
     def __str__(self):   # 추가
-        return 'id=%d, user id=%d, college=%s, major=%s' % (self.id, self.user.id, self.college, self.major)
+        return 'id=%d, user_id=%d, college=%s, major=%s' % (self.id, self.user.id, self.college, self.major)
         # 아래 코드와 동일함
-        # return 'id=' + self.id + 'user id=' + self.user.id + ', ' + 'college=' + self.college + ', ' + 'major=' + self.major
+        # return 'id=' + self.id + 'user_id=' + self.user.id + ', ' + 'college=' + self.college + ', ' + 'major=' + self.major
 ```
 
 > *[python 알고가기]* 
