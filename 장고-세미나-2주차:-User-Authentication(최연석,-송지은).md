@@ -578,7 +578,7 @@ INSTALLED_APPS = [
 회원가입을 눌렀을 때 어떤 함수를 찾아가야하는지 알려줍시다!
 
 ```python
-# snulion8th/urls.py
+# seminar/urls.py
 urlpatterns = [
     ...
     path('accounts/', include('accounts.urls')), #추가
@@ -767,7 +767,7 @@ def login(request):
 장고는 로그인/로그아웃을 위해 기본적인 url들을 제공합니다.
 
 ```python
-# snulion8th/urls.py
+# seminar/urls.py
 # Add Django site authentication urls (for login, logout, password management)
 ...
 import feedpage.views
