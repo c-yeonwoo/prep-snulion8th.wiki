@@ -726,11 +726,11 @@ login 함수가 `login.html`을 render하는군요!
     <p>
 	사용자 이름:
         <input type="text" name="username" value="">
-  	</p>
-  	<p>
+    </p>
+    <p>
         비밀번호:
 	<input type="password" name="password" value="">
-  	</p>
+    </p>
     <input type="submit" value="로그인" />
 </form>
 ```
