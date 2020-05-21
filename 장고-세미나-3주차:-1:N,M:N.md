@@ -716,7 +716,7 @@ User : User의 관계를 정립하는 'Follow' 모델을 만들어봅시다!
 즉 한 사람이 여러 사람을 팔로우하고, 여러사람들에게서 팔로우를 받을 수 있는 것이죠. (영어문법이 거슬리긴 하지만 일단 이렇게 써봅시다!)
 
 ```python
-# models.py
+# accounts/models.py
 
 ...
 class Follow(models.Model): 
@@ -759,7 +759,7 @@ User.add_to_class('follows', models.ManyToManyField('self', through = Follow, re
 다시 팔로우 모델을 수정해 봅시다.
 
 ```python
-# models.py
+# accounts/models.py
 
 ...
 class Follow(models.Model): 
