@@ -279,6 +279,12 @@ $ python manage.py shell
 ...
 ```
 
+이때 shell에서 `OperationalError: no such table: feedpage_feedcomment`와 같은 에러가 나시는 분들은, shell을 끄고 `db.sqlite3`을 삭제한 후 다음과 같이 입력해주세요!
+```bash
+$ python manage.py makemigrations
+$ python manage.py migrate --run-syncdb
+```
+
 또한 우리는 feed_id 라는 용어로 FeedComment를 생성 할 수 있습니다.
 feed라는 ForeignKey를 받을때 그 feed의 id라는 뜻으로 해당 피드아이디와 1:n관계를 맺어 생성하겠다는 뜻입니다!
 
