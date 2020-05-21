@@ -200,8 +200,6 @@ OneToMany의 사례에서는 `author_id` 가 Foreign Key겠죠?
   - db.sqlite3 파일을 삭제해 줍니다.
   - 터미널에서 아래와 같은 명령어를 실행합니다.
 
----> 지은: 맥 이거 딱히 필요 없는 듯?? 
-
 ```bash
 $ find . -path "*/migrations/*.py" -not -name "__init__.py" -delete
 $ find . -path "*/migrations/*.pyc"  -delete
@@ -296,12 +294,14 @@ feed라는 ForeignKey를 받을때 그 feed의 id라는 뜻으로 해당 피드�
 ...
 ```
 
-쉘을 끄고 서버를 켜서 글에 댓글들이 잘 달렸나 확인해 봅니다. ---> 지은: 아직 템플릿에 댓글 안 넣어줘서 보일리가 없는데요?? 이 부분 삭제해야 할 듯 
+쉘을 끄고 서버를 켜서 글에 댓글들이 잘 달렸나 확인해 봅니다. 
 
 ```bash
 >>> exit()
 $ python manage.py runserver
 ```
+
+아직 템플릿에서 댓글을 보여주도록 하지 않았기 때문에 댓글이 보일리가 없죠 !! 그럼 댓글이 보이도록 해보겠습니다.
 
 ### Template
 
