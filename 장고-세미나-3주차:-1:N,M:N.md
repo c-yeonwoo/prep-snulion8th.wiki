@@ -200,6 +200,8 @@ OneToMany의 사례에서는 `author_id` 가 Foreign Key겠죠?
   - db.sqlite3 파일을 삭제해 줍니다.
   - 터미널에서 아래와 같은 명령어를 실행합니다.
 
+---> 지은: 맥 이거 딱히 필요 없는 듯?? 
+
 ```bash
 $ find . -path "*/migrations/*.py" -not -name "__init__.py" -delete
 $ find . -path "*/migrations/*.pyc"  -delete
