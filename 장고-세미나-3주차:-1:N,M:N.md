@@ -824,7 +824,7 @@ urlpatterns = [
 
 ```python
 # views.py
-from .models import Feed, FeedComment, Like, Follow, Profile    # Follow와 Profile 추가해주세요!
+from .models import Follow, Profile    # 추가
 ...
 from django.contrib.auth.models import User
 ...
