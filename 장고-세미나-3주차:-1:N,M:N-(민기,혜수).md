@@ -400,7 +400,11 @@ def delete_comment(request, id, cid):
 그래야 누가 쓴 `feed`인지 알수 있고 글쓴이에게만 삭제할 권한을 줄 수 있겠죠?
 
 ```py
-# ./feeds/models.py
+# ./feedpage/models.py
+from django.db import models
+from django.utils import timezone
+from faker import Faker
+from django.contrib.auth.models import User   ##<--추가
 ...
 class Feed(models.Model):
    ...
@@ -414,9 +418,9 @@ class FeedComment(models.Model):
 
 ```
 
+우선 모델에 필드를 추가해줍니다. 현재 User 모델이 /feedpage/models.py 에 없기 때문에 우선 User 모델을 import 해줍니다.
 
-우선 모델에 필드를 추가해줍니다. `FeedComment` 를 만들때 `Feed`와 1대N관계를 맺어준 것 처럼
-`Feed`,`FeedComment`에도 `author` 필드를 만들고 `ForeignKey` 로 `User`를 참조하게 해줍니다.
+그리고 `FeedComment` 를 만들때 `Feed`와 1대N 관계를 맺어준 것 처럼 `Feed`,`FeedComment`에도 `author` 필드를 만들고 `ForeignKey` 로 `User`를 참조하게 해줍니다.
 
 모델의 필드가 변했으니 db.sqlite3 파일을 지워주고 다시 migration을 해주세요!
 ```bash
@@ -529,13 +533,9 @@ def create_comment(request, id):
 서버를 켜서, 두 개의 아이디를 새로 만들고 (오늘 데이터 파일을 지워줬기 때문에 이전에 만들어주었던 아이디는 없어졌습니다) <br>
 본인이 쓴 댓글만 지울 수 있는지 확인해보세요 !!
 
-여기 까지가 `1:N`에 대한 핸즈온이였습니다. 
-개념을 재고해보면서 휴식시간!
-
 # 핸즈온 2. ManyToMany
 
-다음 두 핸즈온에서는 M:N을 구현해 볼 것입니다.
-좋아요와 팔로우기능을 통해서말이죠!
+다음 두 핸즈온에서는 좋아요와 팔로우 기능을 통해서 M:N을 구현해 볼 것입니다.
 
 ## Like
 
@@ -543,8 +543,8 @@ def create_comment(request, id):
 
 ![웹 1920 – 4](https://user-images.githubusercontent.com/31411284/56836844-5d952180-68b3-11e9-9d0b-8c8a2605da05.png)
 
-우선 좋아요 기능입니다. 좋아요 기능을 구현하기 위해서는 어떤 요소들을 고려해보아야 할까요?
-우선 좋아요를 누를 _(유저)_가 있고, 좋아요 버튼이 있을 _(글(피드))_가 있을 것 입니다. 
+우선 좋아요 기능부터 만들어 보겠습니다. 좋아요 기능을 구현하기 위해서는 어떤 요소들을 고려해보아야 할까요?
+우선 좋아요를 누를 **유저** 가 있고, 좋아요 버튼이 있을 **글(피드)** 가 있을 것 입니다. 
 중간테이블로써의 역할은 무엇이 있을까요? 우리는 좋아요를 누르고 다시 누르면 그것이 취소가 되기를 바랍니다.
 따라서 어떤 `User`와 어떤 `Feed`의 중간테이블인 어떤 `Like`가 존재하는지 안 하는지에 대한 정보가 필요합니다.
 
@@ -555,7 +555,7 @@ def create_comment(request, id):
 User는 여러 개의 Feed에 좋아요를 누를 수 있고, 각 Feed는 여러 유저로부터 좋아요를 받을 수 있습니다.
 
 ```python
-# models.py
+# feedpage/models.py
 
 class Feed(models.Model):
     ...
