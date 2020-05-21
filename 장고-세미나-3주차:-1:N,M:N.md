@@ -813,7 +813,7 @@ urlpatterns = [
 
 '팔로우하기' / 혹은 '언팔로우하기' 링크를 클릭했을때 연결될 url 주소는 
 
-`/feeds/{{ feed.author.id }}/follow`입니다~
+`/accounts/{{ feed.author.id }}/follow`입니다~
 실행할 메소드의 이름은 follow_manager 입니다.
 
 #### View: `follow_manager` 메소드 추가
