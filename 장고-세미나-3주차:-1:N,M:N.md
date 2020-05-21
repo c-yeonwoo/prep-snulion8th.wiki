@@ -802,7 +802,7 @@ class Profile(models.Model):
 ### Routing
 
 ```python
-# feedpage/urls.py
+# accounts/urls.py
 
 urlpatterns = [
 	...
