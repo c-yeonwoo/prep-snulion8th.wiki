@@ -559,7 +559,7 @@ User는 여러 개의 Feed에 좋아요를 누를 수 있고, 각 Feed는 여러
 
 class Feed(models.Model):
     ...
-    liked_users = models.ManyToManyField(User, blank=True, related_name='feeds_liked', through='Like')     # 추가
+    like_users = models.ManyToManyField(User, blank=True, related_name='like_feeds', through='Like')     # 추가
 
 ...
 
@@ -581,8 +581,9 @@ class Like(models.Model):
   > [(번역) Django Tips #8 Blank or Null?](https://wayhome25.github.io/django/2017/09/23/django-blank-null/)
 
 - `related_name`: User에서 접근할 때 related_name으로 feed에 접근할 수 있습니다.
-  > 즉 feed에 liked_users라는 테이블을 만들어준 것처럼, user에도 (related_name으로 지정한) feeds_liked라는 테이블이 생기게 됩니다. feed.liked_users는 해당 feed에 좋아요를 누른 users일테고, user.feeds_liked는 해당 user가 좋아하는 feeds겠지요.
+  > 즉 feed에 like_users라는 테이블을 만들어준 것처럼, user에도 (related_name으로 지정한) like_feeds라는 테이블이 생기게 됩니다. feed.like_users는 해당 feed에 좋아요를 누른 유저들일테고, user.like_feeds는 해당 user가 좋아하는 feeds겠지요.
   > <br>
+  > <br> 
   > 📌 Q. 그렇다면 `user.feed_set`은 뭘까요? hint! feed.author을 유심히 관찰해보세요!<br>
   > <br>
   > 바로, 해당 user가 작성한 feed를 모두 가지는 set입니다.<br>
@@ -666,33 +667,45 @@ def feed_like(request, pk):
 ```python
 # feedpage/templates/feedpage/index.html
 ...
-      <a href="/feeds/{{ feed.id }}/like">{{ feed.liked_users.count }} Likes</a> ##<---추가
+      <a href="/feeds/{{ feed.id }}/like">{{ feed.like_users.count }} Likes</a> ##<---추가
       <a href="/feeds/{{ feed.id }}">더보기</a>
-      <a href="/feeds/{{feed.id}}/edit">edit</a>
 ...
 
 ```
 
-(의미상 버튼이라고 했지만 기능적으로는 anchor로 구현했습니다!)
+의미상 버튼이라고 했지만 기능적으로는 anchor로 구현했습니다. <br>
+<br>
 이 버튼을 누르게 되면 특정 피드의 id에 대한 feed_like함수를 실행할 것이고 Like가 없으면 좋아요를 누를수 있도록,
 Like가 있으면 취소를 할 수 있도록 해줄 것 입니다! 오른쪽에는 현재 좋아요 수가 보여지고 있습니다.
 이는 해당 피드에 대한 좋아요의 갯수, 정확하게 말하면 해당 피드에 좋아요를
-누른 유저 수를 말해줍니다.(liked_users를 사용하는 것을 주목하세요!)
+누른 유저 수를 말해줍니다.(like_users를 사용하는 것을 주목하세요!)
 
-상단 부분에 자신이 좋아한 글이 몇개인지 간단히 보여주도록 하겠습니다.
+base.html을 수정하여 상단 부분에 자신이 좋아한 글이 몇개인지 간단히 보여주도록 하겠습니다.
 
 ```python
 # base.html
             ...
-            <div style="text-align: right">                        # 추가
-                내가 좋아한 글 : {{ user.feeds_liked.count }}개         # 추가
-            </div>                                                 # 추가
-            Snulion Feeds
-        </header>
-
+      {% if user.is_authenticated %}
+        {{ user.username }}님, 안녕하세요
+        <br>
+        학교: {{ user.profile.college }}
+        <br>
+        전공: {{ user.profile.major }}
+        <br>
+        <div style="text-align: right">                 ##<--추가
+          내가 좋아한 글 : {{ user.like_feeds.count }}개    ##<--추가
+        </div>                                          ##<--추가
+        <a href="{% url 'mypage'%}">마이페이지</a>
+        <a href="{% url 'logout'%}?next={{request.path}}">로그아웃</a>
+      {% else %}
+        <a href="{% url 'signup' %}">회원가입</a>
+        <a href="{% url 'login'%}?next={{request.path}}">로그인</a>
+      {% endif %}
 ```
 
-반면 여기서는 해당 유저가 좋아요를 누른 갯수를 보여줍니다.
+숙제를 해온 것에 따라 각자 base.html 코드가 조금씩 다를 수 있습니다. 좋아하는 글 개수를 보여주면 좋겠는 곳에 적절하게 세 줄로 된 div 태그 코드를 넣어주세요 :)
+
+여기서는 해당 유저가 좋아요를 누른 갯수를 보여줍니다.
 여기서는 feeds_liked를 사용하는 것을 볼 수 있습니다!
 
 모델의 필드가 변했으니 db.sqlite3 파일을 지워주고 다시 migration을 해주세요!
