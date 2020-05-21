@@ -778,7 +778,7 @@ class Follow(models.Model):
 
 
 ```python
-# models.py
+# accounts/models.py
 
 ...
 
