@@ -716,7 +716,7 @@ User : User의 관계를 정립하는 'Follow' 모델을 만들어봅시다!
 즉 한 사람이 여러 사람을 팔로우하고, 여러사람들에게서 팔로우를 받을 수 있는 것이죠. (영어문법이 거슬리긴 하지만 일단 이렇게 써봅시다!)
 
 ```python
-# accounts/models.py
+#models.py
 
 ...
 class Follow(models.Model): 
@@ -759,7 +759,7 @@ User.add_to_class('follows', models.ManyToManyField('self', through = Follow, re
 다시 팔로우 모델을 수정해 봅시다.
 
 ```python
-# accounts/models.py
+#models.py
 
 ...
 class Follow(models.Model): 
@@ -778,7 +778,7 @@ class Follow(models.Model):
 
 
 ```python
-# accounts/models.py
+#models.py
 
 ...
 
@@ -802,7 +802,7 @@ class Profile(models.Model):
 ### Routing
 
 ```python
-# accounts/urls.py
+#feedpage/urls.py
 
 urlpatterns = [
 	...
@@ -813,7 +813,7 @@ urlpatterns = [
 
 '팔로우하기' / 혹은 '언팔로우하기' 링크를 클릭했을때 연결될 url 주소는 
 
-`/accounts/{{ feed.author.id }}/follow`입니다~
+`/feedpage/{{ feed.author.id }}/follow`입니다~
 실행할 메소드의 이름은 follow_manager 입니다.
 
 #### View: `follow_manager` 메소드 추가
@@ -824,7 +824,7 @@ urlpatterns = [
 
 ```python
 # views.py
-from .models import Follow, Profile    # 추가
+from .models import Feed, FeedComment, Like, Follow, Profile    # Follow와 Profile 추가
 ...
 from django.contrib.auth.models import User
 ...
