@@ -729,7 +729,7 @@ User : User의 관계를 정립하는 'Follow' 모델을 만들어봅시다!
 즉 한 사람이 여러 사람을 팔로우하고, 여러사람들에게서 팔로우를 받을 수 있는 것이죠. (영어문법이 거슬리긴 하지만 일단 이렇게 써봅시다!)
 
 ```python
-#models.py
+#accounts/models.py
 
 ...
 class Follow(models.Model): 
@@ -772,7 +772,7 @@ User.add_to_class('follows', models.ManyToManyField('self', through = Follow, re
 다시 팔로우 모델을 수정해 봅시다.
 
 ```python
-#models.py
+#accounts/models.py
 
 ...
 class Follow(models.Model): 
@@ -791,7 +791,7 @@ class Follow(models.Model):
 
 
 ```python
-#models.py
+#accounts/models.py
 
 ...
 
@@ -836,8 +836,9 @@ urlpatterns = [
 (맨처음엔 메소드 이름을 Follow라고 만들어줬었는데, 그랬더니 model 파일에서 만들어준 Follow모델하고 이름이 중복되어 충돌이 생겼습니다! 충돌을 피하기 위해 follow_manager라고 새로운 이름을 지어줬습니다! 이렇게 정해져있는 명칭들에 대해서 주의해야 합니다.)
 
 ```python
-# views.py
-from .models import Feed, FeedComment, Like, Follow, Profile    # Follow와 Profile 추가
+# feedpage/views.py
+from .models import Feed, FeedComment, Like
+from accounts.models import Follow, Profile    # Follow와 Profile 추가
 ...
 from django.contrib.auth.models import User
 ...
