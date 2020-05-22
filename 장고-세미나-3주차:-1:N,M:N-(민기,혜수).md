@@ -814,19 +814,22 @@ class Profile(models.Model):
 
 ### Routing
 
+팔로우 버튼을 누르면 이동할 url부터 작성해봅시다. 혹시 지난 시간에 accounts 폴더의 urls.py 파일을 삭제하셨다면 새로 만들어주시고, 삭제하지 않았다면 그 파일에 다음 내용을 추가해주세요 :)
+
 ```python
-#feedpage/urls.py
+#accounts/urls.py
+
+from django.urls import path
+from accounts import views
 
 urlpatterns = [
-	...
-	path('<int:pk>/follow/', views.follow_manager, name='follow'), #추가
+    path('<int:pk>/follow/',views.follow_manager, name='follow'),
 ]
-
 ```
 
 '팔로우하기' / 혹은 '언팔로우하기' 링크를 클릭했을때 연결될 url 주소는 
 
-`/feedpage/{{ feed.author.id }}/follow`입니다~
+`/feedpage/{{ feed.author.id }}/follow`입니다.
 실행할 메소드의 이름은 follow_manager 입니다.
 
 #### View: `follow_manager` 메소드 추가
