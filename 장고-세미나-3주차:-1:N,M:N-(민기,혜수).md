@@ -65,7 +65,7 @@ ORM이란, 복잡한 데이터베이스 구문을 직접 입력할 필요없이 
 
 ### OneToOne
 
-첫 출현: [3주차 세미나 참고](https://github.com/yeonnseok/prep-snulion8th/wiki/3%EC%A3%BC%EC%B0%A8:-User-Authentication(%EC%B5%9C%EC%97%B0%EC%84%9D,-%EC%86%A1%EC%A7%80%EC%9D%80))
+첫 출현: [장고 세미나 2주차](https://github.com/yeonnseok/prep-snulion8th/wiki/3%EC%A3%BC%EC%B0%A8:-User-Authentication(%EC%B5%9C%EC%97%B0%EC%84%9D,-%EC%86%A1%EC%A7%80%EC%9D%80))
 
 테이블을 확장하기 위한 관계입니다. 테이블의 한 행에 다른 테이블의 한 행이 1:1로 대응됩니다. 아래와 같은 경우에 사용될 수 있습니다.
 
