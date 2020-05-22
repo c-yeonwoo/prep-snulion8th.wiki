@@ -814,16 +814,19 @@ class Profile(models.Model):
 
 ### Routing
 
-팔로우 버튼을 누르면 이동할 url부터 작성해봅시다. 혹시 지난 시간에 accounts 폴더의 urls.py 파일을 삭제하셨다면 새로 만들어주시고, 삭제하지 않았다면 그 파일에 다음 내용을 추가해주세요 :)
+팔로우 버튼을 누르면 이동할 url부터 작성해봅시다. seminar/feedpage가 아닌, seminar/seminar 폴더에서 다음의 url 패턴을 추가해줍시다.
 
 ```python
-#accounts/urls.py
-
-from django.urls import path
-from accounts import views
+#seminar/urls.py
 
 urlpatterns = [
-    path('<int:pk>/follow/',views.follow_manager, name='follow'),
+    path('admin/', admin.site.urls),
+    path('',feedpage.views.index, name='index'),
+    path('feeds/',include('feedpage.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/signup/', accounts.views.signup, name='signup'),
+    path('accounts/mypage/', accounts.views.mypage, name='mypage'),
+    path('<int:pk>/follow/',views.follow_manager, name='follow'),  ##<-추가
 ]
 ```
 
