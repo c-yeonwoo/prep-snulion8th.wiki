@@ -47,16 +47,15 @@
 그런데 우리는 그런 언어 모르고도 데이터베이스를 잘 조작해왔습니다.
 이건 *ORM* 덕분인데요. 
 
-**실제 실행되는 쿼리**
-
-```sql
-INSERT INTO `feeds` (`title`, `content`) VALUES ('피드제목', '피드내용')
-```
-
-**우리가 쓰는 코드**
+**우리가 썼던 코드**
 
 ```python
 Feed.objects.create(title='피드제목', content='피드내용')
+```
+
+**실제 실행되는 쿼리**
+```sql
+INSERT INTO `feeds` (`title`, `content`) VALUES ('피드제목', '피드내용')
 ```
 
 ORM이란, 복잡한 데이터베이스 구문을 직접 입력할 필요없이 직관적인 방식으로 사용할 수 있게 하는 도우미입니다.
