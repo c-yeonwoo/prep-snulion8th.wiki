@@ -826,7 +826,7 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/signup/', accounts.views.signup, name='signup'),
     path('accounts/mypage/', accounts.views.mypage, name='mypage'),
-    path('<int:pk>/follow/', accounts.views.follow_manager, name='follow'),  ##<-추가
+    path('accounts/<int:pk>/follow/', accounts.views.follow_manager, name='follow'),  ##<-추가
 ]
 ```
 
