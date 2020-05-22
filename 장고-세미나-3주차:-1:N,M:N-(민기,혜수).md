@@ -836,11 +836,13 @@ urlpatterns = [
 (맨처음엔 메소드 이름을 Follow라고 만들어줬었는데, 그랬더니 model 파일에서 만들어준 Follow모델하고 이름이 중복되어 충돌이 생겼습니다! 충돌을 피하기 위해 follow_manager라고 새로운 이름을 지어줬습니다! 이렇게 정해져있는 명칭들에 대해서 주의해야 합니다.)
 
 ```python
-# feedpage/views.py
-from .models import Feed, FeedComment, Like
-from accounts.models import Follow, Profile    # Follow와 Profile 추가
+# accounts/views.py
 ...
+from django.shortcuts import render
 from django.contrib.auth.models import User
+from .models import Profile, Follow    ##<---Follow 추가
+from django.contrib import auth
+from django.shortcuts import redirect
 ...
 
 def follow_manager(request, pk):
