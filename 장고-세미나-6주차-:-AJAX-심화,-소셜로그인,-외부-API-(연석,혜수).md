@@ -1,1 +1,310 @@
-TODO
+# 장고 세미나 6주차 : JS응용(Modal, 외부 API), 소셜로그인
+
+이번주 세미나는 Modal을 이용해서 정보를 입력할 때 새로운 페이지로 이동하지 않도록 꾸며보겠습니다.
+
+먼저 현재 new.html로 이동하고 있는 feed생성 버튼을 모달을 띄우는 수 있는 버튼으로 변경해야겠죠. index.html에서 new.html로 페이지를 이동할 수 있는 **element**를 찾아봅시다.
+
+``` html
+<!-- create new feed button -->
+...
+<a href="/feeds/new" class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored">
+  <i class="material-icons">add</i>
+</a>
+...
+```
+
+현재는 a태그를 이용해서 새로운 Feed를 생성할 수 있는 입력폼이 정의된 new.html로 이동하고 있군요. Modal을 사용하면 이제 더 이상 new.html로 이동할 필요없어지므로 html 파일을 삭제하고 위 코드도 함께 지웁니다. 그 자리에 Modal을 띄울 수 있는 버튼 태그를 추가해줍니다.
+
+``` html
+<!-- create modal buton -->
+
+<button type="button" data-toggle="modal" data-target="#createModal" class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored">
+  <i class="material-icons">add</i>
+</button>
+```
+
+위 버튼과 같이 모달의 버튼의 속성을 설정합니다. **`data-toggle="modal"`**, **`data-target="#createModal"`** 로 모달 엘리먼드를 연결시켜 주면 됩니다. 그런데 아직 모달을 만든적이 없죠? 
+
+Modal 템플릿을 직접 작성하면 당연히 좋겠지만, 많은 시간과 노가다가 들어갈 것이기 때문에 시간이 소중한 저희는 부트스트랩의 Modal 템플릿을 사용하겠습니다.
+
+먼저 [Modal - Bootstrap](https://getbootstrap.com/docs/4.0/components/modal/#varying-modal-content)사이트에 들어가서 다음 코드를 복사하여 base.html의 body태그가 끝나기 전의 위치에 붙여넣어 줍니다.
+
+``` html
+// base.html
+
+...
+</main>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">New message</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">Recipient:</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+          <div class="form-group">
+            <label for="message-text" class="col-form-label">Message:</label>
+            <textarea class="form-control" id="message-text"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Send message</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+...
+
+```
+
+> 참고로 모달의 여러 옵션 기능이 정상적으로 동작하기 위해서는 가장 상위 엘리먼트에 위치하여야 합니다. body 태그가 끝나기 전에 붙여주는게 best practice라고 합니다.
+>
+> <img width="729" alt="Screen Shot 2020-06-30 at 10 32 27 AM" src="https://user-images.githubusercontent.com/42382027/86321820-b3faae80-bc74-11ea-880f-9245053f4ca6.png">
+
+
+
+이제 우리가 복사해 온 모달 엘리먼트의 이름을 변경하여 아까 버튼에 작성한 속성과 연결되는 이름으로 모달의 id를 바꿔줍니다.
+
+``` html
+// base.html  
+....
+
+    <div class="modal fade" id="createModal" tabindex="-1" role="dialog" aria-labelledby="createModalLabel" aria-hidden="true">  //** id, labelledby 수정
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="createModalLabel">New Feed</h5>   //** createModalLabel 수정
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+           </div>
+          
+         ....   
+```
+
+이제 아까 만들어놓은 버튼을 클릭해보면 부트스트랩에 정의된 css에 의해 예쁜 모달이 뜨는 것을 볼 수 있습니다. esc나 배경을 눌렀을 때 모달이 사라지는지도 확인해봅시다!
+
+정상적으로 동작한다면, 이제 우리가 생성할 피드에 맞게 모달 폼 내용을 커스텀하고 Ajax를 사용해서 실제로 Feed를 추가해보겠습니다. 먼저 아까 작성한 base.html의 모달 엘리먼트로 돌아가서 폼 내용을 수정봅시다.
+
+``` html
+// base.html
+
+...
+
+    <div class="modal fade" id="createModal" tabindex="-1" role="dialog" aria-labelledby="createModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="createModalLabel">새로운 피드 생성하기</h5>  //** Modal 헤더 내용 수정
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id='feed-create' data-csrfmiddlewaretoken="{{ csrf_token }}"> //** form태그에 id와 datascrfmiddlewaretoken을 추가
+              <div class="form-group"> //** Recipient를 모두 title로 변경하고, input 태그에 name속성 추가
+                <label for="title-name" class="col-form-label">Title:</label>
+                <input type="text" name="title" class="form-control" id="title-name">
+              </div>
+              <div class="form-group"> //** Message 모두 content로 변경하고, input 태그에 name속성 추가
+                <label for="content-text" class="col-form-label">Content:</label>
+                <textarea class="form-control" name="content" id="content-text"></textarea>
+              </div>
+              <!-- Modal footer를 form 태그 안으로 이동 -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">취소</button> //** 버튼내용 수정
+                <button type="submit" class="btn btn-primary">만들기</button> //** 버튼내용 수정
+              </div>
+              <!-- 여기까지 -->
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+...
+```
+
+이렇게 모달의 내용을 수정하면 버튼을 눌렀을 때 우리가 원하는 대로 폼의 내용이 변경된 것을 확인할 수 있습니다.
+
+<img width="667" alt="Screen Shot 2020-06-30 at 10 58 13 AM" src="https://user-images.githubusercontent.com/42382027/86321841-bc52e980-bc74-11ea-92bf-5dc14af7e7b7.png">
+
+이렇게 나오면 성공입니다. 현재는 제목과 내용을 입력하고, 만들기 버튼을 누르면 새로고침이 되지만 실제론 아무일도 일어나지 않습니다. 
+
+아직 모달안에 정의된 form과 submit 버튼에 아무런 액션을 바인딩해주지 않았기 때문이죠. 그럼 이제 Ajax를 사용해서 액션을 걸어보겠습니다.
+
+form의 id를 '`#feed-create`'으로 정의했으니 해당 id를 가지고 'myjs.js' 파일에서 dom을 정의하고 만들고 이벤트와 빈 콜백함수까지 만들면 다음과 같은 형태가 됩니다.
+
+``` jsx
+$('#feed-create').submit((e) => {
+    // ...
+    // 콜백함수 내용!!
+  	// ...
+})
+```
+
+우리는 제출버튼을 누르면 실제로 feed를 만드는 API를 호출해야하기 때문에 콜백함수에 Ajax를 추가해줘야합니다. 다음과 같이 콜백함수를 채워보겠습니다.
+
+``` jsx
+$('#feed-create').submit((e) => {
+  e.preventDefault() 
+  
+  $.ajax({
+    url: '/feeds/',  // feed create을 POST 받는 url과, view함수는 "/feeds/"였습니다. 
+    method: 'POST',
+    data: {  // 요청(request)로 함께 보낼 데이터 정의
+      title: $(`input#title`).val(),
+      content: $(`textarea#content-text`).val(),
+      csrfmiddlewaretoken: $(e.currentTarget).data('csrfmiddlewaretoken')   // 장고 security와 관련해서 아무나 feed를 생성하지 못하도록 form 액션을 할 때는, csrf_token이 필요
+    },
+    dataType: "json",  // json => "javascript object notation"
+    success(res) {
+      console.log(res)
+    },
+    error(response, status, error) {
+      console.log(response, status, error);
+    }
+  })
+  
+  window.location.href = '/feeds/'   //** redirect
+   
+})
+```
+
+> e.preventDefault()를 넣는 이유는 html 태그의 기본 이벤트 동작을 막기 위해서 인데요. form태그는 기본동작이 submit을 했을 때 바로 새로고침이 되어 오류가 생깁니다.
+>
+> 따라서 e.preventDefault()를 적어주면 코드로 직접 작성한 방식대로만 안전하게 이벤트를 컨트롤할 수 있습니다.
+
+여기 까지 코드를 작성하고 다시 한번 모달을 띄워서 form에 내용을 채우고 만들기 버튼을 눌러보겠습니다.
+
+<img width="723" alt="Screen Shot 2020-06-30 at 12 42 06 PM" src="https://user-images.githubusercontent.com/42382027/86321846-beb54380-bc74-11ea-82f0-4975e859164c.png">
+
+만들기 버튼을 눌렀을 때 모달이 꺼지면서 자동으로 feed 페이지로 리다이렉트가 되네요. 정상적으로 index.html에 방금 만든 피드가 추가된것을 확인할 수 있습니다.! 
+
+Ajax 통신을 통해 무슨 마법이 일어났는지 확인해보겠습니다. 개발자 도구를 열어볼까요?
+
+<img width="528" alt="Screen Shot 2020-06-30 at 1 07 55 PM" src="https://user-images.githubusercontent.com/42382027/86321795-aba27380-bc74-11ea-9fc6-89b27752946c.png">
+
+개발자도구의 NetWork 탭의 `XHR(XMLHttpRequest)`을 누르면, 우리가 API를 호출했을 때 Request, Response 결과를 모두 볼 수 있습니다.
+
+>  초록색 불을 보니 뭔가 의도한대로 잘 동작한 듯 하네요.
+
+지난 세미나에서 적용했던 Comment 처럼 리다이렉트나 새로고침 없이도 feed가 추가되도록 할 수 있지만, 보통 모달을 닫을 때 리다이렉트 되는 것은 사용자 입장에서 크게 거부감이 없습니다. 또한 Comment처럼 할려면 (str 변수에 html 내용을 바인딩해주었던 것 처럼) template 리터럴을 따로 정의해서 import 해주어야 하는데, 이 부분은 현재 코드에서는 피드 한 개의 양이많아 수정이 복잡해지기 때문에 리다이렉트 방식으로 간단히 넘어가도록 하겠습니다.
+
+회원가입/로그인 기능도 전용 페이지로 이동하는 것이 아닌 모달을 띄워 간편하게 회원가입/로그인할 수 있도록 코드를 적용해보겠습니다.
+
+먼저 회원가입/로그인 페이지로 이동하는 버튼에 클릭 시 모달을 띄울 수 있도록 속성을 추가해보겠습니다.
+
+```html
+// base.html
+<a href="#signupModal" data-toggle="modal">회원가입</a>
+<a href="#loginModal" data-toggle="modal">로그인</a>
+```
+
+
+
+``` html
+// createModal 아래 signupModal추가
+
+  <!-- Sign Up Modal HTML -->
+  <div class="modal fade" id="signupModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header text-center">
+          <h4 class="modal-title">회원 가입</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body mx-3">
+          <form action="/accounts/signup/" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+              <label for="username" class="col-form-label">사용자 이름</label> 
+              <input type="text" class="form-control" name="username" id="username" required="required">		
+            </div>
+            <div class="form-group">
+                <i class="fas fa-envelope prefix grey-text"></i>
+                <label for="email" class="col-form-label">이메일</label>
+                <input type="email" id="email" class="form-control validate">            
+            </div>
+            <div class="form-group">
+              <label for="password1" class="col-form-label">비밀 번호</label>
+              <input type="password" class="form-control" name="password1" id="password1" required="required">	
+            </div>
+            <div class="form-group">
+              <label for="password2" class="col-form-label">비밀 번호 확인</label>
+              <input type="password" class="form-control" name="password2" id="password2" required="required">	
+            </div>   
+            <div class="form-group">
+              <label for="college" class="col-form-label">학교</label>
+              <input type="text" class="form-control" name="college" id="college">	
+            </div>     
+            <div class="form-group">
+              <label for="major" class="col-form-label">전공</label>
+              <input type="text" class="form-control" name="major" id="major">	
+            </div>                
+            <div class="form-group">
+              <button type="submit" class="btn btn-warning btn-lg btn-block login-btn">가입하기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+```
+
+그 바로 밑에 LoginModal도 추가해보겠습니다.
+
+``` html
+ // signupModal 아래 loginModal 추가
+
+  <!-- Login Modal HTML -->
+  <div id="loginModal" class="modal fade">
+    <div class="modal-dialog modal-login">
+      <div class="modal-content">
+        <div class="modal-header text-center">				
+          <h4 class="modal-title">로그인</h4>	
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form action="/accounts/login/?next={{request.path}}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+              <label for="username" class="col-form-label">사용자 이름</label> 
+              <input type="text" class="form-control" name="username" id="username" placeholder="Username" required="required">		
+            </div>
+            <div class="form-group">
+              <label for="password" class="col-form-label">비밀 번호</label> 
+              <input type="password" class="form-control" name="password" id="password" placeholder="Password" required="required">	
+            </div>        
+            <div class="form-group">
+              <button type="submit" class="btn btn-warning btn-lg btn-block login-btn">로그인 하기</button>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <a href="#">Forgot Password?</a>
+        </div>
+      </div>
+    </div>
+  </div>    
+```
+
+회원가입 로그인 html 코드가 base.html로 나왔으니 login.html, signup.html은 이제 필요가 없겠죠?
+
+accounts/templates에 있는 두 파일을 삭제해줍니다.
+
+여기 까지 모달을 사용하여 페이지 이동없이 폼 처리하기를 마무리하겠습니다.
+
+---
+
