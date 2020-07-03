@@ -215,14 +215,12 @@ $('#feed-create').submit((event) => {
     dataType: "json",  // json => "javascript object notation"
     success(response) {
       console.log(response)
+      window.location.href = '/feeds/'   //** redirect
     },
     error(response, status, error) {
       console.log(response, status, error);
     }
   })
-  
-  window.location.href = '/feeds/'   //** redirect
-   
 })
 ```
 
@@ -548,9 +546,8 @@ $('#signup-form').submit((event) => {
             console.log(response)
             window.location.href='/feeds/'
         },
-        error(response, error, responseJSON) {
-            console.log(response, error)
-            console.log(responseJSON)
+        error(response, status, error) {
+            console.log(response, status, error)
         }
     })
 
@@ -575,7 +572,6 @@ $('#login-form').submit((event) => {
         },
         error(response, status, error) {
             console.log(response, status, error)
-            alert(error)
         }
     })
 })
