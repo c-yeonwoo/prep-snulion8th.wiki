@@ -1,4 +1,4 @@
-# 장고 세미나 6주차 : JS응용(Modal, 외부 API), 소셜로그인
+## Modal 구현하기
 
 이번주 세미나는 Modal을 이용해서 정보를 입력할 때 새로운 페이지로 이동하지 않도록 꾸며보겠습니다.
 
@@ -509,9 +509,9 @@ admin 페이지에서 소셜 계정 > 소셜 어플리케이션으로 들어갑�
 
 ...
           {% else %}
-            <a href="#signupModal" data-toggle="modal">회원가입</a><br>
-            <a href="#loginModal" data-toggle="modal">로그인</a> <br>
-            <a href="{% provider_login_url 'google'%}">구글 로그인</a><br>     <!--구글 로그인 버튼 추가 !!!-->
+            <a href="#signupModal" data-toggle="modal">회원가입</a>
+            <a href="#loginModal" data-toggle="modal">로그인</a>
+            <a href="{% provider_login_url 'google'%}">구글 로그인</a>     <!--구글 로그인 버튼 추가 !!!-->
           {% endif %}
 ...
 ```
@@ -531,11 +531,137 @@ admin 페이지에서 소셜 계정 > 소셜 어플리케이션으로 들어갑�
 
 ### 네이버 계정으로 로그인하기 구현
 
-비슷한 방법으로 네이버로 로그인하기를 구현해 봅시다.
+비슷한 방법으로 네이버로 로그인하기를 구현해 봅시다. 우선 아까와 같이 settings.py에 provider로 naver를 추가해줍니다.
+
+```diff
+#seminar/settings.py
+
+...
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.sites',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'feedpage.apps.FeedpageConfig',
+    'accounts.apps.AccountsConfig',
+    'sass_processor',
+
+    #allauth
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+
+    #provider
+    'allauth.socialaccount.providers.google',
++   'allauth.socialaccount.providers.naver',
+]
+
+...
+
+```
+
+다음으로는 네이버 개발자 페이지에서 아까와 같이 id와 key를 가져와야합니다. https://developers.naver.com/products/login/api/ 에서 오픈 API 이용 신청을 클릭합니다.
+
+<img width="900" alt="스크린샷 2020-07-03 오전 9 14 23" src="https://user-images.githubusercontent.com/43427306/86430225-af91cc80-bd2c-11ea-942f-355df68683b8.png">
+
+원하는 어플리케이션 이름을 입력해주세요. **로그인 오픈 API 서비스 환경**에 PC 웹을 추가하고, 서비스 URL과 네이버아이디로 로그인 Callback URL에 https://localhost:8000 를 입력해주세요 !!
+
+<img width="900" alt="스크린샷 2020-07-03 오후 1 01 42" src="https://user-images.githubusercontent.com/43427306/86430484-5aa28600-bd2d-11ea-8bf6-9077bdc678f2.png">
+
+등록하기 버튼을 누르면 Client ID와 Client Secret을 받습니다. 
+
+<img width="900" alt="스크린샷 2020-07-03 오전 9 18 11" src="https://user-images.githubusercontent.com/43427306/86430525-80c82600-bd2d-11ea-8e24-966f5cb0087c.png">
+
+아까와 마찬가지로 localhost:8000/admin 의 소셜 계정 > 소셜 어플리케이션에서 추가 버튼을 눌러주세요. 제공자로 naver를 선택하고, 아까 얻은 ID와 key를 입력합니다.
+
+<img width="900" alt="스크린샷 2020-07-03 오전 9 19 18" src="https://user-images.githubusercontent.com/43427306/86430590-a7865c80-bd2d-11ea-97bc-2debd354e2c8.png">
+
+이제 우리의 Feedpage와 네이버 로그인이 연동되었습니다 !! 아까와 마찬가지로 base.html에 네이버로 로그인하기 버튼을 추가해주겠습니다.
+
+```html
+...
+          {% else %}
+            <a href="#signupModal" data-toggle="modal">회원가입</a>
+            <a href="#loginModal" data-toggle="modal">로그인</a>
+            <a href="{% provider_login_url 'google'%}">구글 로그인</a>
+            <a href="{% provider_login_url 'naver'%}">네이버 로그인</a>    <!--네이버 로그인 버튼 추가 !!!-->
+          {% endif %}
+...
+```
+
+이제 서버를 켜보면, 구글 로그인 버튼 옆에 네이버 로그인 버튼이 생겼습니다. 버튼을 눌러 로그인 해볼까요 ??
+
+<img width="900" alt="스크린샷 2020-07-03 오전 9 20 49" src="https://user-images.githubusercontent.com/43427306/86430940-6478b900-bd2e-11ea-81bc-23987e057f61.png">
+
+이런 에러가 뜰 수 있습니다 !! 네이버에서 제공하는 해결방법을 적용해보겠습니다. 개발자 도구를 켠 후, console에 다음 명령어를 입력해보세요
+
+```bash
+new URL(document.referrer).searchParams.get("redirect_url")
+```
+
+<img width="900" alt="스크린샷 2020-07-03 오전 9 21 42" src="https://user-images.githubusercontent.com/43427306/86431007-8f630d00-bd2e-11ea-8d83-99050903507b.png">
+
+이 때 return 되는 주소를 네이버 API 설정 페이지에서 Callback URL로 추가합니다.
+
+<img width="900" alt="스크린샷 2020-07-03 오전 9 25 40" src="https://user-images.githubusercontent.com/43427306/86430252-c89a7d80-bd2c-11ea-8c75-eacb31312c12.png">
+
+그리고 다시 네이버 로그인을 시도해보세요 !!! 잘 되시나요 ?? :-)
+
+### 모달에 소셜 로그인 버튼 만들기
+
+위에서 구글과 네이버 계정을 이용한 로그인을 구현했습니다 !! 지금은 로그인 버튼 옆에 따로 a 태그로 버튼을 작성해주었지만, 이제 로그인 모달 안에 소셜 로그인 버튼을 넣어보겠습니다.
+
+구글, 네이버 등 소셜 로그인을 제공하는 플랫폼에서 직접 로그인 버튼 이미지를 제공하고 있습니다. 이 이미지를 이용하겠습니다. 
+
+구글 로그인 버튼 이미지 다운 받기 : https://developers.google.com/identity/branding-guidelines?hl=ko
+
+네이버 로그인 버튼 이미지 다운 받기 : https://developers.naver.com/docs/login/bi/
+
+각각 이미지를 다운 받고, 원하는 버튼을 하나씩 seminar/media 폴더에 넣어주세요 !! 
+
+base.html에서 기존에 추가한 a 태그를 삭제하고, 아래쪽의 login 모달 코드에서, 로그인 하기 버튼 아래에 두 버튼을 추가해줍니다.
+
+각자 추가한 버튼 이미지에 따라 아래 코드의 src 내용은 달라질거에요 ! 이미지의 relative path를 활용해서 넣어주세요.
 
 
+```diff
+...
+          {% else %}
+            <a href="#signupModal" data-toggle="modal">회원가입</a>
+            <a href="#loginModal" data-toggle="modal">로그인</a> 
+-           <a href="{% provider_login_url 'google'%}">구글 로그인</a>
+-           <a href="{% provider_login_url 'naver'%}">네이버 로그인</a>
+          {% endif %}
+...
+          <form action="/socialaccounts/login/?next={{request.path}}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+              <label for="username" class="col-form-label">사용자 이름</label> 
+              <input type="text" class="form-control" name="username" id="username" placeholder="Username" required="required">		
+            </div>
+            <div class="form-group">
+              <label for="password" class="col-form-label">비밀 번호</label> 
+              <input type="password" class="form-control" name="password" id="password" placeholder="Password" required="required">	
+            </div>        
+            <div class="form-group">
+              <button type="submit" class="btn btn-warning btn-lg btn-block login-btn">로그인 하기</button>
++             <a href="{% provider_login_url 'google'%}">
++               <img src="/media/btn_google_signin_light_normal_web@2x.png" style="width: 200px; height: auto;"/></a>
++             <a href="{% provider_login_url 'naver'%}">
++               <img src="/media/Log in with NAVER_Official_Green.PNG" style="width: 200px; height: auto;"/></a>
+            </div>
+          </form>
+...
+```
+
+서버를 켜고, 모달에 버튼이 추가되었는지, 추가한 버튼이 잘 동작하는지 확인해주세요 !! :-)
 
 
+## 외부 API 적용하기
 
 
 
