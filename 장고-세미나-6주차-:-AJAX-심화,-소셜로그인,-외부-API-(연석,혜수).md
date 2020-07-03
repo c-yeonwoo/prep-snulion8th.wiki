@@ -306,5 +306,109 @@ accounts/templates에 있는 두 파일을 삭제해줍니다.
 
 여기 까지 모달을 사용하여 페이지 이동없이 폼 처리하기를 마무리하겠습니다.
 
----
+
+## 소셜로그인
+
+우리가 사용하는 많은 사이트들에서 구글,네이버 등을 이용한 소셜 로그인을 지원합니다. 우리의 Feedpage에서도 소셜로그인 사용이 가능하도록 구현해봅시다 :-)
+
+소셜로그인은 allauth라는 장고 패키지를 사용합니다.
+
+TODO : allauth 설명
+
+서버를 끄고, shell로 들어가 allauth 패키지를 설치합니다.
+
+```bash
+$ python manage.py shell
+> pip install django-allauth
+```
+
+설치가 다 되면, seminar/settings.py에서 소셜 로그인을 위한 설정을 추가합니다.
+
+```diff
+#settings.py
+...
+
+ INSTALLED_APPS = [
+     'django.contrib.admin',
+     'django.contrib.auth',
++    'django.contrib.sites',
+     'django.contrib.contenttypes',
+     'django.contrib.sessions',
+     'django.contrib.messages',
+     'django.contrib.staticfiles',
+     'feedpage.apps.FeedpageConfig',
+     'accounts.apps.AccountsConfig',
+     'sass_processor',
+
++    #allauth
++    'allauth',
++    'allauth.account',
++    'allauth.socialaccount',
+
++    #provider
++    'allauth.socialaccount.providers.google',
+ ]
+
+...
+
+  LOGIN_REDIRECT_URL = "/feeds/"
+
+  SASS_PROCESSOR_ENABLED =  True
+  SASS_PROCESSOR_ROOT =  os.path.join(BASE_DIR, 'feedpage', 'static')
+
+
++ AUTHENTICATION_BACKENDS = (
++     'django.contrib.auth.backends.ModelBackend',
++     'allauth.account.auth_backends.AuthenticationBackend',
++ )
+
++ SITE_ID = 1
+
+```
+
+TODO : 무엇을 추가한것인지에 대한 보충설명
+
+다음으로, urls.py에서 allauth를 include하는 url을 추가합니다.
+
+```diff
+#urls.py
+
+ from django.contrib import admin
+ from django.urls import path
+ from django.conf.urls import include
+ import feedpage.views
+ import accounts.views
+ from django.conf import settings
+ from django.conf.urls.static import static
+
+
+ urlpatterns = [
+     path('admin/', admin.site.urls),
+     path('',feedpage.views.index, name='index'),
+     path('feeds/',include('feedpage.urls')),
+     path('accounts/', include('django.contrib.auth.urls')),
+     path('accounts/signup/', accounts.views.signup, name='signup'),
+     path('accounts/mypage/', accounts.views.mypage, name='mypage'),
+     path('accounts/<int:pk>/follow/', accounts.views.follow_manager, name='follow'),
++    path('socialaccounts/', include('allauth.urls')),
+ ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+ urlpatterns +=  static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+``` 
+
+이제 변경 사항을 적용하기 위하여 migrate합니다.
+
+```bash
+$ python manage.py makemigrations
+$ python manage.py migrate
+```
+
+이제 admin 페이지에서 소셜로그인을 추가해 줄 차례입니다.
+admin 페이지에 접속하기 전에, 쉘에서 superuser를 만들어줍니다.
+
+```bash
+$ python manage.py createsuperuser
+```
+
+이제 서버를 켜고, localhost:8000/admin 으로 접속하고, superuser로 로그인합니다.
 
