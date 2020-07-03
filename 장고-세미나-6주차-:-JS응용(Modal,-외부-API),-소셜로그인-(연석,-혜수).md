@@ -692,6 +692,139 @@ Application 에서 application 등록을 누르고,Application 이름을 설정�
 
 <img width="800" alt="스크린샷 2020-07-03 오후 2 38 28" src="https://user-images.githubusercontent.com/43427306/86435424-de16a400-bd3a-11ea-9a53-a2e7b8139ecf.png">
 
+코드를 잘 보면, 지도를 로드하는 head 태그 내부의
+
+```html
+<script type="text/javascript" src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpClientId=YOUR_CLIENT_ID"></script>
+```
+
+첫번째 코드와,
+
+지도를 실제로 표시하는 body 태그 내부의
+
+```html
+
+<div id="map" style="width:100%;height:400px;"></div>
+
+<script>
+var mapOptions = {
+    center: new naver.maps.LatLng(37.3595704, 127.105399),
+    zoom: 10
+};
+
+var map = new naver.maps.Map('map', mapOptions);
+</script>
+
+```
+
+두번째 코드 덩어리로 이루어진 것을 알 수 있습니다 !!! 그럼 우리는 base.html의 head 태그 안에 첫번째 코드를, 그리고 지도를 보여주고 싶은 템플릿의 body 태그 안에 두번째 태그를 넣고자 합니다.
+
+우선, base.html의 head 태그 안에 첫번째 코드를 넣겠습니다.
+
+```html
+<!-- feedpage/templates/base.html -->
+{% load  static %}
+{% load socialaccount %}
+{% providers_media_js %}
+<!DOCTYPE html>
+<html>
+  <head >
+    <meta charset="utf-8">
+    <title>snulion</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.orange-amber.min.css" />
+    <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link  rel="stylesheet"  href="{% static 'feedpage/style.css' %}" />
+    <script type="text/javascript" src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpClientId=YOUR_CLIENT_ID"></script> <!--이 코드를 추가합니다 !!!!-->
+  </head>
+
+...
+
+```
+
+위 코드를 그대로 넣으시면 안되고, YOUR_CLIENT_ID에 여러분이 발급받은 각자의 client id를 넣어주세요 !!!
+
+그리고 우리는 지도를 새로운 페이지에서 보여주려고 합니다. 지금 메인페이지에서 왼쪽 상단의 메뉴 버튼이 하는 일이 없습니다. 위의 메뉴 버튼을 활용해보겠습니다. base.html 부터 고쳐주겠습니다.
+
+```html
+<!-- feedpage/templates/base.html -->
+...
+    <div class="mdl-layout__drawer">
+      <span class="mdl-layout-title">FeedPage</span>        <!-- Title을 Feedpage 혹은 원하는 이름으로 바꾸어주세요 -->
+      <nav class="mdl-navigation">
+        <a class="mdl-navigation__link" href="/feeds/">메인 페이지</a>     <!-- href를 "/feeds/"로 바꾸고 Link 대신 메인페이지라고 표시해주세요 -->
+        <a class="mdl-navigation__link" href="/feeds/map/">지도 보기</a>   <!-- href를 "/feeds/map/"로 바꾸고 Link 대신 메인페이지라고 표시해주세요 -->
+      </nav>
+    </div>
+    <main class="mdl-layout__content">
+      <div class="page-content">
+        {% block content %}
+        {% endblock %}
+      </div>
+    </main>
+...
+```
+
+메뉴 버튼을 누르면, 메인 페이지 혹은 지도 보기 페이지로 이동할 수 있습니다. 지도를 볼 수 있는 /feeds/map/를 담당하는 url, template, view를 만들어야합니다 !!
+
+feedpage/urls.py 에 새로운 url을 추가합니다.
+
+```diff
+from django.urls import path
+from feedpage import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('new/',views.new,name='new'),
+    path('<int:id>', views.show, name='show'),
+    path('<int:id>/edit',views.edit, name='edit'),
+    path('<int:id>/delete',views.delete,name='delete'),
+    path('<int:id>/comments/',views.create_comment, name='create_comment'),
+    path('<int:id>/comments/<int:cid>/',views.delete_comment,name='delete_comment'),
+    path('<int:pk>/like/',views.feed_like, name='like'),
++   path('map/',views.map, name='map'),
+]
+```
+
+views.py에 map 함수를 추가합니다.
+
+```python
+from django.shortcuts import render
+from .models import Feed, FeedComment , Like
+from django.shortcuts import redirect
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+
+...
+
+def map(request):                                #추가
+    return render(request,'feedpage/map.html')   #추가
+```
+
+마지막으로, feedpage/templates/feedpage 안에 map.html을 추가합니다.
+
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+    <div id="map" style="width:100%;height:700px;"></div>    <!--height를 700px로 늘려주었습니다-->
+
+    <script>
+    var mapOptions = {
+        center: new naver.maps.LatLng(37.3595704, 127.105399),
+        zoom: 10
+    };
+
+    var map = new naver.maps.Map('map', mapOptions);
+    </script>
+{% endblock content %}
+```
+
+이제 다 됐습니다 :) 서버를 켜고 확인해보세요 !!!!
 
 
+<img width="900" alt="스크린샷 2020-07-03 오후 3 22 16" src="https://user-images.githubusercontent.com/43427306/86438173-00abbb80-bd41-11ea-8ea2-308838d0ba50.png">
 
+이런 식으로 외부 api를 사용할 수 있습니다 !! 수고하셨습니다 :-)
