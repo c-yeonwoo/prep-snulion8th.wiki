@@ -315,6 +315,8 @@ accounts/templates에 있는 두 파일을 삭제해줍니다.
 
 TODO : allauth 설명
 
+### django-allauth 설치 & 소셜로그인 구현을 위한 준비 
+
 서버를 끄고, shell로 들어가 allauth 패키지를 설치합니다.
 
 ```bash
@@ -344,9 +346,6 @@ $ python manage.py shell
 +    'allauth',
 +    'allauth.account',
 +    'allauth.socialaccount',
-
-+    #provider
-+    'allauth.socialaccount.providers.google',
  ]
 
 ...
@@ -411,4 +410,132 @@ $ python manage.py createsuperuser
 ```
 
 이제 서버를 켜고, localhost:8000/admin 으로 접속하고, superuser로 로그인합니다.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 4 24 05(2)" src="https://user-images.githubusercontent.com/43427306/86428045-c7fee880-bd26-11ea-92a1-6ebb6d9afd06.png">
+
+네 번째, 사이트들에 들어갑니다. 현재는 example.com 이라고 되어있는 주소를 **127.0.0.1:8000** 로 변경해줍니다.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 4 25 16" src="https://user-images.githubusercontent.com/43427306/86428122-fd0b3b00-bd26-11ea-8fb1-ac2e72e6d59b.png">
+
+
+### 구글 계정으로 로그인하기 구현
+
+이제 소셜 로그인을 구현할 준비가 되었습니다. 
+
+allauth 패키지에서는 google, naver 등의 소셜 계정을 이용한 로그인을 provider라는 이름으로 제공합니다. settings.py에 provider로 google을 추가합니다.
+
+```diff
+#seminar/settings.py
+
+...
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.sites',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'feedpage.apps.FeedpageConfig',
+    'accounts.apps.AccountsConfig',
+    'sass_processor',
+
+    #allauth
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+
++   #provider
++   'allauth.socialaccount.providers.google',
+
+]
+
+...
+
+```
+
+이제 google의 개발자 페이지로 접속하여 client ID와 secret key 등을 얻어옵니다.
+
+http://console.developers.google.com 에 접속한 후, 원하는 이름으로 새 프로젝트를 생성합니다. 
+
+<img width="900" alt="스크린샷 2020-07-03 오후 12 23 17" src="https://user-images.githubusercontent.com/43427306/86428542-fb8e4280-bd27-11ea-8735-c93c47c7fb2f.png">
+
+프로젝트가 생성되면, 좌측 메뉴에 사용자 인증정보를 클릭한 후, OAuth 클라이언트 ID를 클릭합니다. 
+
+<img width="900" alt="스크린샷 2020-07-02 오후 4 29 06" src="https://user-images.githubusercontent.com/43427306/86428659-44de9200-bd28-11ea-8077-a8ec22732dd0.png">
+
+동의 화면 구성을 클릭합니다.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 4 29 15" src="https://user-images.githubusercontent.com/43427306/86428757-7e170200-bd28-11ea-9587-81e967ee120f.png">
+
+내부와 외부 중 외부를 선택한 후,
+
+<img width="900" alt="스크린샷 2020-07-02 오후 9 47 17" src="https://user-images.githubusercontent.com/43427306/86428807-9f77ee00-bd28-11ea-8652-7c869de58a58.png">
+
+
+승인된 도메인에 Localhost.com 을 입력한 후 저장 버튼을 눌러주세요.
+
+이제 다시 OAuth 클라이언트 ID 만들기를 선택한 후, 유형으로는 웹 애플리케이션을 선택합니다.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 9 55 15" src="https://user-images.githubusercontent.com/43427306/86428930-f41b6900-bd28-11ea-8e20-ada0007cc843.png">
+
+승인된 자바스크립트 원본과 리디렉션 URL에 우선 https://127.0.0.1:8000 를 입력하면..
+
+<img width="900" alt="스크린샷 2020-07-02 오후 10 02 47" src="https://user-images.githubusercontent.com/43427306/86429014-347ae700-bd29-11ea-9d74-af666139428c.png">
+
+id와 key가 생성됩니다 !!! 자 이 화면을 유지한채, localhost:8000/admin으로 들어가주세요.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 10 02 52" src="https://user-images.githubusercontent.com/43427306/86429093-6e4bed80-bd29-11ea-96b2-1c1f9df592b5.png">
+
+admin 페이지에서 소셜 계정 > 소셜 어플리케이션으로 들어갑니다. 
+
+<img width="900" alt="스크린샷 2020-07-02 오후 10 03 20" src="https://user-images.githubusercontent.com/43427306/86429151-a0f5e600-bd29-11ea-8f87-7cdd3a632694.png">
+
+위에 추가 버튼을 누른 후, Google을 선택하고 아까 google에서 얻은 id와 key를 붙여넣습니다.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 10 04 03" src="https://user-images.githubusercontent.com/43427306/86429156-a6ebc700-bd29-11ea-8e7b-7397b045d50f.png">
+
+이제 우리의 feedpage가 google과 연동되었습니다 !!! base.html에 google로 로그인 할 수 있는 버튼을 만들어 줍시다.
+
+```html
+<!-- feedpage/templates/base.html -->
+{% load  static %}
+{% load socialaccount %}   <!--이 두 줄을 추가해주세요 !!!-->
+{% providers_media_js %}   <!--이 두 줄을 추가해주세요 !!!-->
+<!DOCTYPE html>
+<html>
+  <head >
+
+...
+          {% else %}
+            <a href="#signupModal" data-toggle="modal">회원가입</a><br>
+            <a href="#loginModal" data-toggle="modal">로그인</a> <br>
+            <a href="{% provider_login_url 'google'%}">구글 로그인</a><br>     <!--구글 로그인 버튼 추가 !!!-->
+          {% endif %}
+...
+```
+
+자 이제 서버를 켜보면, 로그인 버튼 옆에 구글 로그인 버튼이 생겼습니다. 눌러서 로그인을 하려는 순간 !!!
+
+<img width="570" alt="스크린샷 2020-07-02 오후 10 42 44(2)" src="https://user-images.githubusercontent.com/43427306/86429394-5c1e7f00-bd2a-11ea-9033-a26dfeb32951.png">
+
+이런 에러가 뜹니다. 여기서 두번째 줄의 url을 복사해주세요.
+
+<img width="900" alt="스크린샷 2020-07-02 오후 10 43 31" src="https://user-images.githubusercontent.com/43427306/86429446-7bb5a780-bd2a-11ea-9e79-2a737de60351.png">
+
+복사한 url을 google OAuth 클라이언트 설정의 승인된 redirect url 설정에 추가해주세요.
+
+다시 한번 구글 로그인을 시도하면 !!! 무사히 되는 것을 확인할 수 있나요 ? :-)
+
+
+### 네이버 계정으로 로그인하기 구현
+
+비슷한 방법으로 네이버로 로그인하기를 구현해 봅시다.
+
+
+
+
+
+
 
