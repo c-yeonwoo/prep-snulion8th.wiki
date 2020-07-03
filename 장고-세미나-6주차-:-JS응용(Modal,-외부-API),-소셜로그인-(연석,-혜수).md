@@ -637,7 +637,7 @@ base.html에서 기존에 추가한 a 태그를 삭제하고, 아래쪽의 login
 -           <a href="{% provider_login_url 'naver'%}">네이버 로그인</a>
           {% endif %}
 ...
-          <form action="/socialaccounts/login/?next={{request.path}}" method="post">
+          <form action="/accounts/login/?next={{request.path}}" method="post">
             {% csrf_token %}
             <div class="form-group">
               <label for="username" class="col-form-label">사용자 이름</label> 
@@ -662,6 +662,36 @@ base.html에서 기존에 추가한 a 태그를 삭제하고, 아래쪽의 login
 
 
 ## 외부 API 적용하기
+
+이번에는 API가 무엇인지 알아보고 이를 적용해보도록 하겠습니다 :)
+
+API란, Application Programming Interface의 줄임말로, 우리가 개발한 프로젝트에 다양한 외부기능들을 사용할 수 있게끔 해주는 연결통로입니다 !!
+
+네이버, 카카오, 페이스북, 인스타그램 등 다양한 서비스에서 api를 제공하고 있으며, 여러분이 앞으로 원하는 서비스를 만들때에 외부 api는 거의 필수적으로 사용하게 될 거에요
+
+그래서 Feedpage의 맥락에는 약-간 쌩뚱맞게 느껴질 수는 있지만, 외부 api 적용을 연습해보는 차원에서 네이버가 제공하는 지도 API를 사용해보겠습니다 :-)
+
+
+https://www.ncloud.com 에 접속하면 다양한 서비스를 확인할 수 있습니다. 서비스 > Application Service 에서 Maps를 선택해주세요.
+
+<img width="800" alt="스크린샷 2020-07-03 오후 2 01 40(2)" src="https://user-images.githubusercontent.com/43427306/86433480-dbfe1680-bd35-11ea-8768-590a8070dfba.png">
+
+이용 신청하기를 누르고, 콘솔 창에서 Products & Services > AI-NAVER-API를 클릭합니다.
+
+<img width="800" alt="스크린샷 2020-07-03 오후 2 28 31(2)" src="https://user-images.githubusercontent.com/43427306/86434923-af4bfe00-bd39-11ea-8acc-27084e77c513.png">
+
+Application 에서 application 등록을 누르고,Application 이름을 설정한 후 Web Dynamic Map 을 선택해주세요 (무료 서비스이니 걱정하지 마세요 !!)
+ 
+<img width="800" alt="스크린샷 2020-07-03 오후 2 32 47" src="https://user-images.githubusercontent.com/43427306/86435082-149fef00-bd3a-11ea-8ab4-c534ee7f4c85.png">
+
+등록을 누른 후 인증 정보를 클릭하면, Client ID 와 Client Secret을 얻을 수 있습니다. Client ID를 복사해주세요.
+
+<img width="800" alt="스크린샷 2020-07-03 오후 2 32 59(2)" src="https://user-images.githubusercontent.com/43427306/86435262-8d9f4680-bd3a-11ea-996f-be37e1ce3ef6.png">
+
+서비스 구분 아래에 있는 작은 아이콘을 클릭하고, Web Dynamic Map v3 사이트 바로가기 > 를 클릭해주세요. 시작하기를 누르면, 예제코드를 볼 수 있습니다.
+
+<img width="800" alt="스크린샷 2020-07-03 오후 2 38 28" src="https://user-images.githubusercontent.com/43427306/86435424-de16a400-bd3a-11ea-9a53-a2e7b8139ecf.png">
+
 
 
 
