@@ -313,7 +313,6 @@ accounts/templates에 있는 두 파일을 삭제해줍니다.
 
 소셜로그인은 allauth라는 장고 패키지를 사용합니다.
 
-TODO : allauth 설명
 
 ### django-allauth 설치 & 소셜로그인 구현을 위한 준비 
 
@@ -364,8 +363,6 @@ $ python manage.py shell
 + SITE_ID = 1
 
 ```
-
-TODO : 무엇을 추가한것인지에 대한 보충설명
 
 다음으로, urls.py에서 allauth를 include하는 url을 추가합니다.
 
