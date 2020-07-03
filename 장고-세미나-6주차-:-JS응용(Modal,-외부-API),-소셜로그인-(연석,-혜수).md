@@ -306,12 +306,12 @@ new.html안의 내용을 모달 내용으로 변경하고, base.html body 태그
               내가 좋아한 글 : {{ user.like_feeds.count }}개    
             </div>
 -           <a href="{% url 'logout'%}?next={{request.path}}">로그아웃</a>
-+           <a data-toggle="modal" data-target="#logoutModal">로그아웃</a> 
++           <a href="#logoutModal" data-toggle="modal">로그아웃</a> 
           {% else %}
 -         <a href="{% url 'signup' %}"> 회원가입 </a>
 -         <a href="{% url 'login'%}?next={{request.path}}"> 로그인 </a>
-+         <a data-toggle="modal" data-target="#signupModal">회원가입</a>
-+         <a data-toggle="modal" data-target="#loginModal">로그인</a>
++         <a href="#signupModal" data-toggle="modal">회원가입</a>
++         <a href="#loginModal" data-toggle="modal">로그인</a>
           {% endif %}
         </nav>
 ...
@@ -439,6 +439,7 @@ base.html에도 위 html 모달내용을 import 할 수 있도록 include를 작
 ```
 
 다시 페이지로 돌아가보면 다음과 같은 오류가 뜰겁니다.
+#### 에러 페이지!!
 <img src="https://user-images.githubusercontent.com/42382027/86468773-1639d900-bd73-11ea-8b3b-dfe7f3d3d253.png" width="660">
 
 이는 우리가 allauth 패키지를 쓰고 있는데 아직 allauth를 사용하지 않고 있기 때문입니다. 다음 파트인 소셜 로그인에서도 필요한 내용이지만, 미리 설치하고 이 오류를 해결해보겠습니다.
@@ -619,7 +620,26 @@ from .models import Profile, Follow
 ...
 ```
 
-회원가입과 로그인, 로그아웃도 정상적으로 동작하네요 ~
+여기까지하면 될 것같지만 회원가입이 정상적으로 되지 않을 수도 있습니다. 콘솔 창을 보면 Internal Server Error가 뜨면서 말이죠
+
+<img src="https://user-images.githubusercontent.com/42382027/86500609-4ca44200-bdcd-11ea-98f0-7fdb7b3a36d9.png" width="600">
+
+이는 allauth가 회원가입할 때 SMTP를 이용해서 유저의 이메일 주소로 메일을 보내는 시도를 하기 때문입니다. 이를 위해서는 settings.py에 다음을 추가해줍니다.
+
+``` diff
+// settings.py
++ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+```
+
+이렇게 해주고 다시 회원가입, 로그인을 해봅시다. 
+
+#### 회원가입 모달
+<img src="https://user-images.githubusercontent.com/42382027/86500917-93933700-bdcf-11ea-8ec0-6e953b97240d.png" width="600">
+
+#### 회원가입 자동 로그인
+<img src="https://user-images.githubusercontent.com/42382027/86500928-ad347e80-bdcf-11ea-9fef-a63472d46991.png" width="400">
+
+정상적으로 동작하네요 ~
 
 여기 까지 모달을 사용하여 페이지 이동없이 폼 처리하기를 마무리하겠습니다.
 
@@ -637,89 +657,6 @@ from .models import Profile, Follow
 
 
 ### django-allauth 설치 & 소셜로그인 구현을 위한 준비 
-
-서버를 끄고, shell로 들어가 allauth 패키지를 설치합니다.
-
-```bash
-$ python manage.py shell
-> pip install django-allauth
-```
-
-설치가 다 되면, seminar/settings.py에서 소셜 로그인을 위한 설정을 추가합니다.
-
-```diff
-#settings.py
-...
-
- INSTALLED_APPS = [
-     'django.contrib.admin',
-     'django.contrib.auth',
-+    'django.contrib.sites',
-     'django.contrib.contenttypes',
-     'django.contrib.sessions',
-     'django.contrib.messages',
-     'django.contrib.staticfiles',
-     'feedpage.apps.FeedpageConfig',
-     'accounts.apps.AccountsConfig',
-     'sass_processor',
-
-+    #allauth
-+    'allauth',
-+    'allauth.account',
-+    'allauth.socialaccount',
- ]
-
-...
-
-  LOGIN_REDIRECT_URL = "/feeds/"
-
-  SASS_PROCESSOR_ENABLED =  True
-  SASS_PROCESSOR_ROOT =  os.path.join(BASE_DIR, 'feedpage', 'static')
-
-
-+ AUTHENTICATION_BACKENDS = (
-+     'django.contrib.auth.backends.ModelBackend',
-+     'allauth.account.auth_backends.AuthenticationBackend',
-+ )
-
-+ SITE_ID = 1
-
-```
-
-다음으로, urls.py에서 allauth를 include하는 url을 추가합니다.
-
-```diff
-#urls.py
-
- from django.contrib import admin
- from django.urls import path
- from django.conf.urls import include
- import feedpage.views
- import accounts.views
- from django.conf import settings
- from django.conf.urls.static import static
-
-
- urlpatterns = [
-     path('admin/', admin.site.urls),
-     path('',feedpage.views.index, name='index'),
-     path('feeds/',include('feedpage.urls')),
-     path('accounts/', include('django.contrib.auth.urls')),
-     path('accounts/signup/', accounts.views.signup, name='signup'),
-     path('accounts/mypage/', accounts.views.mypage, name='mypage'),
-     path('accounts/<int:pk>/follow/', accounts.views.follow_manager, name='follow'),
-+    path('socialaccounts/', include('allauth.urls')),
- ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-
- urlpatterns +=  static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-``` 
-
-이제 변경 사항을 적용하기 위하여 migrate합니다.
-
-```bash
-$ python manage.py makemigrations
-$ python manage.py migrate
-```
 
 이제 admin 페이지에서 소셜로그인을 추가해 줄 차례입니다.
 admin 페이지에 접속하기 전에, 쉘에서 superuser를 만들어줍니다.
